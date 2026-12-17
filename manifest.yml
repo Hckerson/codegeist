@@ -1,0 +1,26 @@
+modules:
+  jira:globalPage:
+    - key: jira-global-page
+      resource: main-ui
+      resolver:
+        function: resolver
+      title: Triage Command
+  jira:issuePanel:
+    - key: jira-issue-panel
+      resource: main-ui
+      resolver:
+        function: resolver
+      title: Money-Path Triage
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main-ui
+    path: frontend/dist
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/e1e45ff9-c539-48c2-b857-966bb8336b15
