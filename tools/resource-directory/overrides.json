@@ -1,0 +1,897 @@
+{
+    "Base UI": {
+        "status": "in use: the primitive base"
+    },
+    "Recharts": {
+        "status": "new",
+        "layers": "6, 10"
+    },
+    "Kokonut UI": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: 3 Base UI items, the rest use no primitives; MIT; Pro $119 lifetime",
+        "layers": "micro, effect, 9, 5-8"
+    },
+    "Motion": {
+        "status": "new",
+        "layers": "micro, 3, 7-8, 11"
+    },
+    "GSAP": {
+        "status": "new: page scroll only (ScrollTrigger, a scene that changes on scroll), never on app screens",
+        "layers": "11, effect"
+    },
+    "Lenis": {
+        "status": "new: page scroll only, paired with GSAP; never on app screens",
+        "layers": "11"
+    },
+    "Three.js": {
+        "status": "new: a 3D object or scene in a section (pagecraft 3d.md); a page told through 3D when the owner chooses it (pagecraft, 3D is the owner's call)",
+        "layers": "effect"
+    },
+    "React Three Fiber": {
+        "status": "new: a 3D object or scene in a section (pagecraft 3d.md); a page told through 3D when the owner chooses it (pagecraft, 3D is the owner's call)",
+        "layers": "effect"
+    },
+    "Next.js": {
+        "status": "in use"
+    },
+    "React": {
+        "status": "in use"
+    },
+    "Tailwind CSS": {
+        "status": "in use"
+    },
+    "Claude Code": {
+        "status": "in use"
+    },
+    "VS Code": {
+        "status": "in use"
+    },
+    "Context7": {
+        "status": "in use"
+    },
+    "Poly Haven": {
+        "status": "new: HDRIs and models for a 3D effect",
+        "layers": "effect"
+    },
+    "Blender": {
+        "status": "tool: models and renders for a 3D effect, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Playwright MCP": {
+        "status": "not allowed: no MCP browser server (global rule)"
+    },
+    "Radix Primitives": {
+        "status": "lint-banned"
+    },
+    "React Aria": {
+        "status": "lint-banned"
+    },
+    "Origin UI": {
+        "kind": "registry",
+        "status": "same as coss: originui.com redirects to coss.com/ui (checked 2026-12-12); ledger: permanently banned (2026-12-12) as coss"
+    },
+    "HeroUI": {
+        "kind": "design system",
+        "status": "new: built on React Aria, port to Base UI on land",
+        "layers": "3, 5-8"
+    },
+    "Chakra UI": {
+        "kind": "design system",
+        "status": "new: own primitives, port to Base UI on land",
+        "layers": "3"
+    },
+    "Mantine": {
+        "kind": "design system",
+        "status": "ledger: permanently banned (2026-12-12)"
+    },
+    "Park UI": {
+        "kind": "design system",
+        "status": "ledger: permanently banned (2026-12-12)"
+    },
+    "Ark UI": {
+        "kind": "package",
+        "status": "lint-banned: unstyled, Base UI covers it (lost on merit)"
+    },
+    "Headless UI": {
+        "kind": "package",
+        "status": "out: unstyled, Base UI covers it"
+    },
+    "Tabler Icons": {
+        "status": "ledger: permanently banned"
+    },
+    "Remix Icon": {
+        "status": "ledger: permanently banned (2026-12-12)"
+    },
+    "Lucide": {
+        "status": "new",
+        "layers": "4"
+    },
+    "Phosphor": {
+        "status": "new",
+        "layers": "4"
+    },
+    "Heroicons": {
+        "status": "new",
+        "layers": "4"
+    },
+    "Iconoir": {
+        "status": "new",
+        "layers": "4"
+    },
+    "Hugeicons": {
+        "status": "new",
+        "layers": "4"
+    },
+    "Radix Icons": {
+        "status": "lint-banned: under @radix-ui"
+    },
+    "shadcn/ui": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: base-vega items are Base UI; MIT; the fallback; allowed for its primitives; only its blocks are on the ledger (2026-12-12)",
+        "layers": "3, 12"
+    },
+    "21st.dev": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: base depends on the author, read each item's code with the API key; free 2 copies a day, Builder $6/mo",
+        "layers": "micro, effect"
+    },
+    "Aceternity UI": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: degraded 80.9; 5 Radix items; most items paywalled; proprietary, $169 a year or $199 lifetime; pulls Tabler icons, swap to the chosen set; no reduced motion on its scroll items",
+        "layers": "effect, 9"
+    },
+    "Magic UI": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: bento-grid is Radix (ported to Base UI on land), the rest use no primitives; MIT",
+        "layers": "effect, 9"
+    },
+    "Cult UI": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: mixed: 15 Base UI, 18 Radix items (ported to Base UI on land); MIT",
+        "layers": "3, micro, effect"
+    },
+    "Motion Primitives": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: no primitives (one item mentions react-aria: check it); MIT",
+        "layers": "micro, effect"
+    },
+    "React Bits": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: no primitives; MIT plus Commons Clause; always the TS and Tailwind variant",
+        "layers": "effect"
+    },
+    "React Bits Pro": {
+        "kind": "registry",
+        "status": "paid tier of React Bits; not vetted",
+        "layers": "effect, 9"
+    },
+    "Fancy Components": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: no primitives; MIT",
+        "layers": "micro, effect"
+    },
+    "interior.dev": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: no primitives; MIT",
+        "layers": "micro"
+    },
+    "crd-ui": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @crd-ui; one item, the payment-card field; licence unknown",
+        "layers": "5"
+    },
+    "Shoogle": {
+        "kind": "web tool",
+        "status": "tool: searches across shadcn registries; ui-sources already reads the full shadcn index directly, so it is not swept (checked 2026-12-12)",
+        "layers": "tool"
+    },
+    "devl.dev": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @devl; 8 Base UI items, pulls coss primitives by URL (allowed; the coss parts it pulls are replaced with ours, since coss is on the ledger); licence unknown",
+        "layers": "5-8, 9, micro, effect"
+    },
+    "Bencho": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: no primitives; registry at /r/registry.json, not in the index; licence unknown",
+        "layers": "5-8, 9"
+    },
+    "Beautiful UI": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: no primitives; registry at /r/registry.json, not in the index; MIT",
+        "layers": "5-8"
+    },
+    "dither-kit": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry at tripwire.sh/r/registry.json (the /dither-kit/r/ path 404s); no primitives; licence unknown",
+        "layers": "6, 10"
+    },
+    "prompt-kit": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: pulls shadcn primitives; MIT",
+        "layers": "5-8"
+    },
+    "assistant-ui": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: 2 Base UI, 9 Radix items (ported to Base UI on land); MIT",
+        "layers": "5-8, 10"
+    },
+    "AI Elements": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: degraded 86.1; pulls shadcn names and its own items by URL; licence file not standard",
+        "layers": "5-8, 10"
+    },
+    "Dot Matrix": {
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @dotmatrix; no primitives; licence unverified",
+        "layers": "micro, 6"
+    },
+    "Tailwind Plus": {
+        "kind": "library",
+        "status": "vetted 2026-12-11: paid, price unread; React code thought to use Headless UI (out), unverified",
+        "layers": "9, 11, 12"
+    },
+    "Mobbin": {
+        "status": "connector available in Claude sessions",
+        "layers": "inspo"
+    },
+    "Tremor": {
+        "status": "vetted 2026-12-11: no registry; repo last push 2025-10; base unverified; Apache-2.0",
+        "layers": "6, 10"
+    },
+    "Cursify": {
+        "status": "down: cursify.vercel.app returns 402, deployment disabled (checked 2026-12-12); repo has no licence"
+    },
+    "NumberFlow": {
+        "status": "vetted 2026-12-11: a package: goes through stackcraft; MIT",
+        "layers": "micro",
+        "kind": "package"
+    },
+    "Animata": {
+        "status": "vetted 2026-12-11: no registry; MIT",
+        "layers": "micro, effect"
+    },
+    "Rare UI": {
+        "status": "vetted 2026-12-11: unreachable (429) on two tries; not checked",
+        "layers": "micro, effect"
+    },
+    "Transitions.dev": {
+        "status": "vetted 2026-12-11: licence unknown; not checked",
+        "layers": "micro"
+    },
+    "morphicons": {
+        "status": "vetted 2026-12-11: icon motion; MIT per site; not checked",
+        "layers": "4, micro"
+    },
+    "Calligraph": {
+        "status": "vetted 2026-12-11: a package: goes through stackcraft; MIT",
+        "layers": "micro",
+        "kind": "package"
+    },
+    "Torph": {
+        "status": "vetted 2026-12-11: a package: goes through stackcraft; MIT",
+        "layers": "micro, effect",
+        "kind": "package"
+    },
+    "Framer University Resources": {
+        "kind": "reference",
+        "status": "Framer-only components, overrides and effects: recreate pixel for pixel on our primitives on land (checked 2026-12-12)",
+        "layers": "micro, effect"
+    },
+    "CopilotKit": {
+        "status": "vetted 2026-12-11: a runtime framework: goes through stackcraft; MIT",
+        "layers": "10",
+        "kind": "package"
+    },
+    "AICSS": {
+        "status": "vetted 2026-12-11: paid, Personal $89 one-time; not checked",
+        "layers": "5-8"
+    },
+    "Thinking orbs": {
+        "status": "moved to libraries.dev/orbs (checked 2026-12-12); npm package thinking-orbs unchanged; licence unknown",
+        "layers": "micro, effect"
+    },
+    "Rive": {
+        "status": "new",
+        "layers": "micro, effect"
+    },
+    "Jitter": {
+        "status": "new",
+        "layers": "micro, effect"
+    },
+    "Cavalry": {
+        "status": "new",
+        "layers": "micro, effect"
+    },
+    "Lottie Creator": {
+        "status": "new",
+        "layers": "micro, effect"
+    },
+    "Lottielab": {
+        "status": "new",
+        "layers": "micro, effect"
+    },
+    "Theatre.js": {
+        "status": "new",
+        "layers": "micro, effect"
+    },
+    "Spline": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Houdini": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Womp": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Bezi": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Luma AI": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Polycam": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "KIRI Engine": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "RealityScan": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "SuperSplat": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Depthkit": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "TouchDesigner": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "cables.gl": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Nodes": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Bitspace": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "OKLCH Picker": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Color.review": {
+        "status": "new",
+        "layers": "check"
+    },
+    "WebAIM Contrast Checker": {
+        "status": "new",
+        "layers": "check"
+    },
+    "OKLCH.fyi": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Radix Colors": {
+        "status": "new",
+        "layers": "1-2"
+    },
+    "Realtime Colors": {
+        "status": "new",
+        "layers": "1-2"
+    },
+    "Leonardo": {
+        "status": "new",
+        "layers": "1-2"
+    },
+    "Huetone": {
+        "status": "new",
+        "layers": "1-2"
+    },
+    "Coolors": {
+        "status": "new",
+        "layers": "1-2"
+    },
+    "cmdk": {
+        "status": "new",
+        "layers": "3, 12"
+    },
+    "Vaul": {
+        "status": "new",
+        "layers": "3"
+    },
+    "Sonner": {
+        "status": "new",
+        "layers": "3, 8"
+    },
+    "Floating UI": {
+        "status": "new",
+        "layers": "3"
+    },
+    "TanStack Table": {
+        "status": "new",
+        "layers": "5-8, 10"
+    },
+    "visx": {
+        "status": "new",
+        "layers": "6, 10"
+    },
+    "Liveline": {
+        "status": "new",
+        "layers": "6, 10"
+    },
+    "React Flow": {
+        "status": "new: a node editor on a console (10), or a read-only diagram in a section (9), weighed against plain SVG",
+        "layers": "9, 10"
+    },
+    "Embla Carousel": {
+        "status": "new",
+        "layers": "9"
+    },
+    "Sandpack": {
+        "status": "new",
+        "layers": "9"
+    },
+    "Easing Wizard": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Anime.js Easing Editor": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Easing Gradients": {
+        "status": "new",
+        "layers": "check"
+    },
+    "cubic-bezier.com": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Easings.net": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Clippy": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Easing Graphs": {
+        "status": "new",
+        "layers": "check"
+    },
+    "shadowLab": {
+        "status": "new",
+        "layers": "check"
+    },
+    "SVGOMG": {
+        "status": "new",
+        "layers": "check"
+    },
+    "SVG Path Editor": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Squoosh": {
+        "status": "new",
+        "layers": "check"
+    },
+    "RealFaviconGenerator": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Transform": {
+        "status": "new",
+        "layers": "check"
+    },
+    "OG Playground": {
+        "status": "new",
+        "layers": "check"
+    },
+    "unDraw": {
+        "status": "new",
+        "layers": "5-8, 9"
+    },
+    "Blush": {
+        "status": "new",
+        "layers": "5-8, 9"
+    },
+    "Open Peeps": {
+        "status": "new",
+        "layers": "5-8, 9"
+    },
+    "Humaaans": {
+        "status": "new",
+        "layers": "5-8, 9"
+    },
+    "Hashvatar": {
+        "status": "new",
+        "layers": "5-8, 9"
+    },
+    "Recent": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Minimal Gallery": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "SiteInspire": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Httpster": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "loadmo.re": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Inspora": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Curated Design": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Land-book": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Lapa Ninja": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Saaspo": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "SaaS Landing Page": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "SEESAW": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Supahero": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "One Page Love": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Dark Mode Design": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Layers": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Awwwards": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Refero": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Page Flows": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Screenlane": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "60fps": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Design Spells": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Cosmos": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Same Energy": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "SOOT Spiral": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Savee": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Pinterest": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Dribbble": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Framer": {
+        "status": "new: Marketplace templates read headless (checked 2026-12-12); code not fetchable, recreate pixel for pixel on land",
+        "layers": "inspo"
+    },
+    "Webflow": {
+        "status": "new: Made in Webflow gallery read by URL (checked 2026-12-12); code not fetchable, recreate pixel for pixel on land",
+        "layers": "inspo"
+    },
+    "Penpot": {
+        "status": "new: libraries and templates gallery read by URL (checked 2026-12-12)",
+        "layers": "inspo"
+    },
+    "Figma": {
+        "status": "new: Community blocked to agents, 403 by curl and headless (checked 2026-12-12); listed as a link for the owner to open",
+        "layers": "inspo"
+    },
+    "Paper": {
+        "status": "tool: design canvas; its community page is only social links (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "pen.dev": {
+        "status": "tool: agent design canvas that lands in code (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Stitch": {
+        "status": "tool: generates UI from a prompt (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Origami Studio": {
+        "status": "tool: interaction prototyping (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "FigJam": {
+        "status": "tool: whiteboard for planning (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Muse": {
+        "status": "tool: whiteboard for planning (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Whimsical": {
+        "status": "tool: diagrams and flows (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Eraser": {
+        "status": "tool: diagrams and docs (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Miro": {
+        "status": "tool: whiteboard for planning (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "CLO": {
+        "status": "tool: 3D garment design (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Marvelous Designer": {
+        "status": "tool: 3D garment design (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Style3D": {
+        "status": "tool: 3D garment design (checked 2026-12-12); not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "tldraw": {
+        "kind": "package",
+        "status": "new: also the React package tldraw for an embedded whiteboard (checked 2026-12-12); goes through stackcraft",
+        "layers": "10"
+    },
+    "Excalidraw": {
+        "kind": "package",
+        "status": "new: also the React package @excalidraw/excalidraw for an embedded whiteboard (checked 2026-12-12); goes through stackcraft",
+        "layers": "10"
+    },
+    "Fontshare": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "Free Faces": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "UNCUT": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "Best Free Fonts": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "Google Fonts": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "Fontsource": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "Pangram Pangram": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "Klim Type Foundry": {
+        "status": "new",
+        "layers": "1-2, 4"
+    },
+    "Typewolf": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Fonts In Use": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Inter alternatives": {
+        "status": "new",
+        "layers": "check"
+    },
+    "Streamline": {
+        "status": "new",
+        "layers": "4"
+    },
+    "SVGL": {
+        "status": "new",
+        "layers": "4"
+    },
+    "Iconify": {
+        "status": "aggregator across every icon set, banned ones included: a set picked through it must not be on the ledger",
+        "layers": "4"
+    },
+    "MakeEmoji": {
+        "status": "tool: generates custom emoji from a prompt; not a source, used when a need calls for it",
+        "layers": "tool"
+    },
+    "Rebrand": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "SearchSystem": {
+        "status": "new",
+        "layers": "inspo"
+    },
+    "Unsplash": {
+        "status": "new",
+        "layers": "9"
+    },
+    "ray.so": {
+        "status": "new",
+        "layers": "9"
+    },
+    "ui.camera": {
+        "status": "new",
+        "layers": "9"
+    },
+    "fffuel": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Haikei": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Images in motion": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "soundcn": {
+        "status": "new: optional UI sound, only when a need asks for one",
+        "layers": "micro"
+    },
+    "Cuelume": {
+        "status": "new: optional UI sound, only when a need asks for one",
+        "layers": "micro"
+    },
+    "@web-kits/audio": {
+        "status": "new: optional UI sound, only when a need asks for one",
+        "layers": "micro"
+    },
+    "Sketchfab": {
+        "status": "new: models for a 3D effect; check each licence",
+        "layers": "effect"
+    },
+    "ElevenLabs": {
+        "status": "new: generated UI sound effects, only when a need asks for one",
+        "layers": "micro"
+    },
+    "Splice": {
+        "status": "new: licensed UI sound samples, only when a need asks for one",
+        "layers": "micro"
+    },
+    "FMOD": {
+        "status": "out: game audio middleware, too heavy for web UI sound"
+    },
+    "RegExr": {
+        "status": "not a design source: a regex tester"
+    },
+    "AutoAnimate": {
+        "status": "new",
+        "layers": "7-8"
+    },
+    "React Spring": {
+        "status": "new",
+        "layers": "micro"
+    },
+    "Anime.js": {
+        "status": "new",
+        "layers": "micro"
+    },
+    "Lottie": {
+        "status": "new",
+        "layers": "effect"
+    },
+    "Paper Shaders": {
+        "status": "new: a decorative background; needs its SEC-B14 fallback",
+        "layers": "effect"
+    },
+    "ShaderGradient": {
+        "status": "new: a decorative background; needs its SEC-B14 fallback",
+        "layers": "effect"
+    },
+    "Unicorn Studio": {
+        "status": "new: a decorative background; needs its SEC-B14 fallback",
+        "layers": "effect"
+    },
+    "OGL": {
+        "status": "new: a decorative background; needs its SEC-B14 fallback",
+        "layers": "effect"
+    },
+    "Shadertoy": {
+        "kind": "reference",
+        "status": "new: shaders to read and port, never to copy"
+    },
+    "The Book of Shaders": {
+        "kind": "reading",
+        "status": "reading for the owner: a shader guide"
+    },
+    "gltfjsx": {
+        "status": "tool: turns a model into a React Three Fiber component",
+        "layers": "tool"
+    },
+    "gltfpack": {
+        "status": "new: compresses a model before it ships",
+        "layers": "check"
+    },
+    "Needle Viewer": {
+        "status": "new: shows what a model will cost before it ships",
+        "layers": "check"
+    },
+    "Game UI Database": {
+        "status": "new: HUD and dense-screen references for consoles",
+        "layers": "inspo"
+    },
+    "HUDS+GUIS": {
+        "status": "new: HUD and dense-screen references for consoles",
+        "layers": "inspo"
+    },
+    "Interface In Game": {
+        "status": "new: HUD and dense-screen references for consoles",
+        "layers": "inspo"
+    }
+}

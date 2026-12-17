@@ -1,0 +1,188 @@
+[
+    {
+        "name": "tweakcn",
+        "url": "https://tweakcn.com",
+        "kind": "web tool",
+        "status": "vetted 2026-12-11: theme generator, read by URL; Apache-2.0",
+        "layers": "1-2",
+        "description": "Visual theme editor that writes shadcn tokens."
+    },
+    {
+        "name": "dresscode",
+        "url": "https://dresscodeui.com",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-12)",
+        "layers": "1-2, 9, 11",
+        "description": "Themes, fonts and section blocks."
+    },
+    {
+        "name": "PanelUI",
+        "url": "https://panelui.dev/docs/web",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @panelui; 88 Base UI, 0 Radix; healthy 98.5; MIT per site",
+        "layers": "3, 5-8, 10, 12",
+        "description": "Dense app components on Base UI."
+    },
+    {
+        "name": "Taut UI",
+        "url": "https://taut-ui.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @taut-ui; 39 Base UI primitives; healthy 98.1; licence not stated",
+        "layers": "3",
+        "description": "Primitives with pressed-surface detail."
+    },
+    {
+        "name": "coss",
+        "url": "https://coss.com/ui",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @coss; 54 Base UI primitives, blocks pull them; healthy 96.2; ledger: permanently banned (2026-12-12)",
+        "description": "Base UI primitives and blocks."
+    },
+    {
+        "name": "HextaUI",
+        "url": "https://hextaui.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @hextaui; 62 Base UI, 0 Radix; healthy 98.7; MIT core, Pro $79 / $249 one-time; ledger: permanently banned (2026-12-12)",
+        "description": "Components for chat, forms, navigation and overlays."
+    },
+    {
+        "name": "gridcn",
+        "url": "https://gridcn.vercel.app",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @gridcn; pulls shadcn primitives; healthy 98.6; licence not stated",
+        "layers": "7-8, 10",
+        "description": "Data grid and table blocks."
+    },
+    {
+        "name": "ilinxa",
+        "url": "https://ui.ilinxa.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @ilinxa; pulls shadcn primitives; healthy 98.7; open-source claim only",
+        "layers": "5-8, 10, 12",
+        "description": "Kanban, node editor, data and app-shell blocks."
+    },
+    {
+        "name": "Kibo UI",
+        "url": "https://www.kibo-ui.com",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-11)",
+        "description": "Composable patterns such as kanban and gantt."
+    },
+    {
+        "name": "AtroUI",
+        "url": "https://www.atroui.com",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-12)",
+        "layers": "3, 9",
+        "description": "Section blocks and primitives."
+    },
+    {
+        "name": "Velora",
+        "url": "https://velora.colorlib.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @velora; no primitives; healthy 98.6; MIT free tier, paid tiers coming",
+        "layers": "9, 12",
+        "description": "Marketing sections and navbars."
+    },
+    {
+        "name": "Facade",
+        "url": "https://facadeui.dev",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-12)",
+        "layers": "9, 11, micro",
+        "description": "Landing sections and templates."
+    },
+    {
+        "name": "Tailark",
+        "url": "https://tailark.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @tailark; degraded 75.1; mostly paywalled; 4 Radix items; free tier, $249 / $299 / $499 one-time",
+        "layers": "9, 11",
+        "description": "Marketing blocks."
+    },
+    {
+        "name": "Ikada",
+        "url": "https://sproutboat.com/ikada",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-12)",
+        "layers": "3, 10",
+        "description": "Dashboard and chart components."
+    },
+    {
+        "name": "dashboardcn",
+        "url": "https://dashboardcn.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @dashboardcn; pulls shadcn names that install as Base UI; healthy 98.4; MIT",
+        "layers": "10",
+        "description": "Dashboard blocks."
+    },
+    {
+        "name": "Dashboard Blocks",
+        "url": "https://www.dashboardblocks.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @dashboardblocks at /r/base-vega/; healthy 97.9; MIT free tier, $59 / $279 one-time; ledger: permanently banned (2026-12-12)",
+        "description": "Dashboard and app-shell blocks."
+    },
+    {
+        "name": "Hirael",
+        "url": "https://hirael.com",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-11)",
+        "description": "Blocks and app shells with a Base UI variant."
+    },
+    {
+        "name": "ndeko",
+        "url": "https://ui.ndekocode.dev",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @ndeko; 132 Base UI, 0 Radix, 18 React Aria (ported to Base UI on land); healthy 96.2; MIT; strip its theme and primitives",
+        "layers": "3, 5-8, 9, 10, 11, 12",
+        "description": "Large block library that pulls its own primitives by URL."
+    },
+    {
+        "name": "7ovr",
+        "url": "https://7ovr.com",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-12)",
+        "layers": "9, 10, 11, 12",
+        "description": "Blocks and page kits on Base UI."
+    },
+    {
+        "name": "shadcnblocks",
+        "url": "https://shadcnblocks.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @shadcnblocks; degraded 74.9; paywalled, base unknown; $149 / $299 / $399 one-time",
+        "layers": "9, 11",
+        "description": "Large marketing block catalogue."
+    },
+    {
+        "name": "minidev",
+        "url": "https://ui.minidev.pro",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-12)",
+        "layers": "3, 5-8, 10, 12",
+        "description": "Components and navigation on Base UI."
+    },
+    {
+        "name": "blode",
+        "url": "https://blode.co/ui",
+        "kind": "registry",
+        "status": "ledger: permanently banned (2026-12-12)",
+        "description": "Primitives and chrome."
+    },
+    {
+        "name": "Animate UI",
+        "url": "https://animate-ui.com",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @animate-ui; Base variants import the old @base-ui-components/react, rewrite to @base-ui/react; healthy 98.7; MIT plus Commons Clause",
+        "layers": "3, micro, effect",
+        "description": "Animated primitives with Base and Radix variants."
+    },
+    {
+        "name": "SmoothUI",
+        "url": "https://smoothui.dev",
+        "kind": "registry",
+        "status": "vetted 2026-12-11: registry @smoothui; 31 Base UI, 6 Radix (ported to Base UI on land); healthy 98.7; MIT",
+        "layers": "micro, 9",
+        "description": "Micro-interactions and section blocks."
+    }
+]
