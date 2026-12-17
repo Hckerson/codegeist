@@ -1,0 +1,31 @@
+{
+    "name": "@codegeist/frontend",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "type-check": "node ../node_modules/typescript7/bin/tsc --noEmit"
+    },
+    "dependencies": {
+        "@base-ui/react": "^1.9.0",
+        "@forge/bridge": "^7.5.1",
+        "@tanstack/react-query": "^5.108.7",
+        "class-variance-authority": "0.7.1",
+        "colorjs.io": "0.7.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "tailwind-merge": "^3.7.3",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "tailwindcss": "^4.3.5",
+        "vite": "^8.4.4"
+    }
+}
