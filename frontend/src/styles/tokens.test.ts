@@ -9,9 +9,9 @@ const SOURCE_FILE = /\.(css|ts|tsx)$/;
 const DECLARATION = /^\s*(--[a-z0-9-]+)\s*:\s*([^;]*);/gm;
 
 const filledTokens = (css: string) =>
-    [...css.matchAll(DECLARATION)]
-        .filter(([, , value]) => value.trim() !== "")
-        .map(([, name]) => name);
+    [...css.matchAll(DECLARATION)].flatMap(([, name, value]) =>
+        name && value?.trim() ? [name] : [],
+    );
 
 const sourceText = () =>
     SOURCE_DIRS.map((dir) => join(FRONTEND_SRC, dir))

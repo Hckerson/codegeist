@@ -67,6 +67,7 @@
     --text-micro--font-weight: var(--font-weights-micro);
     --text-micro--letter-spacing: var(--letter-spacings-micro);
 
+    --spacing: var(--spacing-1);
     --spacing-sidebar: var(--sizes-sidebar);
     --spacing-sidebar-mobile: var(--sizes-sidebar-mobile);
     --spacing-sidebar-rail: var(--sizes-sidebar-rail);
@@ -135,6 +136,13 @@
     --gap-lg: var(--gaps-lg);
     --gap-xl: var(--gaps-xl);
 
+    --padding-xs: var(--paddings-xs);
+    --padding-sm: var(--paddings-sm);
+    --padding-md: var(--paddings-md);
+    --padding-lg: var(--paddings-lg);
+    --padding-xl: var(--paddings-xl);
+    --padding-2xl: var(--paddings-2xl);
+
     --margin-section-sm: var(--margins-section-sm);
     --margin-section-md: var(--margins-section-md);
     --margin-section-lg: var(--margins-section-lg);
@@ -162,6 +170,24 @@
 
     --default-transition-duration: var(--durations-fast);
     --default-transition-timing-function: var(--timing-functions-out);
+
+    --duration-fast: var(--durations-fast);
+    --duration-normal: var(--durations-normal);
+    --duration-slow: var(--durations-slow);
+    --duration-slower: var(--durations-slower);
+    --duration-stagger: var(--durations-stagger);
+    --duration-overlay-enter: var(--durations-overlay-enter);
+    --duration-overlay-exit: var(--durations-overlay-exit);
+
+    --z-base: var(--z-indices-base);
+    --z-dropdown: var(--z-indices-dropdown);
+    --z-sticky: var(--z-indices-sticky);
+    --z-fixed: var(--z-indices-fixed);
+    --z-modal-backdrop: var(--z-indices-modal-backdrop);
+    --z-modal: var(--z-indices-modal);
+    --z-popover: var(--z-indices-popover);
+    --z-tooltip: var(--z-indices-tooltip);
+    --z-skip-link: var(--z-indices-skip-link);
 }
 
 @layer base {
@@ -218,6 +244,10 @@
 :focus-visible {
     outline: var(--outline-widths-focus) solid var(--colors-focus);
     outline-offset: var(--outline-offsets-focus);
+}
+
+.focus-inset:focus-visible {
+    outline-offset: var(--outline-offsets-focus-inset);
 }
 
 @media (prefers-reduced-motion: reduce) {
