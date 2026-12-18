@@ -72,11 +72,11 @@ export const componentTracker = (filename?: string): ComponentTracker => {
     };
 
     const markEnclosing = (): void => {
-        for (let index = stack.length - 1; index >= 0; index--) {
-            const name = functionName(stack[index]);
+        for (const node of [...stack].reverse()) {
+            const name = functionName(node);
 
             if (!name || !isComponentName(name)) continue;
-            if (!components.has(name)) components.set(name, stack[index]);
+            if (!components.has(name)) components.set(name, node);
 
             return;
         }

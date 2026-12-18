@@ -3,18 +3,25 @@
         "target": "ES2022",
         "lib": ["esnext"],
         "strict": true,
-        "noEmit": true,
-        "allowImportingTsExtensions": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "verbatimModuleSyntax": true,
+        "erasableSyntaxOnly": true,
+        "types": ["node"],
         "esModuleInterop": true,
         "module": "esnext",
         "moduleResolution": "bundler",
         "resolveJsonModule": true,
         "isolatedModules": true,
-        "incremental": true,
+        "skipLibCheck": true,
         "paths": {
             "@/*": ["./*"]
         }
     },
-    "include": ["src/**/*.ts", "tools/**/*.ts", "eslint.config.ts", "vitest.config.mts"],
+    "include": ["src/**/*.ts", "shared/**/*.ts"],
     "exclude": ["node_modules", "frontend", ".forge"]
 }

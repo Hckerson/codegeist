@@ -1,0 +1,15 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        "incremental": true,
+        "tsBuildInfoFile": "./tsconfig.tools.tsbuildinfo"
+    },
+    "include": [
+        "tools/**/*.ts",
+        "eslint.config.ts",
+        "vitest.config.mts"
+    ],
+    "exclude": ["node_modules", "frontend", ".forge"]
+}

@@ -31,7 +31,8 @@ A tagged snapshot of the Resources section of [stealth.pm](${SOURCE}): outside s
 - **Status:** \`new\` means nobody has vetted it yet. Every site is vetted like any other source before it is used; banned and lint-banned sources are left out of this file; \`docs/source-ledger.md\` and \`eslint.config.ts\` keep the record.
 `;
 
-const cell = (text: string) => text.replaceAll("|", "\\|").replaceAll("\n", " ");
+const cell = (text: string) =>
+    text.replaceAll("|", "\\|").replaceAll("\n", " ");
 
 const usedBy = (base: string, layers?: string) =>
     layers ? `${base}; layers ${layers}` : base;
@@ -45,7 +46,8 @@ const row = (site: Site, overrides: Record<string, Override>) => {
 const additionRow = (addition: Addition) =>
     `| [${cell(addition.name)}](${addition.url}) | ${addition.kind} | ${cell(addition.status)} | ${usedBy(PAGE_AGENT, addition.layers)} | ${cell(addition.description)} |`;
 
-const TABLE_HEAD = "| Site | Kind | Status | Used by | What it is |\n| --- | --- | --- | --- | --- |";
+const TABLE_HEAD =
+    "| Site | Kind | Status | Used by | What it is |\n| --- | --- | --- | --- | --- |";
 
 const additionsSection = (additions: Addition[]) => {
     if (additions.length === 0) return "";
@@ -61,7 +63,8 @@ const isBanned = (status?: string) =>
 
 const group = <T>(items: T[], key: (item: T) => string) => {
     const groups = new Map<string, T[]>();
-    for (const item of items) groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
+    for (const item of items)
+        groups.set(key(item), [...(groups.get(key(item)) ?? []), item]);
     return groups;
 };
 
@@ -70,18 +73,26 @@ export const renderDirectory = (
     subgroups: readonly string[],
     overrides: Record<string, Override>,
     additions: Addition[] = [],
-    ledger: LedgerBans = { names: new Set(), hosts: new Set(), namespaces: new Set() },
+    ledger: LedgerBans = {
+        names: new Set(),
+        hosts: new Set(),
+        namespaces: new Set(),
+    },
 ) => {
     const kept = sites.filter(
-        (site) => !isBanned(overrides[site.name]?.status) && !isInLedger(ledger, site.name, site.url),
+        (site) =>
+            !isBanned(overrides[site.name]?.status) &&
+            !isInLedger(ledger, site.name, site.url),
     );
     const listed = additions.filter(
-        (addition) => !isBanned(addition.status) && !isInLedger(ledger, addition.name, addition.url),
+        (addition) =>
+            !isBanned(addition.status) &&
+            !isInLedger(ledger, addition.name, addition.url),
     );
     const bySubgroup = group(kept, (site) => site.subgroup);
     const sections = subgroups.map((subgroup) => {
         const members = bySubgroup.get(subgroup) ?? [];
-        const title = `## [${subgroup[0].toUpperCase()}${subgroup.slice(1)}](${SOURCE}/${subgroup}) (${members.length})`;
+        const title = `## [${subgroup.charAt(0).toUpperCase()}${subgroup.slice(1)}](${SOURCE}/${subgroup}) (${members.length})`;
         if (members.length === 0) return `${title}\n\nNo sites listed.`;
         const topics = [...group(members, (site) => site.topic)].map(
             ([topic, list]) =>

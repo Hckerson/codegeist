@@ -2,4 +2,4 @@ packages:
   - "."
   - "frontend"
 allowBuilds:
-  iframe-resizer: set this to true or false
+  iframe-resizer: false

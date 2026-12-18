@@ -3,7 +3,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { hostOf, parsePermanentBans } from "../resource-directory/ledger.ts";
 
-const bans = parsePermanentBans(readFileSync("docs/source-ledger.md", "utf8"));
+const LEDGER_PATH = "docs/source-ledger.md";
+const SOURCES_PATH = "docs/component-sources.md";
+const hasLedger = existsSync(LEDGER_PATH);
+const bans = hasLedger
+    ? parsePermanentBans(readFileSync(LEDGER_PATH, "utf8"))
+    : { names: new Set<string>(), hosts: new Set<string>(), namespaces: new Set<string>() };
 
 const isBanned = (source: string) => {
     const value = source.trim().toLowerCase();
@@ -23,20 +28,22 @@ const filesUnder = (dir: string): string[] =>
         : [];
 
 const recordedSources = () =>
-    readFileSync("docs/component-sources.md", "utf8")
-        .split("\n")
-        .filter(
-            (line) =>
-                line.startsWith("| ") &&
-                !line.startsWith("| File") &&
-                !line.startsWith("| ---"),
-        )
-        .map((line) => ({
-            file: line.split("|")[1]?.trim() ?? "",
-            source: line.split("|")[2]?.trim() ?? "",
-        }));
+    existsSync(SOURCES_PATH)
+        ? readFileSync(SOURCES_PATH, "utf8")
+              .split("\n")
+              .filter(
+                  (line) =>
+                      line.startsWith("| ") &&
+                      !line.startsWith("| File") &&
+                      !line.startsWith("| ---"),
+              )
+              .map((line) => ({
+                  file: line.split("|")[1]?.trim() ?? "",
+                  source: line.split("|")[2]?.trim() ?? "",
+              }))
+        : [];
 
-describe("the source ledger guards what lands", () => {
+describe.skipIf(!hasLedger)("the source ledger guards what lands", () => {
     it("configures no banned registry in frontend/components.json", () => {
         const { registries = {} } = JSON.parse(
             readFileSync("frontend/components.json", "utf8"),

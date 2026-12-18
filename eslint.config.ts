@@ -11,7 +11,8 @@ const FRONTEND_VIEWS = [
 ];
 const FRONTEND_SOURCE = ["frontend/src/**/*.{ts,tsx}"];
 const BACKEND_SOURCE = ["src/**/*.ts"];
-const SOURCE = [...BACKEND_SOURCE, ...FRONTEND_SOURCE];
+const SHARED_SOURCE = ["shared/**/*.ts"];
+const SOURCE = [...BACKEND_SOURCE, ...SHARED_SOURCE, ...FRONTEND_SOURCE];
 const COMPONENTS = ["frontend/src/components/**/*.tsx"];
 const PRIMITIVES = ["frontend/src/components/ui/**/*.tsx"];
 const TESTS = ["**/*.test.ts"];
@@ -226,6 +227,7 @@ const starterConfig: ConfigArray = [
         files: BACKEND_SOURCE,
         rules: {
             "no-restricted-imports": restrictedImports([], []),
+            "starter/validated-resolver": "error",
         },
     },
     {

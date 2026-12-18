@@ -19,8 +19,8 @@ const installed = [
                 Record<string, string> | undefined
             >;
             return Object.keys({
-                ...manifest.dependencies,
-                ...manifest.devDependencies,
+                ...manifest["dependencies"],
+                ...manifest["devDependencies"],
             });
         }),
     ),

@@ -3,11 +3,12 @@
     "version": "0.1.0",
     "description": "Codegeist 2026 Atlassian Forge app with Vite Custom UI.",
     "private": true,
+    "packageManager": "pnpm@12.16.1",
     "scripts": {
         "dev:ui": "pnpm --filter @codegeist/frontend dev",
         "build:ui": "pnpm --filter @codegeist/frontend build",
         "format": "prettier --write .",
-        "type-check": "node node_modules/typescript7/bin/tsc --noEmit && pnpm --filter @codegeist/frontend type-check",
+        "type-check": "node node_modules/typescript7/bin/tsc --noEmit -p tsconfig.json && node node_modules/typescript7/bin/tsc -p tsconfig.tools.json && pnpm --filter @codegeist/frontend type-check",
         "lint": "eslint --flag unstable_native_nodejs_ts_config",
         "test": "vitest run",
         "resources": "node tools/resource-directory/run-refresh.ts",
@@ -17,11 +18,14 @@
     },
     "dependencies": {
         "@forge/api": "^8.6.1",
+        "@forge/events": "^3.0.13",
+        "@forge/kvs": "^2.1.5",
         "@forge/resolver": "^2.0.2",
         "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@types/node": "^22.20.7",
+        "@forge/cli": "16.2.0",
+        "@types/node": "^26.6.12",
         "@typescript-eslint/rule-tester": "^8.75.0",
         "@typescript-eslint/utils": "^8.75.0",
         "eslint": "^10.16.0",

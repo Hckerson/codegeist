@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 const srcDir = fileURLToPath(new URL("./src", import.meta.url));
+const sharedDir = fileURLToPath(new URL("../shared", import.meta.url));
 
 export default defineConfig({
     base: "./",
@@ -11,6 +12,7 @@ export default defineConfig({
     resolve: {
         alias: {
             "@": srcDir,
+            "@shared": sharedDir,
         },
     },
 });

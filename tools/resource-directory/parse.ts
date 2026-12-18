@@ -7,13 +7,14 @@ export interface Site {
     url: string;
 }
 
-const LD_JSON = /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g;
+const LD_JSON =
+    /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g;
 
 const isEntry = (value: Record<string, unknown>) =>
-    typeof value.url === "string" &&
-    typeof value.name === "string" &&
-    typeof value.description === "string" &&
-    typeof value.applicationCategory === "string";
+    typeof value["url"] === "string" &&
+    typeof value["name"] === "string" &&
+    typeof value["description"] === "string" &&
+    typeof value["applicationCategory"] === "string";
 
 const collect = (value: unknown, found: Record<string, unknown>[]) => {
     if (Array.isArray(value)) {
@@ -32,6 +33,7 @@ export const hostOf = (url: string) =>
 export const parseSites = (html: string, subgroup: string): Site[] => {
     const found: Record<string, unknown>[] = [];
     for (const [, block] of html.matchAll(LD_JSON)) {
+        if (!block) continue;
         try {
             collect(JSON.parse(block), found);
         } catch {
@@ -41,12 +43,12 @@ export const parseSites = (html: string, subgroup: string): Site[] => {
     const seen = new Set<string>();
     return found
         .map((entry) => ({
-            description: String(entry.description),
-            host: hostOf(String(entry.url)),
-            name: String(entry.name),
+            description: String(entry["description"]),
+            host: hostOf(String(entry["url"])),
+            name: String(entry["name"]),
             subgroup,
-            topic: String(entry.applicationCategory),
-            url: String(entry.url),
+            topic: String(entry["applicationCategory"]),
+            url: String(entry["url"]),
         }))
         .filter((site) => {
             if (site.host === "stealth.pm" || seen.has(site.url)) return false;
