@@ -1,9 +1,6 @@
-import { ok, type ResolverResult } from "../lib/result.ts";
+import type { ActionOutput } from "../../shared/actions";
 
-export type HealthPayload = {
-    status: "ok";
-    runtime: "forge";
-};
-
-export const getHealth = (): ResolverResult<HealthPayload> =>
-    ok({ status: "ok", runtime: "forge" });
+export const getHealth = (): ActionOutput<"health"> => ({
+    status: "ok",
+    runtime: "forge",
+});

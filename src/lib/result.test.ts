@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { INVALID_PAYLOAD } from "./constants.ts";
-import { fail, ok, parsePayload } from "./result.ts";
+import { INVALID_PAYLOAD } from "./constants";
+import { fail, ok, parsePayload } from "./result";
 
 const sampleSchema = z.object({ issueKey: z.string().min(1) });
 

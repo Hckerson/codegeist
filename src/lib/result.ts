@@ -1,9 +1,8 @@
 import type { z } from "zod";
-import { INVALID_PAYLOAD } from "./constants.ts";
+import { INVALID_PAYLOAD } from "./constants";
 
 export type ResolverResult<TData> =
-    | { ok: true; data: TData }
-    | { ok: false; code: string; message: string };
+    { ok: true; data: TData } | { ok: false; code: string; message: string };
 
 export const ok = <TData>(data: TData): ResolverResult<TData> => ({
     ok: true,

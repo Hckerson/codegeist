@@ -1,0 +1,37 @@
+export const JIRA_PAGE_SIZE = 100;
+
+export const JIRA_SEARCH_FIELDS =
+    "summary,description,created,resolutiondate,reporter,components,labels";
+
+export const INCIDENT_LABEL = "black-box-incident";
+
+export const INCIDENT_LIST_LIMIT = 20;
+
+export const LINKED_TICKET_LIMIT = 100;
+
+export const CONFLUENCE_PAGE_ID = /\/pages\/(\d+)/;
+
+export const CONFLUENCE_EDITOR_NAME = "Confluence editor";
+
+export const SUMMARY_MAX_LENGTH = 140;
+
+export const ANTIBODY_KEY_PREFIX = "antibody#";
+
+export const TRACKED_FIELDS: Readonly<
+    Record<string, "status" | "assignee" | "priority" | "link">
+> = {
+    status: "status",
+    assignee: "assignee",
+    priority: "priority",
+    Link: "link",
+};
+
+export const RESOLUTION_FIELD = "resolution";
+
+export const JIRA_STEPS = {
+    getIssue: "GET /rest/api/3/issue/{key}",
+    getChangelog: "GET /rest/api/3/issue/{key}/changelog",
+    getComments: "GET /rest/api/3/issue/{key}/comment",
+    searchIssues: "POST /rest/api/3/search/jql",
+    getRemoteLinks: "GET /rest/api/3/issue/{key}/remotelink",
+} as const;

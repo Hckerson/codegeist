@@ -1,26 +1,145 @@
 modules:
-  jira:globalPage:
-    - key: jira-global-page
-      resource: main-ui
-      resolver:
-        function: resolver
-      title: Triage Command
   jira:issuePanel:
-    - key: jira-issue-panel
+    - key: black-box-panel
       resource: main-ui
       resolver:
         function: resolver
-      title: Money-Path Triage
+      title: Black Box
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:globalPage:
+    - key: black-box-page
+      resource: main-ui
+      resolver:
+        function: resolver
+      title: Black Box
+  rovo:agent:
+    - key: black-box-agent
+      name: Black Box
+      description: Replays payment incidents minute by minute and recognises repeats with what they cost
+      prompt: resource:agent-prompt;prompt.md
+      conversationStarters:
+        - Replay this incident minute by minute
+        - Has this happened before, and what did it cost?
+        - Who is the only person who can fix our webhooks?
+      actions:
+        - replay-incident
+        - match-fingerprint
+        - explain-incident
+        - single-responders
+      skills:
+        - black-box-skill
+  rovo:skill:
+    - key: black-box-skill
+      source:
+        dir: agent/skills/black-box
+      dependencies:
+        tools:
+          - replay-incident
+          - match-fingerprint
+          - explain-incident
+          - single-responders
+  rovo:mcp:
+    - key: black-box-mcp
+      name: Black Box MCP
+      tools:
+        - replay-incident
+        - match-fingerprint
+        - explain-incident
+        - single-responders
+  action:
+    - key: replay-incident
+      name: Replay incident
+      function: replay-incident-fn
+      actionVerb: GET
+      description: Minute-by-minute timeline of a payment incident issue across Jira changes, comments, Confluence runbook edits and linked customer reports with amounts
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key of the incident, for example PAY-7
+    - key: match-fingerprint
+      name: Match past incidents
+      function: match-fingerprint-fn
+      actionVerb: GET
+      description: Past incidents (antibodies) that a Jira issue resembles, with the money they lost, their root cause and first checks
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key to compare, for example PAY-12
+    - key: explain-incident
+      name: Explain incident
+      function: explain-incident-fn
+      actionVerb: GET
+      description: Short narrative of a payment incident - customer reports, money exposed, first response and time to fix
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key of the incident, for example PAY-7
+    - key: single-responders
+      name: Single responders
+      function: single-responders-fn
+      actionVerb: GET
+      description: Components where only one person has ever responded to a resolved incident
+  consumer:
+    - key: staging-consumer
+      queue: staging-queue
+      function: staging-consumer-fn
   function:
     - key: resolver
       handler: index.handler
+    - key: replay-incident-fn
+      handler: index.replayIncident
+    - key: match-fingerprint-fn
+      handler: index.matchFingerprint
+    - key: explain-incident-fn
+      handler: index.explainIncident
+    - key: single-responders-fn
+      handler: index.singleResponders
+    - key: staging-consumer-fn
+      handler: index.stagingConsumer
 resources:
   - key: main-ui
     path: frontend/dist
+  - key: agent-prompt
+    path: agent/prompt
+permissions:
+  scopes:
+    read:jira-work:
+      allowImpersonation: true
+    write:jira-work:
+      allowImpersonation: true
+    read:jira-user: {}
+    storage:app: {}
+    read:page:confluence:
+      allowImpersonation: true
+    write:page:confluence:
+      allowImpersonation: true
+    read:space:confluence: {}
+    search:confluence: {}
+    read:graph:issue:jira: {}
+    read:graph:page:confluence: {}
+    read:graph:user:atlassian: {}
+    read:graph:team:atlassian: {}
 app:
+  id: ari:cloud:ecosystem::app/e1e45ff9-c539-48c2-b857-966bb8336b15
   runtime:
     name: nodejs26.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/e1e45ff9-c539-48c2-b857-966bb8336b15
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  rovo:
+    tag: blackbox
+    description: Replays payment incidents and recognises repeats with their cost
+    keywords:
+      - incident-replay
+      - payments
+      - postmortem
