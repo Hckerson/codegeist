@@ -62,6 +62,23 @@ export function SeedForm() {
                         <p className="text-text-secondary">
                             {SETUP_COPY.seedPages(seed.data.pageIds.length)}
                         </p>
+                        {seed.data.pageErrors.length > 0 ? (
+                            <div
+                                role="status"
+                                className="border-warning bg-warning-light text-text flex flex-col gap-1 rounded-md border p-3"
+                            >
+                                <p>
+                                    {SETUP_COPY.seedPageErrors(
+                                        seed.data.pageErrors.length,
+                                    )}
+                                </p>
+                                <ul className="text-caption flex flex-col gap-1 font-mono">
+                                    {seed.data.pageErrors.map((pageError) => (
+                                        <li key={pageError}>{pageError}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ) : null}
                         <p className="text-text-secondary font-mono">
                             {seed.data.incidentKeys.join(", ")}
                         </p>

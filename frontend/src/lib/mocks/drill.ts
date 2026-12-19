@@ -24,4 +24,24 @@ export const MOCK_DRILL: ActionOutput<"getDrill"> = {
         moneySavedMinor: 162_200_000,
         verdict: "faster",
     },
+    stepCount: 5,
+    ticketsArrived: 5,
 };
+
+export const MOCK_DRILL_STARTED: ActionOutput<"startDrill"> = {
+    drillKey: MOCK_DRILL_KEY,
+    startedAt: "2026-12-19T09:00:00+01:00",
+};
+
+export const MOCK_DRILL_RUNNING: ActionOutput<"getDrill"> = {
+    drillKey: MOCK_DRILL_KEY,
+    status: "running",
+    score: null,
+    stepCount: 5,
+    ticketsArrived: 2,
+};
+
+export const MOCK_DRILL_START_FAILURE = {
+    code: "INTERNAL",
+    message: "The Forge resolver could not complete the request",
+} as const;

@@ -29,20 +29,54 @@ const { amaka, tunde, zainab } = MOCK_PEOPLE;
 
 const STEPS: Step[] = [
     [0, "jira", "created", zainab, "Customer charged twice on card checkout"],
-    [0, "money", "money", null, "Customer ticket: charged twice for ₦18,500", 1_850_000],
+    [
+        0,
+        "money",
+        "money",
+        null,
+        "Customer ticket: charged twice for ₦18,500",
+        1_850_000,
+    ],
     [4, "jira", "priority", zainab, "Priority raised to Highest"],
     [7, "people", "joined", amaka, "Amaka Obi joined from Payments On-call"],
     [11, "jira", "comment", amaka, "14 duplicate charges in the last hour"],
-    [12, "money", "money", null, "13 more duplicate charges reported", 39_450_000],
+    [
+        12,
+        "money",
+        "money",
+        null,
+        "13 more duplicate charges reported",
+        39_450_000,
+    ],
     [18, "confluence", "page-version", amaka, "Opened runbook: Card retries"],
     [26, "jira", "status", amaka, "Status changed to Investigating"],
     [34, "people", "joined", tunde, "Tunde Bakare joined from Card Platform"],
     [41, "jira", "comment", tunde, "Webhook retry fired before ack was stored"],
-    [47, "money", "money", null, "49 more duplicate charges reported", 127_600_000],
+    [
+        47,
+        "money",
+        "money",
+        null,
+        "49 more duplicate charges reported",
+        127_600_000,
+    ],
     [58, "jira", "link", tunde, "Linked PAY-131: webhook idempotency key"],
     [72, "jira", "comment", tunde, "Retries paused on the card gateway"],
-    [79, "money", "money", null, "Final batch of duplicate charges", 45_700_000],
-    [96, "confluence", "page-version", tunde, "Runbook updated: check ack store"],
+    [
+        79,
+        "money",
+        "money",
+        null,
+        "Final batch of duplicate charges",
+        45_700_000,
+    ],
+    [
+        96,
+        "confluence",
+        "page-version",
+        tunde,
+        "Runbook updated: check ack store",
+    ],
     [108, "jira", "comment", zainab, "Refunds queued for 81 customers"],
     [122, "jira", "resolved", amaka, "Resolved: idempotency key restored"],
 ];
@@ -84,6 +118,7 @@ export const MOCK_REPLAY: Replay = {
     title: "Customer charged twice on card checkout",
     startedAt: STARTED_AT,
     resolvedAt: offsetAt(122),
+    status: { name: "Done", category: "done" },
     frames,
     exposure: [
         {
@@ -92,6 +127,7 @@ export const MOCK_REPLAY: Replay = {
             perHourMinor: 105_540_000,
         },
     ],
+    avatars: {},
     responders: [
         {
             ...amaka,

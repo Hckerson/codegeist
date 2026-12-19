@@ -14,6 +14,7 @@ export const MOCK_INCIDENTS: IncidentSummary[] = [
         component: "card-checkout",
         startedAt: MOCK_REPLAY.startedAt,
         resolvedAt: MOCK_REPLAY.resolvedAt,
+        status: MOCK_REPLAY.status,
         exposure: MOCK_REPLAY.exposure,
         hasAntibody: true,
     },
@@ -23,6 +24,7 @@ export const MOCK_INCIDENTS: IncidentSummary[] = [
         component: "payouts",
         startedAt: "2026-11-27T14:20:00+01:00",
         resolvedAt: "2026-11-27T17:05:00+01:00",
+        status: { name: "Done", category: "done" },
         exposure: [
             {
                 currency: MOCK_CURRENCY,
@@ -38,6 +40,7 @@ export const MOCK_INCIDENTS: IncidentSummary[] = [
         component: "ledger",
         startedAt: "2026-12-17T10:45:00+01:00",
         resolvedAt: null,
+        status: { name: "In Progress", category: "indeterminate" },
         exposure: [
             {
                 currency: MOCK_CURRENCY,
@@ -48,6 +51,8 @@ export const MOCK_INCIDENTS: IncidentSummary[] = [
         hasAntibody: false,
     },
 ];
+
+export const MOCK_PANEL_ISSUE_KEY = "PAY-160";
 
 export const MOCK_MATCHES: AntibodyMatch[] = [
     {
@@ -72,6 +77,25 @@ export const MOCK_MATCHES: AntibodyMatch[] = [
         matchedSignals: ["charged twice", "webhook retry"],
         matchedKeywords: ["card", "duplicate"],
         sameComponent: true,
+    },
+    {
+        antibody: {
+            id: "antibody-pay-118",
+            incidentKey: "PAY-118",
+            title: "Bank transfer payouts stuck in pending",
+            component: "payouts",
+            signals: ["payment pending", "settlement"],
+            keywords: ["transfer", "pending", "payout"],
+            rootCauseStep: null,
+            firstChecks: [],
+            moneyLost: [{ amountMinor: 930_000_000, currency: MOCK_CURRENCY }],
+            timeToFixMinutes: 165,
+            createdAt: "2026-11-27T17:30:00+01:00",
+        },
+        score: 0.31,
+        matchedSignals: ["payment pending"],
+        matchedKeywords: ["pending"],
+        sameComponent: false,
     },
 ];
 

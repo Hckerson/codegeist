@@ -1,6 +1,6 @@
 import { skipToken, useMutation, useQuery } from "@tanstack/react-query";
 import { ACTION_KEYS, type ActionInput } from "@shared/actions";
-import { drillRefetchInterval } from "@/lib/drill/polling";
+import { drillRefetchInterval, drillRetry } from "@/lib/drill/polling";
 import { forgeClient } from "@/lib/forge-client";
 
 export const useStartDrill = () =>
@@ -15,5 +15,7 @@ export const useDrill = (drillKey: string | null) =>
         queryFn: drillKey
             ? () => forgeClient.invoke(ACTION_KEYS.getDrill, { drillKey })
             : skipToken,
-        refetchInterval: (query) => drillRefetchInterval(query.state.data),
+        refetchInterval: (query) =>
+            drillRefetchInterval(query.state.data, query.state.error),
+        retry: drillRetry,
     });

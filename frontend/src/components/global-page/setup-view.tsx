@@ -1,5 +1,7 @@
+import { AntibodyForm } from "@/components/global-page/antibody-form";
 import { PostmortemForm } from "@/components/global-page/postmortem-form";
 import { SeedForm } from "@/components/global-page/seed-form";
+import { StageForm } from "@/components/global-page/stage-form";
 import { TAB_COPY } from "@/lib/constants";
 
 export function SetupView() {
@@ -12,6 +14,8 @@ export function SetupView() {
                 {TAB_COPY.setup}
             </h1>
             <SeedForm />
+            <StageForm />
+            <AntibodyForm />
             <PostmortemForm />
         </section>
     );

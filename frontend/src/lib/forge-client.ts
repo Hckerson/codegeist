@@ -75,7 +75,10 @@ export const forgeClient = {
     context: async (): Promise<ForgeViewContext> => {
         const parsed = viewContextSchema.safeParse(await view.getContext());
         if (!parsed.success) {
-            throw new ForgeBridgeError("INVALID_CONTEXT", BRIDGE_REQUEST_FAILED);
+            throw new ForgeBridgeError(
+                "INVALID_CONTEXT",
+                BRIDGE_REQUEST_FAILED,
+            );
         }
         const history = await view.createHistory().catch(() => null);
         return {
@@ -88,6 +91,7 @@ export const forgeClient = {
         const history = await pageHistory();
         history.push(path);
     },
+    followProductTheme: () => view.theme.enable(),
     openModule: (moduleKey: ForgeModuleKey, path: string) =>
         router.navigate({ target: NAVIGATION_TARGET_MODULE, moduleKey, path }),
 };

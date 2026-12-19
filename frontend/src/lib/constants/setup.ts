@@ -1,0 +1,46 @@
+export const SETUP_COPY = {
+    projectKey: "Jira project key",
+    projectKeyHint: "Uppercase, e.g. PAY",
+    spaceKey: "Confluence space key",
+    spaceKeyOptional: "Optional. Adds a runbook page per seeded incident.",
+    seed: "Seed workspace",
+    seedHint: "Creates past incidents, runbook pages and antibodies instantly.",
+    seedDone: (incidents: number, antibodies: number) =>
+        `Seeded ${incidents} incidents and ${antibodies} antibodies.`,
+    stage: "Stage incident",
+    stageHint: "Plays a live incident onto this site over 20 to 40 minutes.",
+    stageDone: (incidentKey: string) => `Staging ${incidentKey}.`,
+    staging: "Staging…",
+    stageSteps: (steps: number) => `${steps} steps scheduled.`,
+    stageFinishes: (time: string) => `Finishes around ${time}.`,
+    stageDrillHint:
+        "The incident plays out over about 20 to 40 minutes. Target this incident when you start a drill.",
+    antibody: "Save antibody",
+    antibodyHint:
+        "Remember this incident so the next one like it is recognised.",
+    issueKey: "Incident key",
+    rootCause: "Root-cause step",
+    firstChecks: "First checks, one per line",
+    antibodyConfirm: (issueKey: string) =>
+        `Save an antibody for ${issueKey}? Future issues will be matched against it.`,
+    rootCauseOptional: "Optional. The step that actually fixed it.",
+    firstChecksHint: "One check per line, in the order to run them.",
+    antibodyDone: (incidentKey: string) => `Antibody saved for ${incidentKey}.`,
+    signals: "Signals",
+    keywords: "Keywords",
+    moneyLost: "Money lost",
+    none: "None",
+    postmortem: "Save postmortem",
+    postmortemHint: "Writes the replay-drafted postmortem to Confluence.",
+    postmortemConfirm: (issueKey: string, spaceKey: string) =>
+        `Write the ${issueKey} postmortem to the ${spaceKey} space? An existing postmortem gets a new version.`,
+    postmortemDone: "Postmortem saved.",
+    openPage: "Open page",
+    seeding: "Seeding…",
+    saving: "Saving…",
+    seedPages: (pages: number) => `${pages} runbook pages created.`,
+    seedPageErrors: (count: number) =>
+        `${count} runbook pages or links failed:`,
+    pageId: "Page ID",
+    errorCode: "Error code",
+} as const;

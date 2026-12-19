@@ -1,0 +1,18 @@
+export const PANEL_COPY = {
+    heading: "Seen this before?",
+    matchTitle: (incidentKey: string) => `This looks like ${incidentKey} again`,
+    score: "Match",
+    scorePercent: (percent: number) => `${percent}% match`,
+    moneyJoin: " + ",
+    moneyLost: "Lost last time",
+    timeToFix: "Time to fix",
+    rootCause: "Root cause",
+    firstChecks: "Check these first",
+    matchedSignals: "Matched on",
+    sameComponent: "Same component",
+    singleResponder: (name: string) => `Only ${name} has fixed this before`,
+    replay: "Replay this",
+    noMatch: "No past incident looks like this one yet.",
+    replayFailed: "Couldn't open the replay. Try again.",
+    noIssue: "Open an issue to check it against past incidents.",
+} as const;
