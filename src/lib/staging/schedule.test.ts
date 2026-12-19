@@ -105,6 +105,36 @@ describe("drill pacing", () => {
         expect(offsets.at(-1)).toBe(DRILL_MAX_TOTAL_SECONDS);
     });
 
+    it("never runs past the cap when many tickets arrive late", () => {
+        const late = Array.from({ length: 50 }, (_, index) =>
+            after(4 * 3600 + index),
+        );
+        const offsets = drillOffsets(created, late);
+        expect(Math.max(...offsets)).toBeLessThanOrEqual(
+            DRILL_MAX_TOTAL_SECONDS,
+        );
+        expect(offsets[0]).toBeGreaterThanOrEqual(DRILL_FIRST_DELAY_SECONDS);
+        expect(
+            offsets.every(
+                (offset, index) =>
+                    index === 0 || offset > (offsets[index - 1] ?? 0),
+            ),
+        ).toBe(true);
+    });
+
+    it("keeps the full gap when tickets cluster at the end", () => {
+        const offsets = drillOffsets(created, [
+            after(60),
+            after(4 * 3600 - 2),
+            after(4 * 3600 - 1),
+            after(4 * 3600),
+        ]);
+        expect(offsets.at(-1)).toBe(DRILL_MAX_TOTAL_SECONDS);
+        expect((offsets.at(-1) ?? 0) - (offsets.at(-2) ?? 0)).toBe(
+            DRILL_MIN_GAP_SECONDS,
+        );
+    });
+
     it("returns nothing for an incident without tickets", () => {
         expect(drillOffsets(created, [])).toEqual([]);
     });

@@ -80,19 +80,27 @@ export const drillOffsets = (
         longest > DRILL_MAX_TOTAL_SECONDS
             ? DRILL_MAX_TOTAL_SECONDS / longest
             : 1;
-    const offsets: number[] = [];
+    const gap = Math.min(
+        DRILL_MIN_GAP_SECONDS,
+        (DRILL_MAX_TOTAL_SECONDS - DRILL_FIRST_DELAY_SECONDS) /
+            Math.max(raw.length - 1, 1),
+    );
+    const forward: number[] = [];
     for (const offset of raw) {
-        const previous = offsets.at(-1);
-        offsets.push(
-            Math.round(
-                Math.max(
-                    offset * scale,
-                    previous === undefined
-                        ? DRILL_FIRST_DELAY_SECONDS
-                        : previous + DRILL_MIN_GAP_SECONDS,
-                ),
+        const previous = forward.at(-1);
+        forward.push(
+            Math.max(
+                offset * scale,
+                previous === undefined
+                    ? DRILL_FIRST_DELAY_SECONDS
+                    : previous + gap,
             ),
         );
     }
-    return offsets;
+    const last = forward.length - 1;
+    return forward.map((offset, index) =>
+        Math.round(
+            Math.min(offset, DRILL_MAX_TOTAL_SECONDS - (last - index) * gap),
+        ),
+    );
 };

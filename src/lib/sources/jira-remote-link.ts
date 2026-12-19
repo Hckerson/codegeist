@@ -1,6 +1,6 @@
 import { route } from "@forge/api";
 import { z } from "zod";
-import { POSTMORTEM_LINK, SOURCE_STEPS } from "../constants";
+import { SOURCE_STEPS } from "../constants";
 import { SourceError, type jiraAs } from "./jira";
 
 type Jira = ReturnType<typeof jiraAs>;
@@ -9,6 +9,7 @@ const createdLinkSchema = z.object({ id: z.number() });
 
 export type RemoteLinkInput = {
     globalId: string;
+    relationship: string;
     url: string;
     title: string;
 };
@@ -28,7 +29,7 @@ export const addRemoteLink = async (
             },
             body: JSON.stringify({
                 globalId: link.globalId,
-                relationship: POSTMORTEM_LINK.relationship,
+                relationship: link.relationship,
                 object: { url: link.url, title: link.title },
             }),
         },

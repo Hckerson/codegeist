@@ -28,6 +28,7 @@ const replay: Replay = {
     title: "Charged twice <webhook>",
     startedAt: "2026-12-18T14:00:00.000Z",
     resolvedAt: "2026-12-18T15:00:00.000Z",
+    status: { name: "Done", category: "done" },
     frames: [
         ["e1", "14:00", "created", "PAY-7 opened"],
         ["e2", "14:05", "comment", "looking"],
@@ -43,6 +44,7 @@ const replay: Replay = {
         eventOffsetMinutes: 0,
     })),
     exposure: [{ currency: "NGN", totalMinor: 410_000_000, perHourMinor: 1 }],
+    avatars: {},
     responders: [
         {
             accountId: "a1",

@@ -58,4 +58,19 @@ export const SOURCE_STEPS = {
     createPage: "POST /wiki/api/v2/pages",
     updatePage: "PUT /wiki/api/v2/pages/{id}",
     addRemoteLink: "POST /rest/api/3/issue/{key}/remotelink",
+    getProperty: "GET /wiki/api/v2/pages/{id}/properties",
+    createProperty: "POST /wiki/api/v2/pages/{id}/properties",
+    updateProperty: "PUT /wiki/api/v2/pages/{id}/properties/{propertyId}",
 } as const;
+
+export const RUNBOOK_VERSION_MESSAGE = "Updated by Black Box seed";
+
+export const RUNBOOK_MARKER_KEY = "black-box-seed";
+
+export const RUNBOOK_EDITED_BY_PERSON =
+    "edited by a person, so seed left it unchanged";
+
+export const RUNBOOK_LINK = { relationship: "Runbook" } as const;
+
+export const POSTMORTEM_TITLE_TAKEN =
+    "another page in this space already has this title; rename or move it, then save again";

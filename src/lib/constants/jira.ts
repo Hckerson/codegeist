@@ -1,7 +1,7 @@
 export const JIRA_PAGE_SIZE = 100;
 
 export const JIRA_SEARCH_FIELDS =
-    "summary,description,created,resolutiondate,reporter,components,labels";
+    "summary,description,created,resolutiondate,reporter,components,labels,status";
 
 export const INCIDENT_LABEL = "black-box-incident";
 
@@ -34,4 +34,7 @@ export const JIRA_STEPS = {
     getComments: "GET /rest/api/3/issue/{key}/comment",
     searchIssues: "POST /rest/api/3/search/jql",
     getRemoteLinks: "GET /rest/api/3/issue/{key}/remotelink",
+    getUsers: "GET /rest/api/3/user/bulk",
 } as const;
+
+export const AVATAR_SIZE = "32x32";

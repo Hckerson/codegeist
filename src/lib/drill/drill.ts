@@ -12,12 +12,14 @@ import { exposureOf, parseAmounts } from "../money";
 import { incidentEvents, linkedTickets } from "../replay/build";
 import { issueText } from "../replay/jira-events";
 import { adfToText } from "../sources/adf";
-import { getIssue, jiraAs } from "../sources/jira";
+import { getIssue, jiraAs, SourceError } from "../sources/jira";
 import type { JiraIssue } from "../sources/jira-schemas";
 import { issueTypeId } from "../staging/jira-meta";
 import { createIssue } from "../staging/jira-write";
+import { scriptedEvents, scriptedResolvedAt } from "../staging/seed-script";
 import {
     actorAt,
+    getRun,
     pushStep,
     saveRun,
     stagingActors,
@@ -114,11 +116,13 @@ export const beginDrill = async (
 
 const metricsOf = async (issue: JiraIssue): Promise<ResponseMetrics> => {
     const tickets = await linkedTickets(issue.key);
-    const events = await incidentEvents(issue, tickets);
+    const events = scriptedEvents(issue, await incidentEvents(issue, tickets));
     const startedAt = iso(issue.fields.created);
-    const endedAt = issue.fields.resolutiondate
-        ? iso(issue.fields.resolutiondate)
-        : new Date().toISOString();
+    const endedAt =
+        scriptedResolvedAt(issue) ??
+        (issue.fields.resolutiondate
+            ? iso(issue.fields.resolutiondate)
+            : new Date().toISOString());
     const [exposure] = exposureOf(
         [issue, ...tickets].flatMap((item) => parseAmounts(issueText(item))),
         startedAt,
@@ -134,12 +138,20 @@ export const drillStatus = async (
         await kvs.get(recordKey(drillKey)),
     );
     if (!record.success) {
-        throw new Error(DRILL_NOT_FOUND);
+        throw new SourceError(404, DRILL_NOT_FOUND);
     }
     const jira = jiraAs();
-    const drill = await getIssue(jira, drillKey);
+    const [drill, run, arrived] = await Promise.all([
+        getIssue(jira, drillKey),
+        getRun(record.data.runId),
+        linkedTickets(drillKey),
+    ]);
+    const progress = {
+        stepCount: Math.max(run?.steps.length ?? 0, 1),
+        ticketsArrived: arrived.length,
+    };
     if (!drill.fields.resolutiondate) {
-        return { drillKey, status: "running", score: null };
+        return { drillKey, status: "running", score: null, ...progress };
     }
     const original = await getIssue(jira, record.data.originalKey);
     const [originalMetrics, drillMetrics] = await Promise.all([
@@ -150,5 +162,6 @@ export const drillStatus = async (
         drillKey,
         status: "done",
         score: scoreDrill(originalMetrics, drillMetrics),
+        ...progress,
     };
 };

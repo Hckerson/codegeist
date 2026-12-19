@@ -51,6 +51,7 @@ export const ACTIONS = {
             incidentKeys: z.array(z.string()),
             pageIds: z.array(z.string()),
             antibodyCount: z.number().int().nonnegative(),
+            pageErrors: z.array(z.string()),
         }),
     },
     stageIncident: {
@@ -73,6 +74,8 @@ export const ACTIONS = {
         output: z.object({
             drillKey: z.string(),
             status: z.enum(["running", "done"]),
+            stepCount: z.number().int().positive(),
+            ticketsArrived: z.number().int().nonnegative(),
             score: drillScoreSchema.nullable(),
         }),
     },

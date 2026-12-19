@@ -1,12 +1,18 @@
 import { asUser, route } from "@forge/api";
 import type { z } from "zod";
-import { JIRA_PAGE_SIZE, JIRA_SEARCH_FIELDS, JIRA_STEPS } from "../constants";
+import {
+    AVATAR_SIZE,
+    JIRA_PAGE_SIZE,
+    JIRA_SEARCH_FIELDS,
+    JIRA_STEPS,
+} from "../constants";
 import {
     changelogPageSchema,
     commentPageSchema,
     issueSchema,
     remoteLinksSchema,
     searchPageSchema,
+    userAvatarsPageSchema,
     type ChangelogEntry,
     type JiraComment,
     type JiraIssue,
@@ -122,3 +128,28 @@ export const getRemoteLinks = async (
         remoteLinksSchema,
         JIRA_STEPS.getRemoteLinks,
     );
+
+export const getAvatars = async (
+    jira: Jira,
+    accountIds: readonly string[],
+): Promise<Record<string, string>> => {
+    const ids = [...new Set(accountIds)].slice(0, JIRA_PAGE_SIZE);
+    if (ids.length === 0) {
+        return {};
+    }
+    const query = new URLSearchParams([
+        ["maxResults", String(ids.length)],
+        ...ids.map((id): [string, string] => ["accountId", id]),
+    ]);
+    const page = await readJson(
+        await jira.requestJira(route`/rest/api/3/user/bulk?${query}`),
+        userAvatarsPageSchema,
+        JIRA_STEPS.getUsers,
+    );
+    return Object.fromEntries(
+        page.values.flatMap(({ accountId, avatarUrls }) => {
+            const url = avatarUrls?.[AVATAR_SIZE];
+            return url ? [[accountId, url]] : [];
+        }),
+    );
+};

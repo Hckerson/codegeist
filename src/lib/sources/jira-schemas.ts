@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { INCIDENT_STATUS_CATEGORIES } from "../../../shared/replay";
 
 export const jiraUserSchema = z
     .object({
@@ -7,6 +8,15 @@ export const jiraUserSchema = z
     })
     .nullable()
     .catch(null);
+
+export const userAvatarsPageSchema = z.object({
+    values: z.array(
+        z.object({
+            accountId: z.string(),
+            avatarUrls: z.record(z.string(), z.string()).optional(),
+        }),
+    ),
+});
 
 export const issueFieldsSchema = z.object({
     summary: z.string().default(""),
@@ -19,6 +29,22 @@ export const issueFieldsSchema = z.object({
         .optional()
         .default([]),
     labels: z.array(z.string()).optional().default([]),
+    status: z
+        .object({
+            name: z.string(),
+            statusCategory: z.object({
+                key: z
+                    .enum(INCIDENT_STATUS_CATEGORIES)
+                    .catch(INCIDENT_STATUS_CATEGORIES[0]),
+            }),
+        })
+        .transform(({ name, statusCategory }) => ({
+            name,
+            category: statusCategory.key,
+        }))
+        .nullable()
+        .optional()
+        .catch(null),
 });
 
 export const issueSchema = z.object({
@@ -70,6 +96,8 @@ export const searchPageSchema = z.object({
 export const remoteLinksSchema = z.array(
     z.object({
         id: z.number(),
+        globalId: z.string().optional(),
+        relationship: z.string().optional(),
         object: z.object({ url: z.string(), title: z.string().default("") }),
     }),
 );

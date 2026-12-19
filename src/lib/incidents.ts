@@ -7,6 +7,7 @@ import { exposureOf, parseAmounts } from "./money";
 import { incidentEvents, linkedTickets } from "./replay/build";
 import { issueText } from "./replay/jira-events";
 import { getIssue, jiraAs, searchIssues } from "./sources/jira";
+import { scriptedResolvedAt } from "./staging/seed-script";
 import type { JiraIssue } from "./sources/jira-schemas";
 import { singleResponders } from "./timeline/responders";
 
@@ -28,15 +29,18 @@ export const listIncidents = async (): Promise<IncidentSummary[]> => {
         issues.map(async (issue) => {
             const tickets = await linkedTickets(issue.key);
             const startedAt = new Date(issue.fields.created).toISOString();
-            const resolvedAt = issue.fields.resolutiondate
-                ? new Date(issue.fields.resolutiondate).toISOString()
-                : null;
+            const resolvedAt =
+                scriptedResolvedAt(issue) ??
+                (issue.fields.resolutiondate
+                    ? new Date(issue.fields.resolutiondate).toISOString()
+                    : null);
             return {
                 incidentKey: issue.key,
                 title: issue.fields.summary,
                 component: componentOf(issue),
                 startedAt,
                 resolvedAt,
+                status: issue.fields.status ?? null,
                 exposure: exposureOf(
                     [issue, ...tickets].flatMap((item) =>
                         parseAmounts(issueText(item)),

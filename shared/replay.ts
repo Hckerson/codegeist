@@ -21,6 +21,17 @@ export const TIMELINE_EVENT_KINDS = [
     "joined",
 ] as const;
 
+export const INCIDENT_STATUS_CATEGORIES = [
+    "new",
+    "indeterminate",
+    "done",
+] as const;
+
+export const incidentStatusSchema = z.object({
+    name: z.string(),
+    category: z.enum(INCIDENT_STATUS_CATEGORIES),
+});
+
 export const moneySchema = z.object({
     amountMinor: z.number().int().nonnegative(),
     currency: z.string().length(3),
@@ -74,9 +85,11 @@ export const replaySchema = z.object({
     title: z.string(),
     startedAt: z.iso.datetime({ offset: true }),
     resolvedAt: z.iso.datetime({ offset: true }).nullable(),
+    status: incidentStatusSchema.nullable(),
     frames: z.array(replayFrameSchema),
     exposure: z.array(exposureSchema),
     responders: z.array(responderSchema),
+    avatars: z.record(z.string(), z.url()),
 });
 
 export const incidentSummarySchema = z.object({
@@ -85,12 +98,16 @@ export const incidentSummarySchema = z.object({
     component: z.string().nullable(),
     startedAt: z.iso.datetime({ offset: true }),
     resolvedAt: z.iso.datetime({ offset: true }).nullable(),
+    status: incidentStatusSchema.nullable(),
     exposure: z.array(exposureSchema),
     hasAntibody: z.boolean(),
 });
 
 export type Money = z.infer<typeof moneySchema>;
 export type Exposure = z.infer<typeof exposureSchema>;
+export type IncidentStatus = z.infer<typeof incidentStatusSchema>;
+export type IncidentStatusCategory =
+    (typeof INCIDENT_STATUS_CATEGORIES)[number];
 export type Actor = z.infer<typeof actorSchema>;
 export type TimelineLane = (typeof TIMELINE_LANES)[number];
 export type TimelineEventKind = (typeof TIMELINE_EVENT_KINDS)[number];

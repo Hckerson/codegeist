@@ -1,15 +1,10 @@
 import { route } from "@forge/api";
 import { z } from "zod";
-import {
-    POSTMORTEM_VERSION_MESSAGE,
-    SOURCE_STEPS,
-    SPACE_NOT_FOUND,
-} from "../constants";
-import { textToStorage } from "../storage-format";
-import { confluenceAs, readJson, type Confluence } from "./confluence";
+import { SOURCE_STEPS, SPACE_NOT_FOUND } from "../constants";
+import { readJson, type Confluence } from "./confluence";
 import { SourceError } from "./jira";
 
-const createdPageSchema = z.object({
+const writtenPageSchema = z.object({
     id: z.string(),
     title: z.string(),
     _links: z
@@ -17,23 +12,41 @@ const createdPageSchema = z.object({
         .optional(),
 });
 
-const titledPagesSchema = z.object({
-    results: z.array(
-        z.object({
-            id: z.string(),
-            title: z.string(),
-            version: z.object({ number: z.number().int() }),
-        }),
-    ),
+const pageHeadSchema = z.object({
+    id: z.string(),
+    title: z.string(),
+    version: z.object({ number: z.number().int() }),
 });
+
+const titledPagesSchema = z.object({ results: z.array(pageHeadSchema) });
 
 const spacesSchema = z.object({
     results: z.array(z.object({ id: z.string(), key: z.string() })),
 });
 
+export type PageHead = z.infer<typeof pageHeadSchema>;
+
 export type PageDraft = { spaceId: string; title: string; storage: string };
 
+export type PageRevision = {
+    title: string;
+    storage: string;
+    versionMessage: string;
+};
+
 export type PublishedPage = { pageId: string; url: string };
+
+const JSON_HEADERS = {
+    Accept: "application/json",
+    "Content-Type": "application/json",
+};
+
+const publishedOf = (
+    page: z.infer<typeof writtenPageSchema>,
+): PublishedPage => ({
+    pageId: page.id,
+    url: `${page._links?.base ?? ""}${page._links?.webui ?? ""}`,
+});
 
 export const getSpaceId = async (
     confluence: Confluence,
@@ -56,44 +69,21 @@ export const getSpaceId = async (
     return space.id;
 };
 
-export const createPage = async (
+export const getPageHead = async (
     confluence: Confluence,
-    draft: PageDraft,
-): Promise<PublishedPage> => {
-    const page = await readJson(
-        await confluence.requestConfluence(route`/wiki/api/v2/pages`, {
-            method: "POST",
-            headers: JSON_HEADERS,
-            body: JSON.stringify({
-                spaceId: draft.spaceId,
-                status: "current",
-                title: draft.title,
-                body: { representation: "storage", value: draft.storage },
-            }),
-        }),
-        createdPageSchema,
-        SOURCE_STEPS.createPage,
+    pageId: string,
+): Promise<PageHead> =>
+    readJson(
+        await confluence.requestConfluence(route`/wiki/api/v2/pages/${pageId}`),
+        pageHeadSchema,
+        SOURCE_STEPS.getPage,
     );
-    return publishedOf(page);
-};
 
-const JSON_HEADERS = {
-    Accept: "application/json",
-    "Content-Type": "application/json",
-};
-
-const publishedOf = (
-    page: z.infer<typeof createdPageSchema>,
-): PublishedPage => ({
-    pageId: page.id,
-    url: `${page._links?.base ?? ""}${page._links?.webui ?? ""}`,
-});
-
-const findPageByTitle = async (
+export const findPageByTitle = async (
     confluence: Confluence,
     spaceId: string,
     title: string,
-) => {
+): Promise<PageHead | null> => {
     const { results } = await readJson(
         await confluence.requestConfluence(
             route`/wiki/api/v2/pages?space-id=${spaceId}&title=${title}&status=current`,
@@ -104,52 +94,69 @@ const findPageByTitle = async (
     return results.find((page) => page.title === title) ?? null;
 };
 
-export const upsertPage = async (
+export const createPage = async (
     confluence: Confluence,
     draft: PageDraft,
-): Promise<PublishedPage> => {
-    const existing = await findPageByTitle(
-        confluence,
-        draft.spaceId,
-        draft.title,
-    );
-    if (!existing) {
-        return createPage(confluence, draft);
-    }
-    const page = await readJson(
-        await confluence.requestConfluence(
-            route`/wiki/api/v2/pages/${existing.id}`,
-            {
-                method: "PUT",
+): Promise<PublishedPage> =>
+    publishedOf(
+        await readJson(
+            await confluence.requestConfluence(route`/wiki/api/v2/pages`, {
+                method: "POST",
                 headers: JSON_HEADERS,
                 body: JSON.stringify({
-                    id: existing.id,
+                    spaceId: draft.spaceId,
                     status: "current",
                     title: draft.title,
                     body: { representation: "storage", value: draft.storage },
-                    version: {
-                        number: existing.version.number + 1,
-                        message: POSTMORTEM_VERSION_MESSAGE,
-                    },
                 }),
-            },
+            }),
+            writtenPageSchema,
+            SOURCE_STEPS.createPage,
         ),
-        createdPageSchema,
-        SOURCE_STEPS.updatePage,
     );
-    return publishedOf(page);
-};
 
-export const createRunbookPage = async (
-    spaceKey: string,
-    title: string,
-    body: string,
-    accountId?: string,
-): Promise<PublishedPage> => {
-    const confluence = confluenceAs(accountId);
-    return createPage(confluence, {
-        spaceId: await getSpaceId(confluence, spaceKey),
-        title,
-        storage: textToStorage(body),
-    });
-};
+export const updatePage = async (
+    confluence: Confluence,
+    current: PageHead,
+    revision: PageRevision,
+): Promise<PublishedPage> =>
+    publishedOf(
+        await readJson(
+            await confluence.requestConfluence(
+                route`/wiki/api/v2/pages/${current.id}`,
+                {
+                    method: "PUT",
+                    headers: JSON_HEADERS,
+                    body: JSON.stringify({
+                        id: current.id,
+                        status: "current",
+                        title: revision.title,
+                        body: {
+                            representation: "storage",
+                            value: revision.storage,
+                        },
+                        version: {
+                            number: current.version.number + 1,
+                            message: revision.versionMessage,
+                        },
+                    }),
+                },
+            ),
+            writtenPageSchema,
+            SOURCE_STEPS.updatePage,
+        ),
+    );
+
+export const publishedPage = async (
+    confluence: Confluence,
+    pageId: string,
+): Promise<PublishedPage> =>
+    publishedOf(
+        await readJson(
+            await confluence.requestConfluence(
+                route`/wiki/api/v2/pages/${pageId}`,
+            ),
+            writtenPageSchema,
+            SOURCE_STEPS.getPage,
+        ),
+    );

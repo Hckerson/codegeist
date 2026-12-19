@@ -60,3 +60,5 @@ export const HUMAN_ACCOUNT_TYPE = "atlassian";
 export const RUNBOOK_TITLE_PREFIX = "Runbook: ";
 
 export const RUNBOOK_LINK_PREFIX = "bb-runbook-";
+
+export const SEED_SCRIPT_TOLERANCE_SECONDS = 300;

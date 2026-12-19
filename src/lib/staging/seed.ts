@@ -2,6 +2,7 @@ import type { ActionOutput } from "../../../shared/actions";
 import {
     INCIDENT_LABEL,
     MS_PER_MINUTE,
+    RUNBOOK_LINK,
     RUNBOOK_LINK_PREFIX,
     RUNBOOK_TITLE_PREFIX,
     SEED_LABEL_PREFIX,
@@ -9,7 +10,7 @@ import {
 } from "../constants";
 import { extractAntibody } from "../fingerprint/extract";
 import { saveAntibody } from "../fingerprint/store";
-import { createRunbookPage } from "../sources/confluence-write";
+import { createRunbookPage } from "../sources/runbook-page";
 import { getIssue, jiraAs, searchIssues } from "../sources/jira";
 import { addRemoteLink } from "../sources/jira-remote-link";
 import { ensureComponent, issueTypeId, transitionTo } from "./jira-meta";
@@ -25,41 +26,52 @@ type SeedContext = {
     spaceKey: string | null;
 };
 
-type Seeded = { incidentKey: string; pageId: string | null };
+type Runbook = { pageId: string | null; error: string | null };
+
+type Seeded = Runbook & { incidentKey: string };
+
+const NO_RUNBOOK: Runbook = { pageId: null, error: null };
+
+const reasonOf = (label: string, error: unknown): string =>
+    `${label}: ${error instanceof Error ? error.message : String(error)}`;
 
 const attachRunbook = async (
     seed: SeedIncident,
     incidentKey: string,
     spaceKey: string,
-    accountId: string,
-): Promise<string | null> => {
+): Promise<Runbook> => {
     const body = SEED_RUNBOOKS[seed.id];
     if (!body) {
-        return null;
+        return NO_RUNBOOK;
+    }
+    const title = `${RUNBOOK_TITLE_PREFIX}${seed.title}`;
+    const page = await createRunbookPage(spaceKey, title, body).catch(
+        (error: unknown) => reasonOf(`${incidentKey} (${seed.id})`, error),
+    );
+    if (typeof page === "string") {
+        return { pageId: null, error: page };
     }
     try {
-        const page = await createRunbookPage(
-            spaceKey,
-            `${RUNBOOK_TITLE_PREFIX}${seed.title}`,
-            body,
-            accountId,
-        );
-        await addRemoteLink(jiraAs(accountId), incidentKey, {
+        await addRemoteLink(jiraAs(), incidentKey, {
             globalId: `${RUNBOOK_LINK_PREFIX}${page.pageId}`,
             url: page.url,
-            title: `${RUNBOOK_TITLE_PREFIX}${seed.title}`,
+            title,
+            relationship: RUNBOOK_LINK.relationship,
         });
-        return page.pageId;
-    } catch {
-        return null;
+        return { pageId: page.pageId, error: null };
+    } catch (error) {
+        return {
+            pageId: page.pageId,
+            error: reasonOf(`${incidentKey} (${seed.id})`, error),
+        };
     }
 };
 
 const createIncident = async (
     seed: SeedIncident,
-    { projectKey, typeId, actors, spaceKey }: SeedContext,
+    { projectKey, typeId, actors }: SeedContext,
     label: string,
-): Promise<Seeded> => {
+): Promise<string> => {
     const lead = jiraAs(actorAt(actors, 0));
     const component = await ensureComponent(lead, projectKey, seed.component);
     const incidentKey = await createIssue(lead, {
@@ -70,9 +82,6 @@ const createIncident = async (
         labels: [INCIDENT_LABEL, label],
         component,
     });
-    const pageId = spaceKey
-        ? await attachRunbook(seed, incidentKey, spaceKey, actorAt(actors, 0))
-        : null;
     await Promise.all(
         seed.tickets.map(async (ticket, index) => {
             const jira = jiraAs(actorAt(actors, index + 1));
@@ -92,7 +101,7 @@ const createIncident = async (
         await addComment(jiraAs(actorAt(actors, index)), incidentKey, comment);
     }
     await transitionTo(lead, incidentKey, STATUS_CATEGORIES.done);
-    return { incidentKey, pageId };
+    return incidentKey;
 };
 
 const seedOne = async (
@@ -105,9 +114,11 @@ const seedOne = async (
         `project = "${context.projectKey}" AND labels = "${label}"`,
         1,
     );
-    const { incidentKey, pageId } = existing
-        ? { incidentKey: existing.key, pageId: null }
-        : await createIncident(seed, context, label);
+    const incidentKey =
+        existing?.key ?? (await createIncident(seed, context, label));
+    const runbook = context.spaceKey
+        ? await attachRunbook(seed, incidentKey, context.spaceKey)
+        : NO_RUNBOOK;
     const issue = await getIssue(jiraAs(), incidentKey);
     const startedAt = new Date(issue.fields.created).toISOString();
     await saveAntibody(
@@ -132,7 +143,7 @@ const seedOne = async (
             ).toISOString(),
         }),
     );
-    return { incidentKey, pageId };
+    return { incidentKey, ...runbook };
 };
 
 export const seedPastIncidents = async (
@@ -151,5 +162,6 @@ export const seedPastIncidents = async (
         incidentKeys: seeded.map((item) => item.incidentKey),
         pageIds: seeded.flatMap((item) => (item.pageId ? [item.pageId] : [])),
         antibodyCount: seeded.length,
+        pageErrors: seeded.flatMap((item) => (item.error ? [item.error] : [])),
     };
 };

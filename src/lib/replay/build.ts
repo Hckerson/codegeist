@@ -1,5 +1,5 @@
 import type { Replay, TimelineEvent } from "../../../shared/replay";
-import { LINKED_TICKET_LIMIT } from "../constants";
+import { LINKED_TICKET_LIMIT, POSTMORTEM_LINK } from "../constants";
 import { exposureOf, parseAmounts } from "../money";
 import {
     confluenceAs,
@@ -8,6 +8,7 @@ import {
     pageIdFromUrl,
 } from "../sources/confluence";
 import {
+    getAvatars,
     getChangelog,
     getComments,
     getIssue,
@@ -17,6 +18,12 @@ import {
 } from "../sources/jira";
 import type { JiraIssue, RemoteLink } from "../sources/jira-schemas";
 import { readTeamworkGraph } from "../sources/teamwork-graph";
+import {
+    scriptClock,
+    scriptedEvents,
+    scriptedResolvedAt,
+    type ScriptClock,
+} from "../staging/seed-script";
 import { mergeTimeline, toFrames } from "../timeline/merge";
 import { respondersOf } from "../timeline/responders";
 import {
@@ -30,6 +37,12 @@ import {
 } from "./jira-events";
 import { peopleEvents, withContributorNames } from "./people-events";
 
+const avatarsOf = (events: readonly TimelineEvent[]) =>
+    getAvatars(
+        jiraAs(),
+        events.flatMap((event) => (event.actor ? [event.actor.accountId] : [])),
+    ).catch((): Record<string, string> => ({}));
+
 const orEmpty = async <T>(work: Promise<T[]>): Promise<T[]> => {
     try {
         return await work;
@@ -40,8 +53,14 @@ const orEmpty = async <T>(work: Promise<T[]>): Promise<T[]> => {
 
 type LinkedPage = { pageId: string; url: string };
 
+const isPostmortemLink = (link: RemoteLink): boolean =>
+    link.globalId?.startsWith(POSTMORTEM_LINK.globalIdPrefix) ?? false;
+
 const linkedPages = (links: readonly RemoteLink[]): LinkedPage[] =>
     links.flatMap((link) => {
+        if (isPostmortemLink(link)) {
+            return [];
+        }
         const pageId = pageIdFromUrl(link.object.url);
         return pageId ? [{ pageId, url: link.object.url }] : [];
     });
@@ -113,6 +132,7 @@ const withTeamworkGraph = async (
     issue: JiraIssue,
     tickets: readonly JiraIssue[],
     record: IncidentRecord,
+    clock: ScriptClock,
 ): Promise<TimelineEvent[]> => {
     const snapshot = await readTeamworkGraph({
         issueId: issue.id,
@@ -130,32 +150,42 @@ const withTeamworkGraph = async (
             ),
         },
         respondersOf(named),
-    ).filter((event) => Date.parse(event.at) >= origin);
+    )
+        .map((event) =>
+            event.kind === "joined" ? event : { ...event, at: clock(event.at) },
+        )
+        .filter((event) => Date.parse(event.at) >= origin);
     return mergeTimeline([named, people]);
 };
 
 export const buildReplay = async (issueKey: string): Promise<Replay> => {
     const issue = await getIssue(jiraAs(), issueKey);
     const tickets = await linkedTickets(issue.key);
+    const record = await incidentRecord(issue, tickets);
     const events = await withTeamworkGraph(
         issue,
         tickets,
-        await incidentRecord(issue, tickets),
+        { ...record, events: scriptedEvents(issue, record.events) },
+        scriptClock(issue, record.events),
     );
     const startedAt =
         events[0]?.at ?? new Date(issue.fields.created).toISOString();
-    const resolvedAt = issue.fields.resolutiondate
-        ? new Date(issue.fields.resolutiondate).toISOString()
-        : null;
+    const resolvedAt =
+        scriptedResolvedAt(issue) ??
+        (issue.fields.resolutiondate
+            ? new Date(issue.fields.resolutiondate).toISOString()
+            : null);
     const amounts = [issue, ...tickets].flatMap((item) =>
         parseAmounts(issueText(item)),
     );
+    const avatars = await avatarsOf(events);
 
     return {
         incidentKey: issue.key,
         title: issue.fields.summary,
         startedAt,
         resolvedAt,
+        status: issue.fields.status ?? null,
         frames: toFrames(events),
         exposure: exposureOf(
             amounts,
@@ -163,5 +193,6 @@ export const buildReplay = async (issueKey: string): Promise<Replay> => {
             resolvedAt ?? new Date().toISOString(),
         ),
         responders: respondersOf(events),
+        avatars,
     };
 };
