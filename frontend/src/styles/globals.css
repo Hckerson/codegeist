@@ -1,15 +1,18 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 @import "./tokens.css";
 @source not "../../../.claude";
 @source not "../../../.agents";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *, [data-color-mode="dark"], [data-color-mode="dark"] *));
 
 @theme inline {
     --color-success: var(--colors-success);
     --color-success-light: var(--colors-success-light);
     --color-error: var(--colors-error);
     --color-error-light: var(--colors-error-light);
+    --color-incident: var(--colors-incident);
+    --color-incident-icon: var(--colors-incident-icon);
     --color-warning: var(--colors-warning);
     --color-warning-light: var(--colors-warning-light);
     --color-info: var(--colors-info);
@@ -41,7 +44,7 @@
     --color-foreground: var(--colors-text);
     --color-muted: var(--colors-background-muted);
     --color-muted-foreground: var(--colors-text-muted);
-    --color-card: var(--colors-background-alt);
+    --color-card: var(--colors-background);
     --color-card-foreground: var(--colors-text);
     --color-popover: var(--colors-background-alt);
     --color-popover-foreground: var(--colors-text);
@@ -82,6 +85,7 @@
     --spacing-form-label: var(--measures-form-label);
 
     --container-prose: var(--measures-prose);
+    --container-timeline: var(--measures-timeline);
     --container-settings: var(--measures-settings);
 
     --opacity-disabled: var(--opacities-disabled);
@@ -126,6 +130,12 @@
     --text-label: var(--font-sizes-label);
     --text-label--line-height: var(--line-heights-label);
     --text-label--font-weight: var(--font-weights-label);
+    --text-control: var(--font-sizes-control);
+    --text-control--line-height: var(--line-heights-control);
+    --text-control--font-weight: var(--font-weights-control);
+    --text-code: var(--font-sizes-code);
+    --text-code--line-height: var(--line-heights-code);
+    --text-code--font-weight: var(--font-weights-code);
     --text-caption: var(--font-sizes-caption);
     --text-caption--line-height: var(--line-heights-caption);
     --text-caption--font-weight: var(--font-weights-caption);
@@ -153,12 +163,17 @@
     --ease-in-out: var(--timing-functions-in-out);
     --ease-linear: var(--timing-functions-linear);
     --ease-smooth: var(--timing-functions-smooth);
+    --ease-out-expo: var(--timing-functions-out-expo);
+    --ease-out-quart: var(--timing-functions-out-quart);
+    --ease-in-out-quart: var(--timing-functions-in-out-quart);
 
     --shadow-sm: var(--shadows-sm);
     --shadow-md: var(--shadows-md);
     --shadow-lg: var(--shadows-lg);
     --shadow-xl: var(--shadows-xl);
     --shadow-2xl: var(--shadows-2xl);
+    --shadow-pop: var(--shadows-pop);
+    --shadow-raised: var(--shadows-raised);
 
     --radius-none: var(--radii-none);
     --radius-xs: var(--radii-xs);
@@ -178,6 +193,8 @@
     --duration-stagger: var(--durations-stagger);
     --duration-overlay-enter: var(--durations-overlay-enter);
     --duration-overlay-exit: var(--durations-overlay-exit);
+
+    --animate-pulse-soft: pulse-soft 2.5s ease-in-out infinite;
 
     --z-base: var(--z-indices-base);
     --z-dropdown: var(--z-indices-dropdown);
@@ -270,4 +287,119 @@
 .animate-enter {
     animation: enter var(--durations-slower) var(--timing-functions-smooth) both;
     animation-delay: calc(var(--stagger, 0) * var(--durations-stagger));
+}
+
+@keyframes pulse-soft {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.55;
+    }
+}
+
+@keyframes live-indicator-breathe {
+    0%,
+    100% {
+        opacity: 1;
+        scale: 1;
+    }
+    50% {
+        opacity: 0.7;
+        scale: 0.88;
+    }
+}
+
+@keyframes live-indicator-sonar {
+    0% {
+        opacity: 0.45;
+        scale: 1;
+    }
+    70%,
+    100% {
+        opacity: 0;
+        scale: 2.6;
+    }
+}
+
+@keyframes live-indicator-blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.25;
+    }
+}
+
+@keyframes stealth-skeleton-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes stealth-bone-shimmer {
+    from {
+        background-position: -100vw 0;
+    }
+    to {
+        background-position: 100vw 0;
+    }
+}
+
+@keyframes stealth-bone-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.stealth-skeleton {
+    animation: stealth-skeleton-in 240ms var(--timing-functions-out-quart) both;
+}
+
+@layer components {
+    .stealth-bone {
+        display: block;
+        background-color: color-mix(in oklab, var(--colors-text) 7%, transparent);
+    }
+
+    .stealth-block {
+        width: 100%;
+        height: 96px;
+        border-radius: 8px;
+    }
+
+    .stealth-circle {
+        flex-shrink: 0;
+        border-radius: 9999px;
+    }
+}
+
+[data-animation="shimmer"] .stealth-bone {
+    background-image: linear-gradient(
+        100deg,
+        transparent 38%,
+        color-mix(in oklab, var(--colors-text) 9%, transparent) 50%,
+        transparent 62%
+    );
+    background-size: 100vw 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    animation: stealth-bone-shimmer 2.8s linear infinite;
+}
+
+[data-animation="pulse"] .stealth-bone {
+    animation: stealth-bone-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stealth-skeleton .stealth-bone {
+        animation: none !important;
+        background-image: none !important;
+    }
 }
