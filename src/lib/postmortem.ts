@@ -15,12 +15,19 @@ export type PostmortemInput = {
     antibody: Antibody | null;
 };
 
-const moneyLabel = (amountMinor: number, currency: string): string =>
-    new Intl.NumberFormat("en", {
-        style: "currency",
-        currency,
-        maximumFractionDigits: 0,
-    }).format(amountMinor / MINOR_UNITS_PER_MAJOR);
+const moneyLabel = (amountMinor: number, currency: string): string => {
+    const major = amountMinor / MINOR_UNITS_PER_MAJOR;
+    try {
+        return new Intl.NumberFormat("en", {
+            style: "currency",
+            currency,
+            maximumFractionDigits: 0,
+        }).format(major);
+    } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+        return `${currency} ${Math.round(major).toLocaleString("en")}`;
+    }
+};
 
 const offsetLabel = (minutes: number): string => `+${Math.round(minutes)} min`;
 

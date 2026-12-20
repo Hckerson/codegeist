@@ -18,6 +18,7 @@ export const bulletList = (items: readonly string[]): string =>
 
 export const textToStorage = (body: string): string =>
     body
+        .replace(/\r\n?/g, "\n")
         .split(/\n{2,}/)
         .map((block) => block.trim())
         .filter(Boolean)

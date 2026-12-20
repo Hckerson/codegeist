@@ -1,5 +1,8 @@
 export const SPACE_NOT_FOUND = "No Confluence space has this key";
 
+export const PAGE_LINK_MISSING =
+    "Confluence returned no absolute link for the page";
+
 export const TEAMWORK_GRAPH_PAGE_SIZE = 25;
 
 export const TEAMWORK_GRAPH_FANOUT_LIMIT = 10;
@@ -54,6 +57,7 @@ export const SOURCE_STEPS = {
     getPage: "GET /wiki/api/v2/pages/{id}",
     getPageVersions: "GET /wiki/api/v2/pages/{id}/versions",
     getSpace: "GET /wiki/api/v2/spaces",
+    getSiteBase: "GET /wiki/api/v2/spaces?limit=1",
     findPage: "GET /wiki/api/v2/pages?title",
     createPage: "POST /wiki/api/v2/pages",
     updatePage: "PUT /wiki/api/v2/pages/{id}",

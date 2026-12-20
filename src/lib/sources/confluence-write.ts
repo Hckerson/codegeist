@@ -1,6 +1,6 @@
 import { route } from "@forge/api";
 import { z } from "zod";
-import { SOURCE_STEPS, SPACE_NOT_FOUND } from "../constants";
+import { PAGE_LINK_MISSING, SOURCE_STEPS, SPACE_NOT_FOUND } from "../constants";
 import { readJson, type Confluence } from "./confluence";
 import { SourceError } from "./jira";
 
@@ -41,12 +41,33 @@ const JSON_HEADERS = {
     "Content-Type": "application/json",
 };
 
-const publishedOf = (
-    page: z.infer<typeof writtenPageSchema>,
-): PublishedPage => ({
-    pageId: page.id,
-    url: `${page._links?.base ?? ""}${page._links?.webui ?? ""}`,
+const linkBaseSchema = z.object({
+    _links: z.object({ base: z.string().optional() }).optional(),
 });
+
+const siteBase = async (confluence: Confluence): Promise<string | null> => {
+    const { _links } = await readJson(
+        await confluence.requestConfluence(route`/wiki/api/v2/spaces?limit=1`),
+        linkBaseSchema,
+        SOURCE_STEPS.getSiteBase,
+    );
+    return _links?.base ?? null;
+};
+
+const publishedOf = async (
+    confluence: Confluence,
+    page: z.infer<typeof writtenPageSchema>,
+    step: string,
+): Promise<PublishedPage> => {
+    const webui = page._links?.webui;
+    const base =
+        page._links?.base ?? (webui ? await siteBase(confluence) : null);
+    const url = base && webui ? `${base}${webui}` : null;
+    if (!url || !URL.canParse(url)) {
+        throw new SourceError(502, `${step}: ${PAGE_LINK_MISSING}`);
+    }
+    return { pageId: page.id, url };
+};
 
 export const getSpaceId = async (
     confluence: Confluence,
@@ -99,6 +120,7 @@ export const createPage = async (
     draft: PageDraft,
 ): Promise<PublishedPage> =>
     publishedOf(
+        confluence,
         await readJson(
             await confluence.requestConfluence(route`/wiki/api/v2/pages`, {
                 method: "POST",
@@ -113,6 +135,7 @@ export const createPage = async (
             writtenPageSchema,
             SOURCE_STEPS.createPage,
         ),
+        SOURCE_STEPS.createPage,
     );
 
 export const updatePage = async (
@@ -121,6 +144,7 @@ export const updatePage = async (
     revision: PageRevision,
 ): Promise<PublishedPage> =>
     publishedOf(
+        confluence,
         await readJson(
             await confluence.requestConfluence(
                 route`/wiki/api/v2/pages/${current.id}`,
@@ -145,6 +169,7 @@ export const updatePage = async (
             writtenPageSchema,
             SOURCE_STEPS.updatePage,
         ),
+        SOURCE_STEPS.updatePage,
     );
 
 export const publishedPage = async (
@@ -152,6 +177,7 @@ export const publishedPage = async (
     pageId: string,
 ): Promise<PublishedPage> =>
     publishedOf(
+        confluence,
         await readJson(
             await confluence.requestConfluence(
                 route`/wiki/api/v2/pages/${pageId}`,
@@ -159,4 +185,5 @@ export const publishedPage = async (
             writtenPageSchema,
             SOURCE_STEPS.getPage,
         ),
+        SOURCE_STEPS.getPage,
     );

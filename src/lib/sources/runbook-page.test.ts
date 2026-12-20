@@ -14,7 +14,8 @@ const calls = vi.hoisted(() => ({
     updatePage: vi.fn(),
 }));
 
-vi.mock("./confluence", () => ({
+vi.mock("./confluence", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("./confluence")>()),
     confluenceAs: () => ({}),
     getPageVersions: calls.getPageVersions,
 }));

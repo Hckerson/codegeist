@@ -6,7 +6,12 @@ import {
     RUNBOOK_VERSION_MESSAGE,
 } from "../constants";
 import { textToStorage } from "../storage-format";
-import { confluenceAs, getPageVersions, type PageVersion } from "./confluence";
+import {
+    confluenceAs,
+    getPageVersions,
+    isSeedVersion,
+    type PageVersion,
+} from "./confluence";
 import {
     createPageProperty,
     getPageProperty,
@@ -28,10 +33,7 @@ export const sourceHashOf = (body: string): string =>
     createHash("sha256").update(body).digest("hex");
 
 export const isAppAuthored = (versions: readonly PageVersion[]): boolean =>
-    versions.every(
-        (version) =>
-            version.number === 1 || version.message === RUNBOOK_VERSION_MESSAGE,
-    );
+    versions.every((version) => version.number === 1 || isSeedVersion(version));
 
 export const createRunbookPage = async (
     spaceKey: string,

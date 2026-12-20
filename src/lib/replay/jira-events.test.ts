@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { RUNBOOK_VERSION_MESSAGE } from "../constants";
 import { adfToText } from "../sources/adf";
 import type { JiraIssue } from "../sources/jira-schemas";
 import {
@@ -159,5 +160,30 @@ describe("jira events", () => {
             kind: "page-version",
             summary: "Webhook runbook v3: added retry check",
         });
+    });
+
+    it("keeps version 1 and people's edits but drops seed upkeep versions", () => {
+        const events = pageVersionEvents(
+            "Webhook runbook",
+            null,
+            [
+                { number: 1, createdAt: "2026-12-18T14:00:00Z", message: "" },
+                {
+                    number: 2,
+                    createdAt: "2026-12-18T15:00:00Z",
+                    message: RUNBOOK_VERSION_MESSAGE,
+                },
+                {
+                    number: 3,
+                    createdAt: "2026-12-18T15:30:00Z",
+                    message: "added retry check",
+                },
+            ],
+            "123",
+        );
+        expect(events.map((event) => event.id)).toEqual([
+            "pv-123-1",
+            "pv-123-3",
+        ]);
     });
 });

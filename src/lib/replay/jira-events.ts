@@ -7,7 +7,7 @@ import {
 } from "../constants";
 import { parseAmounts, totalsByCurrency } from "../money";
 import { adfToText } from "../sources/adf";
-import type { PageVersion } from "../sources/confluence";
+import { isSeedVersion, type PageVersion } from "../sources/confluence";
 import type {
     ChangelogEntry,
     JiraComment,
@@ -125,18 +125,20 @@ export const pageVersionEvents = (
     versions: readonly PageVersion[],
     pageId: string,
 ): TimelineEvent[] =>
-    versions.map((version) => ({
-        ...base(`pv-${pageId}-${version.number}`, version.createdAt, null),
-        url: pageUrl,
-        lane: "confluence",
-        kind: "page-version",
-        actor: version.authorId
-            ? {
-                  accountId: version.authorId,
-                  displayName: CONFLUENCE_EDITOR_NAME,
-              }
-            : null,
-        summary: clip(
-            `${pageTitle} v${version.number}${version.message ? `: ${version.message}` : ""}`,
-        ),
-    }));
+    versions
+        .filter((version) => !isSeedVersion(version))
+        .map((version) => ({
+            ...base(`pv-${pageId}-${version.number}`, version.createdAt, null),
+            url: pageUrl,
+            lane: "confluence",
+            kind: "page-version",
+            actor: version.authorId
+                ? {
+                      accountId: version.authorId,
+                      displayName: CONFLUENCE_EDITOR_NAME,
+                  }
+                : null,
+            summary: clip(
+                `${pageTitle} v${version.number}${version.message ? `: ${version.message}` : ""}`,
+            ),
+        }));

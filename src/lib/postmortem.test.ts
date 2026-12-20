@@ -91,15 +91,36 @@ describe("postmortem", () => {
             expect(page).toContain(`<h2>${section}</h2>`);
         }
         expect(page).toContain("<p>Opened &lt;now&gt;.</p>");
-        expect(page).toContain("+30 min: status: To Do → Done &amp; closed (Ada)");
+        expect(page).toContain(
+            "+30 min: status: To Do → Done &amp; closed (Ada)",
+        );
         expect(page).toContain("NGN");
         expect(page).toContain("Ada: 2 actions, first action at +5 min");
         expect(page).toContain("<li>Check webhook retry logs</li>");
         expect(page).not.toContain("<now>");
     });
 
+    it("keeps saving when the currency code is unknown", () => {
+        const odd = {
+            ...replay,
+            exposure: [
+                { currency: "XX1", totalMinor: 150_000, perHourMinor: 1 },
+            ],
+        };
+        const page = postmortemStorage({
+            replay: odd,
+            narrative: [],
+            antibody,
+        });
+        expect(page).toContain("XX1 1,500");
+    });
+
     it("says none recorded when there is no antibody", () => {
-        const page = postmortemStorage({ replay, narrative: [], antibody: null });
+        const page = postmortemStorage({
+            replay,
+            narrative: [],
+            antibody: null,
+        });
         expect(page).toContain("<h2>Root cause</h2><p>None recorded yet.</p>");
     });
 });
@@ -111,6 +132,12 @@ describe("storage format", () => {
 
     it("turns text blocks into paragraphs and dash lists", () => {
         expect(textToStorage("Intro\nline\n\n- one\n- two")).toBe(
+            "<p>Intro line</p><ul><li>one</li><li>two</li></ul>",
+        );
+    });
+
+    it("splits Windows line endings the same way", () => {
+        expect(textToStorage("Intro\r\nline\r\n\r\n- one\r\n- two")).toBe(
             "<p>Intro line</p><ul><li>one</li><li>two</li></ul>",
         );
     });

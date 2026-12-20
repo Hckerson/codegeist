@@ -1,6 +1,10 @@
 import { asUser, route } from "@forge/api";
 import { z } from "zod";
-import { CONFLUENCE_PAGE_ID, SOURCE_STEPS } from "../constants";
+import {
+    CONFLUENCE_PAGE_ID,
+    RUNBOOK_VERSION_MESSAGE,
+    SOURCE_STEPS,
+} from "../constants";
 import { SourceError } from "./jira";
 
 const versionsSchema = z.object({
@@ -24,6 +28,9 @@ export type PageVersion = z.infer<typeof versionsSchema>["results"][number];
 export type ConfluencePage = z.infer<typeof pageSchema>;
 
 export type Confluence = ReturnType<typeof asUser>;
+
+export const isSeedVersion = (version: PageVersion): boolean =>
+    version.message === RUNBOOK_VERSION_MESSAGE;
 
 export const confluenceAs = (accountId?: string): Confluence =>
     asUser(accountId);
