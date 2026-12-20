@@ -12,6 +12,8 @@ export const FORGE_CONTEXT_QUERY_KEY = "forgeContext";
 
 export const DRILL_POLL_INTERVAL = 5 * 1000;
 
+export const REPLAY_LIVE_POLL_INTERVAL = 30 * 1000;
+
 export const DRILL_MAX_RETRIES = 3;
 
 export const NAVIGATION_TARGET_MODULE = "module";
@@ -62,3 +64,11 @@ export const DURATION_SECONDS = {
     slow: 0.3,
     slower: 0.6,
 } as const;
+
+export const COUNT_ROLL_MS = 420;
+
+export const TABS_FADE_PX = 28;
+
+export const TABS_HEIGHT_SETTLE_MS = 320;
+
+export const RADIO_CARD_RADIUS_PX = 12;

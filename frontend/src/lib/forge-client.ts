@@ -91,6 +91,12 @@ export const forgeClient = {
         const history = await pageHistory();
         history.push(path);
     },
+    listenPath: async (onPath: (path: string) => void) => {
+        const history = await pageHistory();
+        return history.listen((location) => {
+            onPath(location.pathname);
+        });
+    },
     followProductTheme: () => view.theme.enable(),
     openModule: (moduleKey: ForgeModuleKey, path: string) =>
         router.navigate({ target: NAVIGATION_TARGET_MODULE, moduleKey, path }),

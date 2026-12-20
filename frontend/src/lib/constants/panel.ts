@@ -13,6 +13,7 @@ export const PANEL_COPY = {
     singleResponder: (name: string) => `Only ${name} has fixed this before`,
     replay: "Replay this",
     noMatch: "No past incident looks like this one yet.",
+    loadFailed: "Couldn't check past incidents",
     replayFailed: "Couldn't open the replay. Try again.",
     noIssue: "Open an issue to check it against past incidents.",
 } as const;

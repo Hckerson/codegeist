@@ -26,6 +26,7 @@ export type IncidentRow = {
     status: StatusChip;
     severity: Severity;
     moneyLost: string;
+    moneyLine: string;
     startedAt: string;
     durationMinutes: number;
     duration: string;
@@ -45,21 +46,36 @@ export const formatDuration = (minutes: number) => {
 export const statusChip = (incident: IncidentSummary): StatusChip => {
     const live = isLive(incident);
     if (incident.status) {
-        return { label: incident.status.name, category: incident.status.category, live };
+        return {
+            label: incident.status.name,
+            category: incident.status.category,
+            live,
+        };
     }
     return live
         ? { label: INCIDENTS_COPY.live, category: "indeterminate", live }
         : { label: INCIDENTS_COPY.resolved, category: "done", live };
 };
 
+const lostAmounts = (incident: IncidentSummary) =>
+    moneyLost(incident).filter((m) => m.amountMinor > 0);
+
 const moneyLabel = (incident: IncidentSummary) => {
-    const amounts = moneyLost(incident).filter((m) => m.amountMinor > 0);
+    const amounts = lostAmounts(incident);
     return amounts.length === 0
         ? INCIDENTS_COPY.noMoneyLost
         : amounts.map((m) => formatMoney(m)).join(" + ");
 };
 
-export const incidentRow = (incident: IncidentSummary, now: Date): IncidentRow => {
+const moneyLine = (incident: IncidentSummary) =>
+    lostAmounts(incident).length === 0
+        ? INCIDENTS_COPY.noMoneyLost
+        : INCIDENTS_COPY.moneyLostLine(moneyLabel(incident));
+
+export const incidentRow = (
+    incident: IncidentSummary,
+    now: Date,
+): IncidentRow => {
     const minutes = incidentDuration(incident, now);
     return {
         incidentKey: incident.incidentKey,
@@ -68,6 +84,7 @@ export const incidentRow = (incident: IncidentSummary, now: Date): IncidentRow =
         status: statusChip(incident),
         severity: severityOf(incident.exposure),
         moneyLost: moneyLabel(incident),
+        moneyLine: moneyLine(incident),
         startedAt: incident.startedAt,
         durationMinutes: minutes,
         duration: formatDuration(minutes),

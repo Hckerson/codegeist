@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOCK_REPLAY } from "@/lib/mocks/replay";
-import { buildTimeline, gapLabel } from "@/lib/replay/timeline";
+import { buildTimeline, gapLabel, groupTimeline } from "@/lib/replay/timeline";
 import { formatClock, formatDay, zoneLabel } from "@/lib/utils/local-time";
 
 const zone = { locale: "en-GB", timeZone: "Africa/Lagos" };
@@ -57,5 +57,20 @@ describe("labels", () => {
         expect(formatClock(at, zone)).toBe("09:02");
         expect(formatDay(at, zone)).toBe("Friday, 11 December 2026");
         expect(zoneLabel(at, zone)).toBe("GMT+1");
+    });
+});
+
+describe("groupTimeline", () => {
+    it("puts every entry under its day and dates the group by its first frame", () => {
+        const items = buildTimeline(MOCK_REPLAY.frames);
+        const days = groupTimeline(items);
+        expect(days.length).toBe(
+            items.filter((item) => item.type === "day").length,
+        );
+        expect(days.flatMap((day) => day.entries).length).toBe(
+            items.length - days.length,
+        );
+        expect(days[0]?.dateTime).toBe(MOCK_REPLAY.frames[0]?.event.at);
+        expect(days[0]?.entries[0]?.type).toBe("frame");
     });
 });

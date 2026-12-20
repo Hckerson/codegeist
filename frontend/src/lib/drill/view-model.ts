@@ -1,5 +1,9 @@
 import type { ActionOutput } from "@shared/actions";
-import { COMMON_COPY, DRILL_COPY } from "@/lib/constants";
+import {
+    COMMON_COPY,
+    DRILL_COPY,
+    MINOR_UNITS_PER_MAJOR,
+} from "@/lib/constants";
 import { scoreRows, type ScoreRow } from "@/lib/drill/score-card";
 import { formatMoney } from "@/lib/utils/money";
 import type { DrillScore, DrillVerdict } from "@/lib/types/drill";
@@ -21,7 +25,10 @@ export type ScoreLine = {
     original: string;
     drill: string;
     delta: string;
+    deltaValue: number | null;
+    currency: string | null;
     improved: boolean | null;
+    tone: VerdictTone;
 };
 
 export type VerdictTone = "good" | "bad" | "neutral";
@@ -69,6 +76,18 @@ const deltaText = (row: ScoreRow, score: DrillScore) => {
     return `${row.delta > 0 ? "+" : "−"}${amount}`;
 };
 
+const toneOf = (improved: boolean | null): VerdictTone => {
+    if (improved === null) return "neutral";
+    return improved ? "good" : "bad";
+};
+
+const deltaValueOf = (row: ScoreRow) => {
+    if (row.delta === null) return null;
+    return row.metric === "moneyLost"
+        ? row.delta / MINOR_UNITS_PER_MAJOR
+        : Math.round(row.delta);
+};
+
 export const scoreLines = (score: DrillScore): ScoreLine[] =>
     scoreRows(score).map((row) => ({
         metric: row.metric,
@@ -76,7 +95,10 @@ export const scoreLines = (score: DrillScore): ScoreLine[] =>
         original: valueText(row.original),
         drill: valueText(row.drill),
         delta: deltaText(row, score),
+        deltaValue: deltaValueOf(row),
+        currency: row.metric === "moneyLost" ? currencyOf(score) : null,
         improved: row.improved,
+        tone: toneOf(row.improved),
     }));
 
 export const verdictCopy = (verdict: DrillVerdict) => ({

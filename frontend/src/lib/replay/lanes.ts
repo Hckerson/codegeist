@@ -16,7 +16,11 @@ export const stamp = (minutes: number) => {
     return `${hours}:${String(rest).padStart(2, "0")}`;
 };
 
-export const laneLayout = (width: number, length: number, laneCount: number) => {
+export const laneLayout = (
+    width: number,
+    length: number,
+    laneCount: number,
+) => {
     const left =
         width < LANE_GEOMETRY.narrowBelow
             ? LANE_GEOMETRY.labelNarrow
@@ -27,8 +31,7 @@ export const laneLayout = (width: number, length: number, laneCount: number) => 
         height: LANE_GEOMETRY.axis + laneCount * LANE_GEOMETRY.lane,
         x: (minutes: number) =>
             round(
-                left +
-                    (minutes / span) * (width - left - LANE_GEOMETRY.right),
+                left + (minutes / span) * (width - left - LANE_GEOMETRY.right),
             ),
         laneTop: (index: number) =>
             LANE_GEOMETRY.axis +
@@ -46,7 +49,7 @@ export const axisTicks = (length: number) => {
     const step =
         AXIS_TICK_STEPS_MINUTES.find(
             (candidate) => length / candidate <= AXIS_MAX_TICKS,
-        ) ?? AXIS_TICK_STEPS_MINUTES[AXIS_TICK_STEPS_MINUTES.length - 1];
+        ) ?? Math.max(...AXIS_TICK_STEPS_MINUTES);
     const ticks: number[] = [];
     for (let tick = 0; tick <= length; tick += step) ticks.push(tick);
     return ticks;

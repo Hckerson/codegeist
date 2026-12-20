@@ -1,5 +1,3 @@
-import { DURATION_SECONDS } from "@/lib/constants";
-
 export const ease = {
     out: [0.16, 1, 0.3, 1] as const,
     outQuart: [0.25, 1, 0.5, 1] as const,
@@ -18,15 +16,15 @@ export const spring = {
 } as const;
 
 export const dur = {
-    press: DURATION_SECONDS.fast,
-    hover: DURATION_SECONDS.fast,
-    tooltip: DURATION_SECONDS.fast,
-    menu: DURATION_SECONDS.normal,
-    indicator: DURATION_SECONDS.normal,
-    dialog: DURATION_SECONDS.normal,
-    toast: DURATION_SECONDS.normal,
-    page: DURATION_SECONDS.slow,
-    reveal: DURATION_SECONDS.slower,
+    press: 0.12,
+    hover: 0.16,
+    tooltip: 0.16,
+    menu: 0.18,
+    indicator: 0.22,
+    dialog: 0.26,
+    toast: 0.28,
+    page: 0.38,
+    reveal: 0.8,
 } as const;
 
 export const stagger = {
@@ -43,7 +41,7 @@ export const pop = {
         opacity: 0,
         scale: 0.97,
         filter: "blur(1px)",
-        transition: { duration: DURATION_SECONDS.fast },
+        transition: { duration: 0.1 },
     },
 } as const;
 
@@ -52,3 +50,17 @@ export const swap = {
     animate: { opacity: 1, scale: 1, filter: "blur(0px)" },
     exit: { opacity: 0, scale: 0.6, filter: "blur(3px)" },
 } as const;
+
+const expo = `cubic-bezier(${ease.out.join(",")})`;
+
+export const usageRoll = {
+    transformTiming: { duration: 600, easing: expo },
+    spinTiming: { duration: 600, easing: expo },
+    opacityTiming: { duration: 200, easing: "ease-out" },
+};
+
+export const deltaRoll = {
+    transformTiming: { duration: 550, easing: expo },
+    spinTiming: { duration: 550, easing: expo },
+    opacityTiming: { duration: 200, easing: "ease-out" },
+};

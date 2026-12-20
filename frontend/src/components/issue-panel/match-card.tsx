@@ -1,7 +1,8 @@
 import { MatchChips } from "@/components/issue-panel/match-chips";
 import { MatchedOn } from "@/components/issue-panel/matched-on";
-import { QuoteBlock } from "@/components/patterns/quote-block";
-import { StatPair } from "@/components/patterns/stat-pair";
+import { Callout } from "@/components/patterns/callout";
+import { KeyValue } from "@/components/patterns/key-value";
+import { KeyValueList } from "@/components/patterns/key-value-list";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,25 +42,23 @@ export function MatchCard({ card, onReplay, isOpening }: MatchCardProps) {
             <CardContent>
                 <MatchChips card={card} />
                 {hasStats ? (
-                    <dl className="grid grid-cols-2 gap-3">
+                    <KeyValueList>
                         {card.moneyLost ? (
-                            <StatPair
-                                label={PANEL_COPY.moneyLost}
-                                value={card.moneyLost}
-                            />
+                            <KeyValue label={PANEL_COPY.moneyLost}>
+                                {card.moneyLost}
+                            </KeyValue>
                         ) : null}
                         {card.timeToFix ? (
-                            <StatPair
-                                label={PANEL_COPY.timeToFix}
-                                value={card.timeToFix}
-                            />
+                            <KeyValue label={PANEL_COPY.timeToFix}>
+                                {card.timeToFix}
+                            </KeyValue>
                         ) : null}
-                    </dl>
+                    </KeyValueList>
                 ) : null}
                 {card.rootCause ? (
-                    <QuoteBlock label={PANEL_COPY.rootCause}>
+                    <Callout tone="note" title={PANEL_COPY.rootCause}>
                         {card.rootCause}
-                    </QuoteBlock>
+                    </Callout>
                 ) : null}
                 {card.firstChecks.length > 0 ? (
                     <div className="flex flex-col gap-1">

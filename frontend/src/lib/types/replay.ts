@@ -18,3 +18,13 @@ export type {
 export type TimeMode = (typeof TIME_MODES)[number];
 
 export type Severity = (typeof SEVERITY_LEVELS)[number];
+
+export type LeaderboardEntry = {
+    id: string;
+    name: string;
+    score: number;
+    meta?: string | undefined;
+    avatar?: string | undefined;
+};
+
+export type RankedEntry = LeaderboardEntry & { rank: number };

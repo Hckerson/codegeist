@@ -10,6 +10,7 @@ export const COMMON_COPY = {
 } as const;
 
 export const TAB_COPY = {
+    label: "Black Box",
     replay: "Replay theatre",
     incidents: "Incidents",
     drill: "Drill",

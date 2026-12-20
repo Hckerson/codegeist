@@ -11,12 +11,14 @@ export const INCIDENTS_COPY = {
     resolved: "Resolved",
     noComponent: "No component",
     noMoneyLost: "None recorded",
+    moneyLostLine: (amount: string) => `${amount} lost`,
     severity: { high: "High", medium: "Medium", low: "Low" },
     duration: (hours: number, minutes: number) =>
         hours === 0 ? `${minutes} min` : `${hours} h ${minutes} min`,
     hasAntibody: "Remembered",
     noAntibody: "Not yet",
-    empty: "No incidents yet. Seed the workspace or stage one from Setup.",
+    emptyTitle: "No incidents yet.",
+    emptyHint: "Seed the workspace or stage one from Setup.",
     loading: "Loading incidents…",
     error: "Black Box couldn't load your incidents. Try again in a moment.",
 } as const;

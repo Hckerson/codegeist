@@ -1,7 +1,8 @@
 import { MatchCard } from "@/components/issue-panel/match-card";
-import { InlineErrorSlot } from "@/components/issue-panel/inline-error-slot";
-import { SkeletonSlot } from "@/components/issue-panel/skeleton-slot";
-import { PANEL_COPY } from "@/lib/constants";
+import { PanelSkeleton } from "@/components/issue-panel/panel-skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
+import { COMMON_COPY, PANEL_COPY } from "@/lib/constants";
 import { usePanel } from "@/lib/hooks/use-panel";
 import type { PanelCard } from "@/lib/panel/panel-card";
 import type { PanelState } from "@/lib/panel/panel-state";
@@ -17,32 +18,40 @@ export function PanelBody({ issueKey }: { issueKey: string | null }) {
     const { state, retry, openReplay, isOpening } = usePanel(issueKey);
     switch (state.kind) {
         case "noIssue":
-            return (
-                <p className="text-text-secondary text-base">
-                    {PANEL_COPY.noIssue}
-                </p>
-            );
+            return <EmptyState size="sm" heading={PANEL_COPY.noIssue} />;
         case "loading":
-            return <SkeletonSlot />;
-        case "error":
+            return <PanelSkeleton />;
+        case "error": {
+            const { code, message } = errorDetails(state.error);
             return (
-                <InlineErrorSlot
-                    message={errorDetails(state.error).message}
-                    onRetry={() => void retry()}
+                <ErrorState
+                    variant="inline"
+                    heading={PANEL_COPY.loadFailed}
+                    description={message}
+                    code={code ?? undefined}
+                    retryLabel={COMMON_COPY.retry}
+                    onRetry={retry}
                 />
             );
+        }
         case "noMatch":
             return (
-                <p className="text-text-secondary text-base">
-                    {PANEL_COPY.noMatch}
-                </p>
+                <EmptyState
+                    size="sm"
+                    variant="no-results"
+                    heading={PANEL_COPY.noMatch}
+                />
             );
         case "one":
         case "several":
             return (
                 <>
                     {state.replayFailed ? (
-                        <InlineErrorSlot message={PANEL_COPY.replayFailed} />
+                        <ErrorState
+                            variant="inline"
+                            tone="warning"
+                            heading={PANEL_COPY.replayFailed}
+                        />
                     ) : null}
                     <ul className="flex flex-col gap-3">
                         {cardsOf(state).map((card) => (

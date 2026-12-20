@@ -1,6 +1,4 @@
-import { Fragment } from "react";
-import { DateLabel } from "@/components/patterns/date-label";
-import { TimelineRail } from "@/components/patterns/timeline-rail";
+import { TimelineGroup } from "@/components/patterns/timeline-group";
 import { IncidentRow } from "@/components/incidents/incident-row";
 import type { IncidentRow as Row } from "@/lib/incidents/rows";
 import { groupByDay } from "@/lib/incidents/rows";
@@ -13,14 +11,25 @@ export function IncidentList({
     rows: readonly Row[];
     onOpen: (incidentKey: string) => void;
 }) {
-    return groupByDay(rows, (iso) => formatDay(iso)).map((day) => (
-        <Fragment key={`${day.label}-${day.rows[0]?.incidentKey ?? ""}`}>
-            <DateLabel>{day.label}</DateLabel>
-            <TimelineRail>
-                {day.rows.map((row) => (
-                    <IncidentRow key={row.incidentKey} row={row} onOpen={onOpen} />
-                ))}
-            </TimelineRail>
-        </Fragment>
-    ));
+    return (
+        <div className="[--timeline-surface:var(--colors-background)]">
+            {groupByDay(rows, (iso) => formatDay(iso)).map((day) => (
+                <TimelineGroup
+                    key={`${day.label}-${day.rows[0]?.incidentKey ?? ""}`}
+                    label={day.label}
+                    dateTime={day.rows[0]?.startedAt.slice(0, 10)}
+                >
+                    {day.rows.map((row, index) => (
+                        <IncidentRow
+                            key={row.incidentKey}
+                            row={row}
+                            first={index === 0}
+                            last={index === day.rows.length - 1}
+                            onOpen={onOpen}
+                        />
+                    ))}
+                </TimelineGroup>
+            ))}
+        </div>
+    );
 }

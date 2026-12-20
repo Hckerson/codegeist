@@ -6,6 +6,26 @@ describe("cn", () => {
         expect(cn("text-label text-text")).toBe("text-label text-text");
     });
 
+    it("keeps a demo type size, radius, shadow and duration beside colours", () => {
+        expect(
+            cn(
+                "text-stealth-12-5 text-text rounded-demo-lg shadow-soft duration-demo-150 tracking-demo-5",
+            ),
+        ).toBe(
+            "text-stealth-12-5 text-text rounded-demo-lg shadow-soft duration-demo-150 tracking-demo-5",
+        );
+        expect(
+            cn(
+                "rounded-md duration-demo-300",
+                "rounded-demo-lg duration-demo-75",
+            ),
+        ).toBe("rounded-demo-lg duration-demo-75");
+    });
+
+    it("keeps the code size beside a text colour", () => {
+        expect(cn("text-code text-text")).toBe("text-code text-text");
+    });
+
     it("lets a later type size win over an earlier one", () => {
         expect(cn("text-caption", "text-label")).toBe("text-label");
     });

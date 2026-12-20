@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOCK_REPLAY } from "@/lib/mocks/replay";
-import {
-    axisTicks,
-    laneLayout,
-    latestInLane,
-    stamp,
-} from "@/lib/replay/lanes";
+import { axisTicks, laneLayout, latestInLane, stamp } from "@/lib/replay/lanes";
 
 describe("lane helpers", () => {
     it("stamps minutes as h:mm", () => {
@@ -37,11 +32,11 @@ describe("lane helpers", () => {
     it("finds the latest event in a lane at the playhead", () => {
         const { frames } = MOCK_REPLAY;
         expect(latestInLane(frames, "people", 5, "real")).toBeNull();
-        expect(latestInLane(frames, "people", 40, "real")?.event.summary).toMatch(
-            /Tunde/,
-        );
-        expect(latestInLane(frames, "money", 122, "real")?.event.summary).toMatch(
-            /Final batch/,
-        );
+        expect(
+            latestInLane(frames, "people", 40, "real")?.event.summary,
+        ).toMatch(/Tunde/);
+        expect(
+            latestInLane(frames, "money", 122, "real")?.event.summary,
+        ).toMatch(/Final batch/);
     });
 });

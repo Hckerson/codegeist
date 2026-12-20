@@ -77,3 +77,32 @@ export const buildTimeline = (
     }
     return items;
 };
+
+export type TimelineEntry = Exclude<TimelineItem, { type: "day" }>;
+
+export type TimelineDay = {
+    key: string;
+    label: string;
+    dateTime: string;
+    entries: TimelineEntry[];
+};
+
+const firstAt = (entries: readonly TimelineEntry[]) =>
+    entries.find((entry) => entry.type === "frame")?.frame.event.at;
+
+export const groupTimeline = (
+    items: readonly TimelineItem[],
+): TimelineDay[] => {
+    const days: Omit<TimelineDay, "dateTime">[] = [];
+    for (const item of items) {
+        if (item.type === "day") {
+            days.push({ key: item.key, label: item.label, entries: [] });
+        } else {
+            days.at(-1)?.entries.push(item);
+        }
+    }
+    return days.map((day) => ({
+        ...day,
+        dateTime: firstAt(day.entries) ?? "",
+    }));
+};

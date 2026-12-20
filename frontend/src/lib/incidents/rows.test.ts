@@ -39,20 +39,31 @@ describe("incident rows", () => {
 
     it("rates severity from the worst hourly rate", () => {
         expect(incidentRow(fixture(1), NOW).severity).toBe("high");
-        const quiet = [{ currency: "NGN", totalMinor: 100_000, perHourMinor: 100_000 }];
-        expect(incidentRow({ ...fixture(1), exposure: quiet }, NOW).severity).toBe("low");
+        const quiet = [
+            { currency: "NGN", totalMinor: 100_000, perHourMinor: 100_000 },
+        ];
+        expect(
+            incidentRow({ ...fixture(1), exposure: quiet }, NOW).severity,
+        ).toBe("low");
     });
 
     it("formats money lost, component and antibody badge", () => {
         const row = incidentRow(fixture(0), NOW);
         expect(row.moneyLost).toBe("₦2,146,000.00");
+        expect(row.moneyLine).toBe("₦2,146,000.00 lost");
         expect(row.antibody).toEqual({ has: true, label: "Remembered" });
         const bare = incidentRow(
-            { ...fixture(0), component: null, exposure: [], hasAntibody: false },
+            {
+                ...fixture(0),
+                component: null,
+                exposure: [],
+                hasAntibody: false,
+            },
             NOW,
         );
         expect(bare.component).toBe("No component");
         expect(bare.moneyLost).toBe("None recorded");
+        expect(bare.moneyLine).toBe("None recorded");
         expect(bare.antibody.label).toBe("Not yet");
     });
 
@@ -71,10 +82,9 @@ describe("incident rows", () => {
     });
 
     it("offers only resolved incidents for a drill", () => {
-        expect(drillCandidates(MOCK_INCIDENTS).map((i) => i.incidentKey)).toEqual([
-            "PAY-142",
-            "PAY-118",
-        ]);
+        expect(
+            drillCandidates(MOCK_INCIDENTS).map((i) => i.incidentKey),
+        ).toEqual(["PAY-142", "PAY-118"]);
     });
 });
 
@@ -91,9 +101,15 @@ describe("day groups", () => {
 
 describe("incidents view state", () => {
     it("decides loading, error, empty and ready", () => {
-        expect(incidentsViewState({ isError: false, data: undefined })).toBe("loading");
-        expect(incidentsViewState({ isError: true, data: undefined })).toBe("error");
+        expect(incidentsViewState({ isError: false, data: undefined })).toBe(
+            "loading",
+        );
+        expect(incidentsViewState({ isError: true, data: undefined })).toBe(
+            "error",
+        );
         expect(incidentsViewState({ isError: false, data: [] })).toBe("empty");
-        expect(incidentsViewState({ isError: true, data: MOCK_INCIDENTS })).toBe("ready");
+        expect(
+            incidentsViewState({ isError: true, data: MOCK_INCIDENTS }),
+        ).toBe("ready");
     });
 });

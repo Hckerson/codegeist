@@ -63,6 +63,21 @@ describe("panelCards", () => {
         });
     });
 
+    it("joins money lost across currencies", () => {
+        const mixed = {
+            ...best,
+            antibody: {
+                ...best.antibody,
+                moneyLost: [
+                    ...best.antibody.moneyLost,
+                    { amountMinor: 12_500, currency: "USD" },
+                ],
+            },
+        };
+        const [card] = panelCards([mixed], [], null);
+        expect(card?.moneyLost).toBe("₦2,146,000.00 + $125.00");
+    });
+
     it("dedupes matched-on chips", () => {
         const echo = { ...best, matchedKeywords: ["charged twice", "card"] };
         const [card] = panelCards([echo], [], null);
