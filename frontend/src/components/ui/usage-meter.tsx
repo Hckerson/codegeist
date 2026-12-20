@@ -6,17 +6,10 @@ import { UsageMeterBars } from "@/components/ui/usage-meter-bars";
 import { UsageMeterLegend } from "@/components/ui/usage-meter-legend";
 import { UsageMeterStatus } from "@/components/ui/usage-meter-status";
 import { useLocale } from "@/lib/hooks/use-locale";
-import { ease } from "@/lib/motion";
+import { usageRoll } from "@/lib/motion";
 import type { UsageSegment } from "@/lib/types";
 import { cn } from "@/lib/utils/cn";
 import { getUsage, usageBars } from "@/lib/utils/usage";
-
-const expo = `cubic-bezier(${ease.out.join(",")})`;
-const timing = {
-    transformTiming: { duration: 600, easing: expo },
-    spinTiming: { duration: 600, easing: expo },
-    opacityTiming: { duration: 200, easing: "ease-out" },
-};
 
 export type UsageMeterProps = Omit<React.ComponentProps<"div">, "children"> & {
     label: string;
@@ -99,7 +92,9 @@ export function UsageMeter({
                 <Meter.Label
                     className={cn(
                         "text-text min-w-0 truncate",
-                        size === "sm" ? "text-xs" : "text-sm font-medium",
+                        size === "sm"
+                            ? "text-stealth-12"
+                            : "text-stealth-13 tracking-demo-10 font-medium",
                     )}
                 >
                     {label}
@@ -107,16 +102,21 @@ export function UsageMeter({
                 {loading ? (
                     <span
                         aria-hidden
-                        className="bg-wash-hover motion-safe:animate-pulse-soft h-3 w-20 self-center rounded-sm"
+                        className="bg-skeleton motion-safe:animate-pulse-soft h-3 w-20 self-center rounded-demo-sm"
                     />
                 ) : (
                     <span
                         aria-hidden
-                        className="tabular text-xs flex shrink-0 items-baseline gap-1 whitespace-nowrap"
+                        className={cn(
+                            "flex shrink-0 items-baseline gap-1 whitespace-nowrap tabular-nums",
+                            size === "sm"
+                                ? "text-stealth-11-5"
+                                : "text-stealth-12-5",
+                        )}
                     >
                         <span
                             className={cn(
-                                "duration-slow inline-flex h-[1lh] items-center font-medium transition-colors",
+                                "duration-demo-300 ease-in-out inline-flex h-[1lh] items-center font-medium transition-colors",
                                 state === "over"
                                     ? "text-error"
                                     : state === "warning"
@@ -129,7 +129,7 @@ export function UsageMeter({
                                 locales={locale}
                                 format={{ maximumFractionDigits: decimals }}
                                 animated={!reduce}
-                                {...timing}
+                                {...usageRoll}
                             />
                         </span>
                         <span className="text-text-muted">
@@ -157,7 +157,7 @@ export function UsageMeter({
                     />
                 )}
                 {loading && (
-                    <div className="bg-wash-hover motion-safe:animate-pulse-soft absolute inset-0" />
+                    <div className="bg-skeleton motion-safe:animate-pulse-soft absolute inset-0" />
                 )}
                 {!loading && state === "over" && (
                     <div
@@ -180,7 +180,7 @@ export function UsageMeter({
             )}
 
             {size === "md" && !loading && (
-                <div className="text-xs flex min-h-7 items-center justify-between gap-3">
+                <div className="text-stealth-12 flex min-h-7 items-center justify-between gap-3">
                     <span role="status" className="min-w-0">
                         <UsageMeterStatus
                             state={state}

@@ -25,13 +25,13 @@ export function UsageMeterBars({
 }) {
     const last = bars.findLastIndex((b) => b.width > 0);
     return (
-        <div className="ease-out-expo absolute inset-0 transition-[clip-path] duration-[900ms] [clip-path:inset(0_0_0_0)] motion-reduce:transition-none starting:[clip-path:inset(0_100%_0_0)]">
+        <div className="ease-out-expo duration-demo-900 absolute inset-0 transition-[clip-path] [clip-path:inset(0_0_0_0)] motion-reduce:transition-none starting:[clip-path:inset(0_100%_0_0)]">
             {bars.map((b) => (
                 <div
                     key={b.label}
                     onPointerEnter={() => onHotChange(b.i)}
                     className={cn(
-                        "ease-in-out-quart absolute inset-y-0 transition-[left,width,opacity,background-color] duration-[600ms] motion-reduce:transition-none",
+                        "ease-in-out-quart duration-demo-600 absolute inset-y-0 transition-[left,width,opacity,background-color] motion-reduce:transition-none",
                         single
                             ? state === "over"
                                 ? "bg-error"
@@ -52,7 +52,7 @@ export function UsageMeterBars({
             ))}
             {state === "over" && (
                 <div
-                    className="ease-in-out-quart absolute inset-y-0 end-0 bg-[repeating-linear-gradient(-45deg,var(--color-error)_0_2px,transparent_2px_5px)] opacity-90 transition-[left] duration-[600ms]"
+                    className="ease-in-out-quart duration-demo-600 absolute inset-y-0 end-0 bg-[repeating-linear-gradient(-45deg,var(--color-error)_0_2px,transparent_2px_5px)] opacity-90 transition-[left]"
                     style={{ left: `${limitAt}%` }}
                 />
             )}

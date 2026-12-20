@@ -25,7 +25,7 @@ export function SkeletonCard({
             root={{
                 ...root,
                 className: cn(
-                    "flex flex-col overflow-hidden rounded-xl border border-border-light",
+                    "flex flex-col overflow-hidden rounded-demo-xl border border-border-light",
                     className,
                 ),
             }}
@@ -37,10 +37,13 @@ export function SkeletonCard({
                 />
             )}
             <div className="flex flex-col gap-1.5 p-4">
-                <SkeletonLine className="text-h6 leading-5" width="58%" />
+                <SkeletonLine
+                    className="text-stealth-15 leading-5"
+                    width="58%"
+                />
                 {lines > 0 && (
                     <SkeletonLine
-                        className="text-sm leading-4.75"
+                        className="text-stealth-13 leading-4.75"
                         lines={lines}
                         width="70%"
                     />
@@ -50,10 +53,10 @@ export function SkeletonCard({
                 <div className="border-border-light flex items-center gap-2 border-t px-4 py-3">
                     <SkeletonCircle size={20} />
                     <SkeletonLine
-                        className="text-xs me-auto leading-4.5"
+                        className="text-stealth-12 me-auto leading-4.5"
                         width="34%"
                     />
-                    <SkeletonBlock className="h-7 w-16 rounded-md" />
+                    <SkeletonBlock className="h-7 w-16 rounded-demo-md" />
                 </div>
             )}
         </SkeletonRooted>

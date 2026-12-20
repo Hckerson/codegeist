@@ -47,7 +47,7 @@ export function CopyButtonGlyph({
     return (
         <svg
             {...common}
-            className="duration-normal transition-transform ease-out group-hover/copy:-translate-y-px"
+            className="duration-demo-200 ease-tailwind-out transition-transform group-hover/copy:-translate-y-px"
         >
             <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.75" />
             <path d="M10.5 5.5V4.25A1.25 1.25 0 0 0 9.25 3h-5A1.25 1.25 0 0 0 3 4.25v5A1.25 1.25 0 0 0 4.25 10.5H5.5" />

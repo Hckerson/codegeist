@@ -48,10 +48,10 @@ export function EmptyState({
             data-variant={variant}
             data-size={size}
             className={cn(
-                "flex w-full flex-col items-center justify-center text-center",
+                "text-stealth-13 flex w-full flex-col items-center justify-center text-center",
                 sm ? "gap-3 px-4 py-6" : "gap-4 px-6 py-10",
                 variant === "first-use" &&
-                    "border-border rounded-xl border border-dashed",
+                    "border-border rounded-demo-xl border border-dashed",
                 className,
             )}
             {...rest}
@@ -67,16 +67,18 @@ export function EmptyState({
                             : { duration: 0.46, ease: ease.out }
                     }
                     className={cn(
-                        "bg-background relative grid shrink-0 place-items-center border shadow-md",
+                        "bg-background shadow-soft relative grid shrink-0 place-items-center border",
                         sm
-                            ? "size-8 rounded-lg [&_svg]:size-4"
-                            : "size-10 rounded-xl [&_svg]:size-5",
+                            ? "rounded-demo-lg size-8 [&_svg]:size-4"
+                            : "size-10 rounded-demo-xl [&_svg]:size-5",
                         variant === "inbox-zero"
                             ? "border-success/25 text-success"
                             : "border-border text-text-secondary",
                     )}
                 >
-                    {icon ?? <EmptyStateGlyph variant={variant} reduce={!!reduce} />}
+                    {icon ?? (
+                        <EmptyStateGlyph variant={variant} reduce={!!reduce} />
+                    )}
                 </motion.div>
             )}
 
@@ -91,8 +93,8 @@ export function EmptyState({
                         className={cn(
                             "text-text font-medium text-balance",
                             sm
-                                ? "text-sm"
-                                : "text-base",
+                                ? "text-stealth-13 tracking-demo-6"
+                                : "text-stealth-14-5 tracking-demo-15",
                         )}
                     >
                         {heading}
@@ -104,8 +106,8 @@ export function EmptyState({
                         className={cn(
                             "text-text-muted text-pretty",
                             sm
-                                ? "text-xs leading-4.25"
-                                : "text-xs leading-4.75",
+                                ? "text-stealth-12 leading-4.25"
+                                : "text-stealth-12-5 leading-4.75",
                         )}
                     >
                         {description}

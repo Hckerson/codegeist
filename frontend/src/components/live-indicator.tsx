@@ -16,21 +16,22 @@ export function LiveIndicator({
     className,
     ref,
 }: {
-    viewers: number;
+    viewers?: number | undefined;
     reconnecting?: boolean | undefined;
     label?: string | undefined;
     className?: string | undefined;
     ref?: React.Ref<HTMLSpanElement> | undefined;
 }) {
     const reduceMotion = useReducedMotion();
-    const [prev, setPrev] = useState(viewers);
+    const count = viewers ?? 0;
+    const [prev, setPrev] = useState(count);
     const [direction, setDirection] = useState(1);
-    if (prev !== viewers) {
-        setDirection(viewers > prev ? 1 : -1);
-        setPrev(viewers);
+    if (prev !== count) {
+        setDirection(count > prev ? 1 : -1);
+        setPrev(count);
     }
     const custom = { direction, reduceMotion };
-    const chars = group(viewers).split("");
+    const chars = group(count).split("");
     const status = reconnecting ? "Reconnecting" : label;
 
     return (
@@ -44,7 +45,9 @@ export function LiveIndicator({
             <span className="sr-only">
                 {reconnecting
                     ? "Reconnecting"
-                    : `${label}, about ${group(viewers)} watching`}
+                    : viewers === undefined
+                      ? label
+                      : `${label}, about ${group(count)} watching`}
             </span>
 
             <span
@@ -56,7 +59,7 @@ export function LiveIndicator({
                 )}
                 <span
                     className={cn(
-                        "duration-normal relative size-2 rounded-full border-[1.5px] transition-[background-color,border-color] ease-out",
+                        "duration-demo-200 ease-tailwind-out relative size-2 rounded-full border-[1.5px] transition-[background-color,border-color]",
                         reconnecting
                             ? "border-muted-foreground bg-transparent motion-safe:[animation:live-indicator-blink_1s_ease-in-out_infinite]"
                             : "border-destructive bg-destructive motion-safe:[animation:live-indicator-breathe_2.4s_ease-in-out_infinite]",
@@ -89,50 +92,57 @@ export function LiveIndicator({
                 </AnimatePresence>
             </span>
 
-            <span aria-hidden className="bg-border h-3 w-px" />
+            {viewers === undefined ? null : (
+                <>
+                    <span aria-hidden className="bg-border h-3 w-px" />
 
-            <span
-                aria-hidden
-                className={cn(
-                    "text-muted-foreground duration-normal flex items-center gap-1 tabular-nums transition-opacity ease-out",
-                    reconnecting && "opacity-50",
-                )}
-            >
-                <svg
-                    viewBox="0 0 16 16"
-                    className="size-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.4}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                >
-                    <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" />
-                    <circle cx="8" cy="8" r="2" />
-                </svg>
-                <span className="flex">
-                    {chars.map((char, i) => (
-                        <span
-                            key={chars.length - i}
-                            className="inline-grid overflow-hidden"
+                    <span
+                        aria-hidden
+                        className={cn(
+                            "text-muted-foreground duration-demo-200 ease-tailwind-out flex items-center gap-1 tabular-nums transition-opacity",
+                            reconnecting && "opacity-50",
+                        )}
+                    >
+                        <svg
+                            viewBox="0 0 16 16"
+                            className="size-3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={1.4}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                         >
-                            <AnimatePresence initial={false} custom={custom}>
-                                <motion.span
-                                    key={char}
-                                    custom={custom}
-                                    variants={ROLL}
-                                    initial="enter"
-                                    animate="center"
-                                    exit="exit"
-                                    className="col-start-1 row-start-1"
+                            <path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" />
+                            <circle cx="8" cy="8" r="2" />
+                        </svg>
+                        <span className="flex">
+                            {chars.map((char, i) => (
+                                <span
+                                    key={chars.length - i}
+                                    className="inline-grid overflow-hidden"
                                 >
-                                    {char}
-                                </motion.span>
-                            </AnimatePresence>
+                                    <AnimatePresence
+                                        initial={false}
+                                        custom={custom}
+                                    >
+                                        <motion.span
+                                            key={char}
+                                            custom={custom}
+                                            variants={ROLL}
+                                            initial="enter"
+                                            animate="center"
+                                            exit="exit"
+                                            className="col-start-1 row-start-1"
+                                        >
+                                            {char}
+                                        </motion.span>
+                                    </AnimatePresence>
+                                </span>
+                            ))}
                         </span>
-                    ))}
-                </span>
-            </span>
+                    </span>
+                </>
+            )}
         </span>
     );
 }

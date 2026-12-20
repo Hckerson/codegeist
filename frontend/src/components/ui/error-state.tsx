@@ -69,7 +69,7 @@ export function ErrorState({
                 data-variant="inline"
                 data-tone={tone}
                 className={cn(
-                    "flex min-h-8 min-w-0 items-center gap-2",
+                    "text-stealth-13 flex min-h-8 min-w-0 items-center gap-2",
                     className,
                 )}
                 {...rest}
@@ -89,7 +89,7 @@ export function ErrorState({
                 </span>
                 <p
                     role="alert"
-                    className="text-text-secondary text-xs min-w-0 flex-1 leading-4.5"
+                    className="text-text-secondary text-stealth-12-5 min-w-0 flex-1 leading-4.5"
                 >
                     <span className="text-text">{heading}</span>
                     {description != null && (
@@ -109,13 +109,13 @@ export function ErrorState({
         <div
             data-variant="block"
             data-tone={tone}
-            className={cn("@container min-w-0", className)}
+            className={cn("text-stealth-13 @container min-w-0", className)}
             {...rest}
         >
             <div className="flex flex-col gap-3 @sm:flex-row @sm:gap-3.5">
                 <span
                     className={cn(
-                        "grid size-8 shrink-0 place-items-center rounded-lg border",
+                        "rounded-demo-lg grid size-8 shrink-0 place-items-center border",
                         tone === "warning"
                             ? "border-warning/25 bg-warning-light text-warning"
                             : "border-error/25 bg-error-light text-error",
@@ -130,11 +130,11 @@ export function ErrorState({
 
                 <div className="flex min-w-0 flex-1 flex-col">
                     <div role="alert">
-                        <p className="text-text text-base leading-5 font-medium text-balance @sm:pt-1.25">
+                        <p className="text-text text-stealth-14 tracking-demo-12 leading-5 font-medium text-balance @sm:pt-1.25">
                             {heading}
                         </p>
                         {description != null && (
-                            <p className="text-text-secondary text-xs mt-1 leading-4.75 text-pretty">
+                            <p className="text-text-secondary text-stealth-12-5 mt-1 leading-4.75 text-pretty">
                                 {description}
                             </p>
                         )}
@@ -143,7 +143,7 @@ export function ErrorState({
                         {attempts > 1 && (
                             <motion.p
                                 key="attempts"
-                                className="text-text-muted text-xs overflow-hidden"
+                                className="text-text-muted text-stealth-12 overflow-hidden"
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: "auto", opacity: 1 }}
                                 transition={

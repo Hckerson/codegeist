@@ -31,19 +31,19 @@ export function SkeletonRow({
                     {avatar && <SkeletonCircle size={32} />}
                     <div className="flex min-w-0 flex-1 flex-col">
                         <SkeletonLine
-                            className="text-sm"
+                            className="text-stealth-13 leading-4.5"
                             width={`${pickWidth(i) * 0.6}%`}
                         />
                         {meta && (
                             <SkeletonLine
-                                className="text-xs leading-4.5"
+                                className="text-stealth-12 leading-4.5"
                                 width={`${pickWidth(i + 3) * 0.9}%`}
                             />
                         )}
                     </div>
                     {trailing && (
                         <SkeletonLine
-                            className="text-xs leading-4.5"
+                            className="text-stealth-12 leading-4.5"
                             width={28 + (i % 3) * 6}
                         />
                     )}

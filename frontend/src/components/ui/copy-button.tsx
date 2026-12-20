@@ -68,13 +68,12 @@ export function CopyButton({
                     if (!e.defaultPrevented) copy(value);
                 }}
                 className={cn(
-                    "group/copy relative inline-flex shrink-0 items-center justify-center font-medium select-none",
-                    "focus-visible:outline-focus outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-solid",
-                    "duration-fast active:duration-fast transition-[background-color,border-color,color,scale] ease-out active:scale-[0.97]",
+                    "group/copy tracking-demo-5 relative inline-flex shrink-0 items-center justify-center font-medium select-none",
+                    "duration-demo-150 active:duration-demo-75 ease-tailwind-out transition-[background-color,border-color,color,scale] active:scale-[0.97]",
                     "disabled:pointer-events-none disabled:opacity-50",
                     size === "sm"
-                        ? "h-7 gap-1.5 rounded-md text-xs"
-                        : "h-8 gap-2 rounded-lg text-xs",
+                        ? "text-stealth-12 h-7 gap-1.5 rounded-demo-md"
+                        : "text-stealth-12-5 rounded-demo-lg h-8 gap-2",
                     iconOnly
                         ? size === "sm"
                             ? "w-7"
@@ -85,7 +84,7 @@ export function CopyButton({
                     iconOnly &&
                         "before:absolute before:-inset-2 before:content-[''] pointer-fine:before:hidden",
                     variant === "secondary"
-                        ? "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover border shadow-md"
+                        ? "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover shadow-soft border"
                         : "text-text-secondary hover:bg-wash-hover hover:text-text",
                     state === "failed" && "text-error hover:text-error",
                     className,

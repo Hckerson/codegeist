@@ -34,7 +34,7 @@ export function UsageMeterLegend({
                     key={b.label}
                     onPointerEnter={() => onHotChange(b.i)}
                     className={cn(
-                        "duration-fast text-xs flex items-center gap-1.5 transition-opacity",
+                        "duration-demo-150 ease-in-out text-stealth-12 flex items-center gap-1.5 transition-opacity",
                         hot != null && hot !== b.i && "opacity-45",
                     )}
                 >
@@ -46,7 +46,7 @@ export function UsageMeterLegend({
                         )}
                     />
                     <span className="text-text-secondary">{b.label}</span>
-                    <span className="text-text-muted tabular">
+                    <span className="text-text-muted tabular-nums">
                         {loading ? "–" : format(b.value)}
                     </span>
                 </li>

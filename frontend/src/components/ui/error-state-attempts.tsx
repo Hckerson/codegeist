@@ -9,7 +9,12 @@ export function ErrorStateAttempts({
     block?: boolean | undefined;
 }) {
     return (
-        <span className={cn("tabular", block ? "" : "text-text-muted ms-1.5")}>
+        <span
+            className={cn(
+                "tabular-nums",
+                block ? "" : "text-text-muted ms-1.5",
+            )}
+        >
             {block ? "Still failing · attempt " : "· attempt "}
             <NumberFlow value={n} />
         </span>

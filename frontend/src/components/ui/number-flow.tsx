@@ -1,5 +1,6 @@
 import NumberFlowBase, {
     styles,
+    type Format,
     type NumberFlowElement,
     type NumberFlowProps,
 } from "@number-flow/react";
@@ -21,10 +22,25 @@ const adoptStyles = (element: NumberFlowElement | null) => {
     root.adoptedStyleSheets = [...root.adoptedStyleSheets, numberFlowSheet()];
 };
 
+type LooseProps = Omit<
+    NumberFlowProps,
+    "format" | "locales" | "prefix" | "suffix"
+> & {
+    format?: Format | undefined;
+    locales?: Intl.LocalesArgument | undefined;
+    prefix?: string | undefined;
+    suffix?: string | undefined;
+    ref?: Ref<NumberFlowElement> | undefined;
+};
+
 function NumberFlow({
     ref,
+    format,
+    locales,
+    prefix,
+    suffix,
     ...props
-}: NumberFlowProps & { ref?: Ref<NumberFlowElement> | undefined }) {
+}: LooseProps) {
     const attach = useCallback(
         (element: NumberFlowElement | null) => {
             adoptStyles(element);
@@ -34,7 +50,16 @@ function NumberFlow({
         },
         [ref],
     );
-    return <NumberFlowBase ref={attach} {...props} />;
+    return (
+        <NumberFlowBase
+            ref={attach}
+            {...props}
+            {...(format === undefined ? {} : { format })}
+            {...(locales === undefined ? {} : { locales })}
+            {...(prefix === undefined ? {} : { prefix })}
+            {...(suffix === undefined ? {} : { suffix })}
+        />
+    );
 }
 
 export { NumberFlow };

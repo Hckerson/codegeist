@@ -162,3 +162,7 @@ export const Sidebar = make(
     </>,
     "Sidebar",
 );
+export const Bulb = make(
+    <path d="M6 11.25h4M6.5 13.5h3M8 2.25a4 4 0 0 0-2.4 7.2c.35.27.55.68.55 1.12v.18h3.7v-.18c0-.44.2-.85.55-1.12A4 4 0 0 0 8 2.25z" />,
+    "Bulb",
+);

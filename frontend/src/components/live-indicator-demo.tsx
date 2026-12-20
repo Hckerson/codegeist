@@ -46,7 +46,7 @@ export function LiveIndicatorDemo() {
                 type="button"
                 aria-pressed={reconnecting}
                 onClick={() => setReconnecting((r) => !r)}
-                className="text-muted-foreground duration-fast hover:bg-muted hover:text-foreground focus-visible:outline-foreground h-8 touch-manipulation rounded-full px-3 text-sm outline-hidden transition-[scale,color,background-color] ease-out select-none focus-visible:outline-2 focus-visible:outline-solid active:scale-[0.96] motion-reduce:transition-[color,background-color]"
+                className="text-muted-foreground duration-demo-150 ease-tailwind-out hover:bg-muted hover:text-foreground focus-visible:outline-foreground h-8 touch-manipulation rounded-full px-3 text-sm outline-hidden transition-[scale,color,background-color] select-none focus-visible:outline-2 focus-visible:outline-solid active:scale-[0.96] motion-reduce:transition-[color,background-color]"
             >
                 <span className="grid">
                     <span

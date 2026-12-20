@@ -28,7 +28,11 @@ export function SkeletonTable({
             )}
         >
             <SkeletonLine
-                className={head ? "text-micro" : "text-sm"}
+                className={
+                    head
+                        ? "text-stealth-2xs leading-3.5"
+                        : "text-stealth-13 leading-4.5"
+                }
                 width={
                     head
                         ? `${38 + ((c * 17) % 24)}%`

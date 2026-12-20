@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/fredoka";
 @import "./tokens.css";
 @source not "../../../.claude";
 @source not "../../../.agents";
@@ -11,8 +13,6 @@
     --color-success-light: var(--colors-success-light);
     --color-error: var(--colors-error);
     --color-error-light: var(--colors-error-light);
-    --color-incident: var(--colors-incident);
-    --color-incident-icon: var(--colors-incident-icon);
     --color-warning: var(--colors-warning);
     --color-warning-light: var(--colors-warning-light);
     --color-info: var(--colors-info);
@@ -44,7 +44,7 @@
     --color-foreground: var(--colors-text);
     --color-muted: var(--colors-background-muted);
     --color-muted-foreground: var(--colors-text-muted);
-    --color-card: var(--colors-background);
+    --color-card: var(--colors-raised);
     --color-card-foreground: var(--colors-text);
     --color-popover: var(--colors-background-alt);
     --color-popover-foreground: var(--colors-text);
@@ -72,6 +72,7 @@
 
     --spacing: var(--spacing-1);
     --spacing-sidebar: var(--sizes-sidebar);
+    --spacing-replay-sidebar: var(--sizes-replay-sidebar);
     --spacing-sidebar-mobile: var(--sizes-sidebar-mobile);
     --spacing-sidebar-rail: var(--sizes-sidebar-rail);
     --spacing-header: var(--sizes-header);
@@ -85,7 +86,6 @@
     --spacing-form-label: var(--measures-form-label);
 
     --container-prose: var(--measures-prose);
-    --container-timeline: var(--measures-timeline);
     --container-settings: var(--measures-settings);
 
     --opacity-disabled: var(--opacities-disabled);
@@ -130,15 +130,74 @@
     --text-label: var(--font-sizes-label);
     --text-label--line-height: var(--line-heights-label);
     --text-label--font-weight: var(--font-weights-label);
-    --text-control: var(--font-sizes-control);
-    --text-control--line-height: var(--line-heights-control);
-    --text-control--font-weight: var(--font-weights-control);
     --text-code: var(--font-sizes-code);
     --text-code--line-height: var(--line-heights-code);
     --text-code--font-weight: var(--font-weights-code);
     --text-caption: var(--font-sizes-caption);
     --text-caption--line-height: var(--line-heights-caption);
     --text-caption--font-weight: var(--font-weights-caption);
+
+    --text-stealth-2xs: var(--font-sizes-stealth-2xs);
+    --text-stealth-2xs--line-height: var(--line-heights-stealth-2xs);
+    --text-stealth-2xs--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-11: var(--font-sizes-stealth-11);
+    --text-stealth-11--line-height: var(--line-heights-stealth);
+    --text-stealth-11--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-11-5: var(--font-sizes-stealth-11-5);
+    --text-stealth-11-5--line-height: var(--line-heights-stealth);
+    --text-stealth-11-5--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-12: var(--font-sizes-stealth-12);
+    --text-stealth-12--line-height: var(--line-heights-stealth);
+    --text-stealth-12--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-12-5: var(--font-sizes-stealth-12-5);
+    --text-stealth-12-5--line-height: var(--line-heights-stealth);
+    --text-stealth-12-5--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-13: var(--font-sizes-stealth-13);
+    --text-stealth-13--line-height: var(--line-heights-stealth);
+    --text-stealth-13--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-14: var(--font-sizes-stealth-14);
+    --text-stealth-14--line-height: var(--line-heights-stealth);
+    --text-stealth-14--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-14-5: var(--font-sizes-stealth-14-5);
+    --text-stealth-14-5--line-height: var(--line-heights-stealth);
+    --text-stealth-14-5--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-15: var(--font-sizes-stealth-15);
+    --text-stealth-15--line-height: var(--line-heights-stealth);
+    --text-stealth-15--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-9-5: var(--font-sizes-stealth-9-5);
+    --text-stealth-9-5--line-height: var(--line-heights-stealth);
+    --text-stealth-9-5--letter-spacing: var(--letter-spacings-stealth);
+    --text-stealth-16: var(--font-sizes-stealth-16);
+    --text-stealth-16--line-height: var(--line-heights-stealth);
+    --text-stealth-16--letter-spacing: var(--letter-spacings-stealth);
+
+    --leading-stealth: var(--line-heights-stealth);
+    --tracking-demo-5: var(--letter-spacings-demo-5);
+    --tracking-demo-6: var(--letter-spacings-demo-6);
+    --tracking-demo-10: var(--letter-spacings-demo-10);
+    --tracking-demo-12: var(--letter-spacings-demo-12);
+    --tracking-demo-15: var(--letter-spacings-demo-15);
+    --tracking-demo-caps: var(--letter-spacings-demo-caps);
+    --tracking-demo-mono: var(--letter-spacings-demo-mono);
+    --tracking-lanes-tight: var(--letter-spacings-lanes-tight);
+    --text-lanes-title: var(--font-sizes-lanes-title);
+    --text-lanes-title--line-height: var(--line-heights-lanes-title);
+    --text-lanes-title--font-weight: var(--font-weights-lanes-title);
+    --text-lanes-title--letter-spacing: var(--letter-spacings-lanes-title);
+    --text-lanes-body: var(--font-sizes-lanes-body);
+    --text-lanes-body--line-height: var(--line-heights-lanes-body);
+    --text-lanes-clock: var(--font-sizes-lanes-clock);
+    --text-lanes-clock--line-height: var(--line-heights-lanes-clock);
+    --text-lanes-clock--font-weight: var(--font-weights-lanes-clock);
+    --text-lanes-clock--letter-spacing: var(--letter-spacings-lanes-clock);
+    --text-lanes-label: var(--font-sizes-lanes-label);
+    --text-lanes-label--line-height: var(--line-heights-lanes-label);
+    --text-lanes-value: var(--font-sizes-lanes-value);
+    --text-lanes-value--line-height: var(--line-heights-lanes-value);
+    --text-lanes-value--font-weight: var(--font-weights-lanes-value);
+    --text-lanes-tick: var(--font-sizes-lanes-tick);
+    --text-lanes-lane: var(--font-sizes-lanes-lane);
+    --text-lanes-lane--font-weight: var(--font-weights-lanes-lane);
 
     --gap-xs: var(--gaps-xs);
     --gap-sm: var(--gaps-sm);
@@ -166,6 +225,7 @@
     --ease-out-expo: var(--timing-functions-out-expo);
     --ease-out-quart: var(--timing-functions-out-quart);
     --ease-in-out-quart: var(--timing-functions-in-out-quart);
+    --ease-tailwind-out: var(--timing-functions-tailwind-out);
 
     --shadow-sm: var(--shadows-sm);
     --shadow-md: var(--shadows-md);
@@ -174,6 +234,7 @@
     --shadow-2xl: var(--shadows-2xl);
     --shadow-pop: var(--shadows-pop);
     --shadow-raised: var(--shadows-raised);
+    --shadow-soft: var(--shadows-soft);
 
     --radius-none: var(--radii-none);
     --radius-xs: var(--radii-xs);
@@ -182,10 +243,16 @@
     --radius-lg: var(--radii-lg);
     --radius-xl: var(--radii-xl);
     --radius-full: var(--radii-full);
+    --radius-demo-lg: var(--radii-demo-lg);
+    --radius-demo-sm: var(--radii-demo-sm);
+    --radius-demo-md: var(--radii-demo-md);
+    --radius-demo-xl: var(--radii-demo-xl);
+    --radius-lanes-panel: var(--radii-lanes-panel);
 
     --default-transition-duration: var(--durations-fast);
     --default-transition-timing-function: var(--timing-functions-out);
 
+    --duration-instant: var(--durations-instant);
     --duration-fast: var(--durations-fast);
     --duration-normal: var(--durations-normal);
     --duration-slow: var(--durations-slow);
@@ -193,8 +260,27 @@
     --duration-stagger: var(--durations-stagger);
     --duration-overlay-enter: var(--durations-overlay-enter);
     --duration-overlay-exit: var(--durations-overlay-exit);
+    --duration-demo-0: var(--durations-demo-0);
+    --duration-demo-75: var(--durations-demo-75);
+    --duration-demo-100: var(--durations-demo-100);
+    --duration-demo-120: var(--durations-demo-120);
+    --duration-demo-150: var(--durations-demo-150);
+    --duration-demo-180: var(--durations-demo-180);
+    --duration-demo-200: var(--durations-demo-200);
+    --duration-demo-220: var(--durations-demo-220);
+    --duration-demo-240: var(--durations-demo-240);
+    --duration-demo-250: var(--durations-demo-250);
+    --duration-demo-260: var(--durations-demo-260);
+    --duration-demo-300: var(--durations-demo-300);
+    --duration-demo-360: var(--durations-demo-360);
+    --duration-demo-480: var(--durations-demo-480);
+    --duration-demo-500: var(--durations-demo-500);
+    --duration-demo-600: var(--durations-demo-600);
+    --duration-demo-900: var(--durations-demo-900);
 
     --animate-pulse-soft: pulse-soft 2.5s ease-in-out infinite;
+    --animate-spin-slow: spin 1.2s linear infinite;
+    --animate-ping-soft: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 
     --z-base: var(--z-indices-base);
     --z-dropdown: var(--z-indices-dropdown);
@@ -221,6 +307,10 @@
 
     :where(input, select, textarea, button) {
         font: inherit;
+    }
+
+    :where(h1, h2, h3, h4, h5, h6) {
+        font-family: var(--fonts-display);
     }
 }
 
@@ -333,6 +423,18 @@
     }
 }
 
+@keyframes ping-soft {
+    0% {
+        transform: scale(1);
+        opacity: 0.55;
+    }
+    80%,
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
 @keyframes stealth-skeleton-in {
     from {
         opacity: 0;
@@ -359,13 +461,18 @@
 }
 
 .stealth-skeleton {
-    animation: stealth-skeleton-in 240ms var(--timing-functions-out-quart) both;
+    animation: stealth-skeleton-in var(--durations-demo-240)
+        var(--timing-functions-out-quart) both;
 }
 
 @layer components {
     .stealth-bone {
         display: block;
-        background-color: color-mix(in oklab, var(--colors-text) 7%, transparent);
+        background-color: color-mix(
+            in oklab,
+            var(--colors-text) 7%,
+            transparent
+        );
     }
 
     .stealth-block {
@@ -401,5 +508,36 @@
     .stealth-skeleton .stealth-bone {
         animation: none !important;
         background-image: none !important;
+    }
+}
+
+@keyframes progress-sweep {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(250%);
+    }
+}
+
+@keyframes progress-breathe {
+    0%,
+    100% {
+        opacity: 0.25;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.stealth-progress [data-part="sweep"] {
+    animation: progress-sweep 1.5s var(--timing-functions-in-out-quart) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stealth-progress [data-part="sweep"] {
+        width: 100% !important;
+        transform: none !important;
+        animation: progress-breathe 2.4s ease-in-out infinite !important;
     }
 }

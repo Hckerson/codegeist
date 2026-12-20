@@ -50,11 +50,11 @@ export function SegmentedControl({
                 onValueChange={(next) => setValue(next as string)}
                 data-size={size}
                 className={cn(
-                    "border-border-light bg-background-alt relative rounded-lg border p-0.5",
+                    "border-border-light bg-background-alt rounded-demo-lg relative border p-0.5",
                     fill
                         ? "grid w-full auto-cols-fr grid-flow-col"
                         : "inline-flex max-w-full",
-                    size === "sm" ? "h-7 rounded-md" : "h-8",
+                    size === "sm" ? "rounded-demo-md h-7" : "h-8",
                     className,
                 )}
                 {...rest}
@@ -86,8 +86,8 @@ export function SegmentedControlItem({
                 cn(
                     "group/seg relative flex h-full min-w-0 items-center justify-center outline-none select-none",
                     size === "sm"
-                        ? "rounded-[5px] text-xs"
-                        : "rounded-md text-xs",
+                        ? "text-stealth-12 rounded-[5px]"
+                        : "text-stealth-12-5 rounded-demo-md",
                     iconOnly
                         ? size === "sm"
                             ? "w-6"
@@ -95,8 +95,7 @@ export function SegmentedControlItem({
                         : size === "sm"
                           ? "px-2"
                           : "px-2.5",
-                    "focus-visible:outline-focus focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-solid",
-                    "duration-fast transition-colors",
+                    "duration-demo-150 ease-in-out transition-colors",
                     active ? "text-text" : "text-text-muted",
                     state.disabled
                         ? "cursor-not-allowed opacity-50"
@@ -115,14 +114,14 @@ export function SegmentedControlItem({
                 <motion.span
                     layoutId={pill}
                     aria-hidden
-                    className="border-border bg-background absolute inset-0 border shadow-md"
+                    className="border-border bg-background shadow-soft absolute inset-0 border"
                     style={{ borderRadius: size === "sm" ? 5 : 6 }}
                     transition={reduce ? { duration: 0 } : spring.snappy}
                 />
             )}
             <span
                 className={cn(
-                    "duration-fast relative flex min-w-0 items-center font-medium transition-[scale] ease-out motion-safe:group-active/seg:scale-(--press)",
+                    "duration-demo-100 ease-tailwind-out tracking-demo-5 relative flex min-w-0 items-center font-medium transition-[scale] motion-safe:group-active/seg:scale-(--press)",
                     size === "sm" ? "gap-1" : "gap-1.5",
                     "[&_svg]:size-3.5 [&_svg]:shrink-0",
                 )}

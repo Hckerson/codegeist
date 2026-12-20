@@ -27,11 +27,10 @@ export function ErrorStateRetryButton({
             aria-busy={pending || undefined}
             className={cn(
                 "group/retry relative inline-flex shrink-0 items-center justify-center font-medium select-none",
-                "focus-visible:outline-focus outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-solid",
-                "duration-fast active:duration-fast transition-[background-color,border-color,color,scale] ease-out",
+                "duration-demo-150 active:duration-demo-75 ease-tailwind-out transition-[background-color,border-color,color,scale]",
                 inline
-                    ? "text-text hover:bg-wash-hover h-7 gap-1.5 rounded-md px-2 text-xs"
-                    : "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover h-8 gap-2 rounded-lg border px-3 text-xs shadow-md",
+                    ? "text-text hover:bg-wash-hover text-stealth-12 h-7 gap-1.5 rounded-demo-md px-2"
+                    : "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover text-stealth-12-5 rounded-demo-lg shadow-soft h-8 gap-2 border px-3",
                 pending ? "cursor-default" : "active:scale-[0.97]",
                 inline &&
                     "before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] pointer-fine:before:hidden",
@@ -66,7 +65,7 @@ export function ErrorStateRetryButton({
                         ) : (
                             <svg
                                 {...strokeSvgProps}
-                                className="duration-slow size-3.5 transition-transform ease-out group-hover/retry:-rotate-[60deg]"
+                                className="duration-demo-300 ease-tailwind-out size-3.5 transition-transform group-hover/retry:-rotate-[60deg]"
                             >
                                 <path d="M13 8a5 5 0 1 1-1.5-3.55M13 2.75V5h-2.25" />
                             </svg>

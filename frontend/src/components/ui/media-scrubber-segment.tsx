@@ -33,7 +33,7 @@ export function MediaScrubberSegment({
             }}
             className={cn(
                 "bg-border absolute inset-y-0 overflow-hidden rounded-full",
-                "duration-fast ease-out-quart scale-y-50 transition-transform motion-reduce:transition-none",
+                "duration-demo-150 ease-out-quart scale-y-50 transition-transform motion-reduce:transition-none",
                 "group-hover/scrub:scale-y-[0.7] group-data-[scrubbing]/scrub:scale-y-[0.7] data-[active]:!scale-y-100",
                 "[@media(hover:none)]:scale-y-[0.7]",
             )}
