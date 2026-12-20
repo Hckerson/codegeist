@@ -169,6 +169,7 @@ const LEDGER_BANS = {
         "@remixicon/*",
         "@mantine/*",
         "@park-ui/*",
+        "@localmode/*",
     ],
     message:
         "This source is permanently banned (docs/source-ledger.md). Pick another through ui-sources or stackcraft.",
