@@ -16,6 +16,9 @@ Use this skill when someone asks what happened during an incident, whether an is
 
 ## Rules
 
-- Amounts are in minor units (`amountMinor`, two decimals) with an ISO currency code. Convert to major units when you speak, and keep the currency.
+- Amounts are in minor units (`amountMinor`, `totalMinor`, `perHourMinor`, two decimals) with an ISO currency code. Convert to major units when you speak, and keep the currency.
+- Give the incident's Jira status (`status.name`) and its money lost per hour; leave severity labels to the Black Box page.
+- Seeded demo incidents are replayed on their scripted timeline; report their times as returned.
+- Never print avatar URLs or account IDs.
 - Never invent people, times or amounts. If a tool returns nothing, say so and suggest the Black Box page's Setup tab to seed or stage an incident.
 - Read only. Writing postmortems or changing issues happens in the Black Box page, after the user confirms.
