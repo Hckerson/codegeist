@@ -8,6 +8,7 @@ import {
 } from "@shared/actions";
 import {
     BRIDGE_REQUEST_FAILED,
+    JIRA_BROWSE_PATH,
     NAVIGATION_TARGET_MODULE,
 } from "@/lib/constants";
 import type { ForgeModuleKey, ForgeViewContext } from "@/lib/types/forge";
@@ -100,4 +101,6 @@ export const forgeClient = {
     followProductTheme: () => view.theme.enable(),
     openModule: (moduleKey: ForgeModuleKey, path: string) =>
         router.navigate({ target: NAVIGATION_TARGET_MODULE, moduleKey, path }),
+    openIssue: (issueKey: string) =>
+        router.open(`${JIRA_BROWSE_PATH}${encodeURIComponent(issueKey)}`),
 };

@@ -18,10 +18,28 @@ describe("page path", () => {
     });
 
     it("round-trips", () => {
-        expect(pagePath({ tab: "drill", issueKey: "PAY-7" })).toBe("/drill/PAY-7");
+        expect(pagePath({ tab: "drill", issueKey: "PAY-7" })).toBe(
+            "/drill/PAY-7",
+        );
         expect(pagePath({ tab: "setup", issueKey: null })).toBe("/setup");
-        expect(parsePagePath(pagePath({ tab: "incidents", issueKey: null }))).toEqual(
-            { tab: "incidents", issueKey: null },
+        expect(
+            parsePagePath(pagePath({ tab: "incidents", issueKey: null })),
+        ).toEqual({ tab: "incidents", issueKey: null });
+    });
+
+    it("reads and writes a setup step, ignoring unknown ones", () => {
+        expect(parsePagePath("/setup/stage")).toEqual({
+            tab: "setup",
+            issueKey: null,
+            step: "stage",
+        });
+        expect(parsePagePath("/setup/foo")).toEqual({
+            tab: "setup",
+            issueKey: null,
+            step: null,
+        });
+        expect(pagePath({ tab: "setup", issueKey: null, step: "stage" })).toBe(
+            "/setup/stage",
         );
     });
 });

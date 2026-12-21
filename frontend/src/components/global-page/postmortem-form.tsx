@@ -1,12 +1,12 @@
 import { type FormEvent, useId, useState } from "react";
 import { ErrorNotice } from "@/components/global-page/error-notice";
-import { SetupCard } from "@/components/global-page/setup-card";
 import { TextField } from "@/components/global-page/text-field";
 import { Button } from "@/components/ui/button";
 import { COMMON_COPY, SETUP_COPY } from "@/lib/constants";
+import type { SetupFormProps } from "@/lib/setup/checklist";
 import { useSavePostmortem } from "@/lib/hooks/use-save-postmortem";
 
-export function PostmortemForm() {
+export function PostmortemForm({ onDone }: SetupFormProps) {
     const save = useSavePostmortem();
     const confirmId = useId();
     const [issueKey, setIssueKey] = useState("");
@@ -21,14 +21,17 @@ export function PostmortemForm() {
 
     const confirm = () => {
         setConfirming(false);
-        save.mutate(input);
+        save.mutate(input, {
+            onSuccess: () =>
+                onDone?.({
+                    summary: SETUP_COPY.postmortemDone,
+                    site: { spaceKey: input.spaceKey },
+                }),
+        });
     };
 
     return (
-        <SetupCard
-            title={SETUP_COPY.postmortem}
-            hint={SETUP_COPY.postmortemHint}
-        >
+        <div className="flex flex-col gap-4">
             <form onSubmit={submit} className="flex flex-col gap-4">
                 <TextField
                     label={SETUP_COPY.issueKey}
@@ -113,6 +116,6 @@ export function PostmortemForm() {
                     </>
                 ) : null}
             </div>
-        </SetupCard>
+        </div>
     );
 }

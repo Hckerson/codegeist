@@ -12,7 +12,7 @@ type LaneNowListProps = {
 
 export function LaneNowList({ frames, offset, mode }: LaneNowListProps) {
     return (
-        <dl className="border-border m-0 grid grid-cols-2 gap-x-6 gap-y-3 border-t px-5 py-4 @2xl:grid-cols-4 @2xl:px-6">
+        <dl className="border-border m-0 grid grid-cols-1 gap-x-6 gap-y-3 border-t px-5 py-4 @min-[42rem]:grid-cols-2 @2xl:px-6 @min-[84rem]:grid-cols-4">
             {TIMELINE_LANES.map((lane) => {
                 const latest = latestInLane(frames, lane, offset, mode);
                 return (

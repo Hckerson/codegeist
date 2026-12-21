@@ -1,4 +1,4 @@
-import type { MODULE_KEYS, PAGE_TABS } from "@/lib/constants";
+import type { MODULE_KEYS, PAGE_TABS, SETUP_STEPS } from "@/lib/constants";
 import type { ActionOutput } from "@shared/actions";
 
 export type HealthPayload = ActionOutput<"health">;
@@ -16,4 +16,10 @@ export type ForgeViewContext = {
 
 export type PageTab = (typeof PAGE_TABS)[number];
 
-export type PageRoute = { tab: PageTab; issueKey: string | null };
+export type SetupStep = (typeof SETUP_STEPS)[number];
+
+export type PageRoute = {
+    tab: PageTab;
+    issueKey: string | null;
+    step?: SetupStep | null | undefined;
+};

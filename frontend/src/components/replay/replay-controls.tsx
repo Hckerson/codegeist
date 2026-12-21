@@ -1,10 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { MediaScrubber } from "@/components/ui/media-scrubber";
-import {
-    SegmentedControl,
-    SegmentedControlItem,
-} from "@/components/ui/segmented-control";
-import { CHAPTER_JOINER, REPLAY_COPY, TIME_MODES } from "@/lib/constants";
+import { CHAPTER_JOINER, REPLAY_COPY } from "@/lib/constants";
 import type { usePlayback } from "@/lib/hooks/use-playback";
 import { ChevronLeft, ChevronRight, Pause, Play } from "@/lib/icons";
 import { frameOffset } from "@/lib/replay/frames";
@@ -29,9 +25,6 @@ const chaptersOf = (frames: readonly ReplayFrame[], mode: TimeMode) => {
         title: titles.join(CHAPTER_JOINER),
     }));
 };
-
-const isTimeMode = (value: string): value is TimeMode =>
-    TIME_MODES.some((mode) => mode === value);
 
 export function ReplayControls({ frames, playback }: ReplayControlsProps) {
     const { offset, mode, playing, length, dispatch } = playback;
@@ -84,21 +77,6 @@ export function ReplayControls({ frames, playback }: ReplayControlsProps) {
                     dispatch({ type: "seek", offset: next })
                 }
             />
-            <SegmentedControl
-                aria-label={REPLAY_COPY.timeMode}
-                size="sm"
-                value={mode}
-                onValueChange={(next) => {
-                    if (isTimeMode(next))
-                        dispatch({ type: "mode", mode: next });
-                }}
-            >
-                {TIME_MODES.map((timeMode) => (
-                    <SegmentedControlItem key={timeMode} value={timeMode}>
-                        {REPLAY_COPY.timeModes[timeMode]}
-                    </SegmentedControlItem>
-                ))}
-            </SegmentedControl>
         </div>
     );
 }

@@ -1,3 +1,5 @@
+export const SETUP_STEPS = ["seed", "stage", "antibody", "postmortem"] as const;
+
 export const SETUP_COPY = {
     projectKey: "Jira project key",
     projectKeyHint: "Uppercase, e.g. PAY",
@@ -43,4 +45,23 @@ export const SETUP_COPY = {
         `${count} runbook pages or links failed:`,
     pageId: "Page ID",
     errorCode: "Error code",
+} as const;
+
+export const SETUP_CHECKLIST_COPY = {
+    title: "Get the demo site ready",
+    description:
+        "Four steps, in order, to fill this site with incidents worth exploring.",
+    status: { todo: "Not started", done: "Done" },
+    runAgain: "Run again",
+    stepLabel: (step: number, total: number) => `Step ${step} of ${total}`,
+    site: "Site",
+    siteProject: "Jira project",
+    siteSpace: "Confluence space",
+    siteUnknown: "Not set yet",
+    judges: "What judges see",
+    judgesPoints: [
+        "The issue panel recognises a repeat incident and names who fixed it last time.",
+        "The replay runs the incident across Jira, Confluence and people, with the money as it happened.",
+        "The drill re-runs a real incident and scores your response against the original; the postmortem lands in Confluence.",
+    ],
 } as const;

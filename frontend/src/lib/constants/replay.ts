@@ -28,6 +28,7 @@ export const REPLAY_COPY = {
     live: "Live",
     loadError: "This replay couldn't load.",
     browseIncidents: "Browse incidents",
+    openInJira: "Open in Jira",
     controls: "Replay controls",
     timeline: "Timeline",
     rankHeader: "#",

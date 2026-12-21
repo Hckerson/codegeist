@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { ACTION_KEYS } from "@shared/actions";
 import { FORGE_CONTEXT_QUERY_KEY, MODULE_KEYS } from "@/lib/constants";
-import { MOCK_DRILL, MOCK_DRILL_KEY } from "@/lib/mocks/drill";
+import { MOCK_DRILL, MOCK_DRILL_KEY, MOCK_DRILLS } from "@/lib/mocks/drill";
 import { MOCK_INCIDENTS, MOCK_SINGLE_RESPONDERS } from "@/lib/mocks/incidents";
 import { MOCK_INCIDENT_KEY } from "@/lib/mocks/people";
 import {
@@ -46,6 +46,7 @@ export const seedPreviewCache = (queryClient: QueryClient) => {
         [[ACTION_KEYS.listIncidents], MOCK_INCIDENTS],
         [[ACTION_KEYS.listSingleResponders], MOCK_SINGLE_RESPONDERS],
         [[ACTION_KEYS.getDrill, MOCK_DRILL_KEY], MOCK_DRILL],
+        [[ACTION_KEYS.listDrills], MOCK_DRILLS],
     ];
     for (const [queryKey, data] of entries) {
         queryClient.setQueryData(queryKey, data);

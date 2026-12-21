@@ -88,7 +88,7 @@ export function LeaderboardRow({
                     {entry.meta || isYou ? (
                         <span className="text-text-muted text-stealth-11-5 flex min-w-0 items-center gap-1.5">
                             {isYou ? (
-                                <span className="border-border text-text-secondary text-stealth-2xs shrink-0 rounded-demo-sm border px-1">
+                                <span className="border-border text-text-secondary text-stealth-2xs rounded-demo-sm shrink-0 border px-1">
                                     {REPLAY_COPY.you}
                                 </span>
                             ) : null}

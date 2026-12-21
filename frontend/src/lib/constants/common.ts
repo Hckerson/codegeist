@@ -16,3 +16,16 @@ export const TAB_COPY = {
     drill: "Drill",
     setup: "Setup",
 } as const;
+
+export const SHELL_COPY = {
+    status: "Incident status",
+    loading: "Loading incident status",
+    live: "Live",
+    moneyAtRisk: "Money at risk now",
+    noExposure: "None recorded",
+    allClear: "All clear",
+} as const;
+
+export const PAGE_LAYOUT_COPY = {
+    aside: "Page details",
+} as const;

@@ -17,6 +17,7 @@ export const REPLAY_LIVE_POLL_INTERVAL = 30 * 1000;
 export const DRILL_MAX_RETRIES = 3;
 
 export const NAVIGATION_TARGET_MODULE = "module";
+export const JIRA_BROWSE_PATH = "/browse/";
 
 export const PAGE_PATH_SEPARATOR = "/";
 

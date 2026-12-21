@@ -136,17 +136,17 @@ export function Leaderboard({
                                 key={index}
                                 className="grid h-11 grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-2.5 px-2.5"
                             >
-                                <span className="bg-skeleton h-2.5 w-3 rounded-demo-sm" />
+                                <span className="bg-skeleton rounded-demo-sm h-2.5 w-3" />
                                 <span className="flex items-center gap-2.5">
                                     <span className="bg-skeleton motion-safe:animate-pulse-soft size-7 rounded-full" />
                                     <span
-                                        className="bg-skeleton motion-safe:animate-pulse-soft h-2.5 rounded-demo-sm"
+                                        className="bg-skeleton motion-safe:animate-pulse-soft rounded-demo-sm h-2.5"
                                         style={{
                                             width: 70 + ((index * 41) % 60),
                                         }}
                                     />
                                 </span>
-                                <span className="bg-skeleton motion-safe:animate-pulse-soft h-2.5 w-12 rounded-demo-sm" />
+                                <span className="bg-skeleton motion-safe:animate-pulse-soft rounded-demo-sm h-2.5 w-12" />
                             </li>
                         ),
                     )}

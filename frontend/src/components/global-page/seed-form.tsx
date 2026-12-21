@@ -1,12 +1,12 @@
 import { type FormEvent, useState } from "react";
 import { ErrorNotice } from "@/components/global-page/error-notice";
-import { SetupCard } from "@/components/global-page/setup-card";
 import { TextField } from "@/components/global-page/text-field";
 import { Button } from "@/components/ui/button";
 import { SETUP_COPY } from "@/lib/constants";
+import type { SetupFormProps } from "@/lib/setup/checklist";
 import { useSeed } from "@/lib/hooks/use-seed";
 
-export function SeedForm() {
+export function SeedForm({ onDone }: SetupFormProps) {
     const seed = useSeed();
     const [projectKey, setProjectKey] = useState("");
     const [spaceKey, setSpaceKey] = useState("");
@@ -14,14 +14,27 @@ export function SeedForm() {
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         const space = spaceKey.trim();
-        seed.mutate({
-            projectKey: projectKey.trim(),
-            ...(space ? { spaceKey: space } : {}),
-        });
+        const project = projectKey.trim();
+        seed.mutate(
+            {
+                projectKey: project,
+                ...(space ? { spaceKey: space } : {}),
+            },
+            {
+                onSuccess: (data) =>
+                    onDone?.({
+                        summary: SETUP_COPY.seedDone(
+                            data.incidentKeys.length,
+                            data.antibodyCount,
+                        ),
+                        site: { projectKey: project, spaceKey: space },
+                    }),
+            },
+        );
     };
 
     return (
-        <SetupCard title={SETUP_COPY.seed} hint={SETUP_COPY.seedHint}>
+        <div className="flex flex-col gap-4">
             <form onSubmit={submit} className="flex flex-col gap-4">
                 <TextField
                     label={SETUP_COPY.projectKey}
@@ -85,6 +98,6 @@ export function SeedForm() {
                     </>
                 ) : null}
             </div>
-        </SetupCard>
+        </div>
     );
 }

@@ -1,23 +1,33 @@
 import { type FormEvent, useState } from "react";
 import { ErrorNotice } from "@/components/global-page/error-notice";
-import { SetupCard } from "@/components/global-page/setup-card";
 import { TextField } from "@/components/global-page/text-field";
 import { Button } from "@/components/ui/button";
 import { SETUP_COPY } from "@/lib/constants";
+import type { SetupFormProps } from "@/lib/setup/checklist";
 import { useStage } from "@/lib/hooks/use-stage";
 import { formatLocalTime } from "@/lib/utils/local-time";
 
-export function StageForm() {
+export function StageForm({ onDone }: SetupFormProps) {
     const stage = useStage();
     const [projectKey, setProjectKey] = useState("");
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        stage.mutate({ projectKey: projectKey.trim() });
+        const project = projectKey.trim();
+        stage.mutate(
+            { projectKey: project },
+            {
+                onSuccess: (data) =>
+                    onDone?.({
+                        summary: SETUP_COPY.stageDone(data.incidentKey),
+                        site: { projectKey: project },
+                    }),
+            },
+        );
     };
 
     return (
-        <SetupCard title={SETUP_COPY.stage} hint={SETUP_COPY.stageHint}>
+        <div className="flex flex-col gap-4">
             <form onSubmit={submit} className="flex flex-col gap-4">
                 <TextField
                     label={SETUP_COPY.projectKey}
@@ -57,6 +67,6 @@ export function StageForm() {
                     </>
                 ) : null}
             </div>
-        </SetupCard>
+        </div>
     );
 }

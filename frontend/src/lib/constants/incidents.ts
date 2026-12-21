@@ -51,4 +51,49 @@ export const DRILL_COPY = {
     error: "Black Box couldn't load this drill's status. It keeps checking.",
 } as const;
 
+export const INCIDENTS_PAGE_COPY = {
+    eyebrow: "Ledger",
+    title: "Incidents",
+    description:
+        "Every incident Black Box recorded, newest first, with what it cost.",
+    thisMonth: "This month",
+    moneyLost: "Money lost",
+    count: "Incidents",
+    liveNow: "Live now",
+    antibodies: "Antibodies",
+    remembered: "Remembered",
+    notYet: "Not yet remembered",
+    singleResponder: "Single-responder risk",
+    singleResponderNone: "No component depends on one person.",
+    responderIncidents: (count: number) =>
+        `${count} ${count === 1 ? "incident" : "incidents"}`,
+    stageIncident: "Stage incident",
+    loading: "Loading…",
+    error: "Couldn't load this.",
+} as const;
+
+export const DRILL_PAGE_COPY = {
+    eyebrow: "Practice",
+    title: "Drill",
+    howScoring: "How scoring works",
+    comparison: "Original response against the drill",
+    measure: "Measure",
+    change: "Change",
+    pastDrills: "Past drills",
+    pastDrillsNone: "No drills run yet.",
+    pastDrillsError: "Couldn't load past drills.",
+    runningVerdict: "Running",
+    doneVerdict: "Done",
+    awaitingScore: "Scoring when opened",
+    savedLine: (amount: string) => `${amount} saved`,
+    openDrill: (drillKey: string) => `Open drill ${drillKey}`,
+    scoringSteps: [
+        "Time to first action runs from the incident start to the first responder's move.",
+        "Time to fix runs to the ticket's resolution.",
+        "Money lost is the incident's hourly exposure over the time to fix.",
+        "Money saved is the original's loss minus the drill's. Faster fixes save more.",
+        "The verdict follows time to fix, or time to first action when there is no fix.",
+    ],
+} as const;
+
 export const DRILL_NOT_FOUND_CODE = "UPSTREAM_404";

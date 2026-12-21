@@ -35,7 +35,7 @@ export function MoneyMeter({
                 return (
                     <UsageMeter
                         key={final.currency}
-                        label={REPLAY_COPY.moneyMeter}
+                        label={final.currency}
                         max={final.amountMinor / MINOR_UNITS_PER_MAJOR}
                         value={now / MINOR_UNITS_PER_MAJOR}
                         unit={final.currency}

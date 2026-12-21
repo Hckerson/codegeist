@@ -1,5 +1,7 @@
 import { DrillView } from "@/components/drill/drill-view";
+import { AppHeader } from "@/components/global-page/app-header";
 import { SetupView } from "@/components/global-page/setup-view";
+import { ShellContainer } from "@/components/global-page/shell-container";
 import { IncidentsView } from "@/components/incidents/incidents-view";
 import { ReplayView } from "@/components/replay/replay-view";
 import { Tabs } from "@/components/ui/tabs";
@@ -28,33 +30,47 @@ export function PageTabs({
                     navigate({ tab, issueKey: null });
                 }
             }}
-            className="gap-6"
         >
-            <TabsList aria-label={TAB_COPY.label}>
-                {PAGE_TABS.map((tab) => (
-                    <TabsTab key={tab} value={tab}>
-                        {TAB_COPY[tab]}
-                    </TabsTab>
-                ))}
-            </TabsList>
-            <TabsPanels>
-                <TabsPanel value="replay">
-                    <ReplayView route={route} navigate={navigate} />
-                </TabsPanel>
-                <TabsPanel value="incidents">
-                    <IncidentsView
-                        onOpen={(issueKey) =>
-                            navigate({ tab: "replay", issueKey })
-                        }
-                    />
-                </TabsPanel>
-                <TabsPanel value="drill">
-                    <DrillView route={route} navigate={navigate} />
-                </TabsPanel>
-                <TabsPanel value="setup">
-                    <SetupView />
-                </TabsPanel>
-            </TabsPanels>
+            <AppHeader
+                tabs={
+                    <TabsList aria-label={TAB_COPY.label}>
+                        {PAGE_TABS.map((tab) => (
+                            <TabsTab key={tab} value={tab}>
+                                {TAB_COPY[tab]}
+                            </TabsTab>
+                        ))}
+                    </TabsList>
+                }
+            />
+            <main className="min-w-0">
+                <ShellContainer className="py-6 md:py-8">
+                    <TabsPanels>
+                        <TabsPanel value="replay">
+                            <ReplayView route={route} navigate={navigate} />
+                        </TabsPanel>
+                        <TabsPanel value="incidents">
+                            <IncidentsView
+                                onOpen={(issueKey) =>
+                                    navigate({ tab: "replay", issueKey })
+                                }
+                                onStage={() =>
+                                    navigate({
+                                        tab: "setup",
+                                        issueKey: null,
+                                        step: "stage",
+                                    })
+                                }
+                            />
+                        </TabsPanel>
+                        <TabsPanel value="drill">
+                            <DrillView route={route} navigate={navigate} />
+                        </TabsPanel>
+                        <TabsPanel value="setup">
+                            <SetupView step={route.step ?? null} />
+                        </TabsPanel>
+                    </TabsPanels>
+                </ShellContainer>
+            </main>
         </Tabs>
     );
 }

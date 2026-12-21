@@ -45,3 +45,22 @@ export const MOCK_DRILL_START_FAILURE = {
     code: "INTERNAL",
     message: "The Forge resolver could not complete the request",
 } as const;
+
+export const MOCK_DRILLS: ActionOutput<"listDrills"> = [
+    {
+        drillKey: "DRILL-9",
+        originalKey: "PAY-118",
+        title: "Drill: Bank transfer webhooks delayed",
+        startedAt: "2026-12-20T10:00:00+01:00",
+        status: "running",
+        score: null,
+    },
+    {
+        drillKey: MOCK_DRILL_KEY,
+        originalKey: "PAY-142",
+        title: "Drill: Card checkout failing at 3DS",
+        startedAt: "2026-12-19T09:00:00+01:00",
+        status: "done",
+        score: MOCK_DRILL.score,
+    },
+];

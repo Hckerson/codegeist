@@ -1,1 +1,6 @@
-export type { DrillScore, DrillVerdict, ResponseMetrics } from "@shared/drill";
+export type {
+    DrillScore,
+    DrillSummary,
+    DrillVerdict,
+    ResponseMetrics,
+} from "@shared/drill";

@@ -1,11 +1,15 @@
-import { useId, useState } from "react";
+import { useState } from "react";
+import { DrillAside } from "@/components/drill/drill-aside";
 import { DrillPicker } from "@/components/drill/drill-picker";
 import { DrillScoreView } from "@/components/drill/drill-score-view";
 import { DrillStatus } from "@/components/drill/drill-status";
+import { StartDrillButton } from "@/components/drill/start-drill-button";
+import { PageHeader } from "@/components/patterns/page-header";
+import { PageLayout } from "@/components/patterns/page-layout";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
 import { SkeletonCard } from "@/components/ui/skeleton-card";
-import { DRILL_COPY, TAB_COPY } from "@/lib/constants";
+import { DRILL_COPY, DRILL_PAGE_COPY } from "@/lib/constants";
 import { drillViewState } from "@/lib/drill/view-model";
 import { useDrillSession } from "@/lib/hooks/use-drill-session";
 import { useIncidents } from "@/lib/hooks/use-incidents";
@@ -25,7 +29,7 @@ export function DrillView({
     const session = useDrillSession(route, navigate);
     const incidents = useIncidents();
     const [now] = useState(() => new Date());
-    const titleId = useId();
+    const [picked, setPicked] = useState<string | null>(null);
     const state = drillViewState({
         drillKey: session.drillKey,
         drill: session.drill,
@@ -34,21 +38,39 @@ export function DrillView({
     const candidates = drillCandidates(incidents.data ?? []).map((incident) =>
         incidentRow(incident, now),
     );
+    const selected =
+        picked ?? session.incidentKey ?? candidates[0]?.incidentKey ?? null;
+    const picking = PICKING.has(state);
     const drill = session.drill.data;
 
     return (
-        <section
-            aria-labelledby={titleId}
-            className="mx-auto w-full max-w-prose"
+        <PageLayout
+            header={
+                <PageHeader
+                    eyebrow={DRILL_PAGE_COPY.eyebrow}
+                    title={DRILL_PAGE_COPY.title}
+                    description={DRILL_COPY.intro}
+                    actions={
+                        picking && candidates.length > 0 ? (
+                            <StartDrillButton
+                                selected={selected}
+                                pending={state === "starting"}
+                                onStart={session.startDrill}
+                            />
+                        ) : undefined
+                    }
+                />
+            }
+            aside={
+                <DrillAside
+                    onOpen={(drillKey) =>
+                        navigate({ tab: "drill", issueKey: drillKey })
+                    }
+                />
+            }
         >
-            <h2 id={titleId} className="text-h6 text-text">
-                {TAB_COPY.drill}
-            </h2>
-            <p className="text-text-secondary mt-2 text-base">
-                {DRILL_COPY.intro}
-            </p>
-            <div className="mt-5 flex flex-col gap-4" data-drill-state={state}>
-                {PICKING.has(state) && candidates.length === 0 ? (
+            <div className="flex flex-col gap-4" data-drill-state={state}>
+                {picking && candidates.length === 0 ? (
                     incidents.isPending ? (
                         <SkeletonCard label={DRILL_COPY.loading} />
                     ) : (
@@ -58,17 +80,17 @@ export function DrillView({
                         />
                     )
                 ) : null}
-                {PICKING.has(state) && candidates.length > 0 ? (
+                {picking && candidates.length > 0 ? (
                     <>
                         <p className="text-text-muted text-sm">
                             {DRILL_COPY.pickHint}
                         </p>
                         <DrillPicker
                             candidates={candidates}
-                            preselected={session.incidentKey}
+                            selected={selected}
                             pending={state === "starting"}
                             failed={state === "startError"}
-                            onStart={session.startDrill}
+                            onSelect={setPicked}
                         />
                     </>
                 ) : null}
@@ -103,6 +125,6 @@ export function DrillView({
                     <DrillStatus drill={drill} failed={false} />
                 ) : null}
             </div>
-        </section>
+        </PageLayout>
     );
 }

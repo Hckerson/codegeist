@@ -4,6 +4,7 @@ const invokeMock = vi.fn();
 const getContextMock = vi.fn();
 const createHistoryMock = vi.fn();
 const navigateMock = vi.fn();
+const openMock = vi.fn();
 
 vi.mock("@forge/bridge", () => ({
     invoke: (...args: unknown[]) => invokeMock(...args),
@@ -11,7 +12,10 @@ vi.mock("@forge/bridge", () => ({
         getContext: () => getContextMock(),
         createHistory: () => createHistoryMock(),
     },
-    router: { navigate: (...args: unknown[]) => navigateMock(...args) },
+    router: {
+        navigate: (...args: unknown[]) => navigateMock(...args),
+        open: (...args: unknown[]) => openMock(...args),
+    },
 }));
 
 import { ForgeBridgeError, forgeClient } from "@/lib/forge-client";
@@ -101,9 +105,20 @@ describe("forgeClient", () => {
         });
     });
 
+    it("opens an issue at its Jira browse path", async () => {
+        openMock.mockResolvedValue(undefined);
+
+        await forgeClient.openIssue("PAY-142");
+
+        expect(openMock).toHaveBeenCalledWith("/browse/PAY-142");
+    });
+
     it("pushes a page path onto the Forge history", async () => {
         const push = vi.fn();
-        createHistoryMock.mockResolvedValue({ push, location: { pathname: "" } });
+        createHistoryMock.mockResolvedValue({
+            push,
+            location: { pathname: "" },
+        });
 
         await forgeClient.pushPath("/setup");
 

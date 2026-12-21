@@ -1,15 +1,15 @@
 import { type FormEvent, useId, useState } from "react";
 import { AntibodyResult } from "@/components/global-page/antibody-result";
 import { ErrorNotice } from "@/components/global-page/error-notice";
-import { SetupCard } from "@/components/global-page/setup-card";
 import { TextAreaField } from "@/components/global-page/text-area-field";
 import { TextField } from "@/components/global-page/text-field";
 import { Button } from "@/components/ui/button";
 import { COMMON_COPY, SETUP_COPY } from "@/lib/constants";
+import type { SetupFormProps } from "@/lib/setup/checklist";
 import { useSaveAntibody } from "@/lib/hooks/use-save-antibody";
 import { parseFirstChecks } from "@/lib/utils/first-checks";
 
-export function AntibodyForm() {
+export function AntibodyForm({ onDone }: SetupFormProps) {
     const save = useSaveAntibody();
     const confirmId = useId();
     const [issueKey, setIssueKey] = useState("");
@@ -24,15 +24,23 @@ export function AntibodyForm() {
 
     const confirm = () => {
         setConfirming(false);
-        save.mutate({
-            issueKey: issueKey.trim(),
-            rootCauseStep: rootCause.trim() || null,
-            firstChecks: parseFirstChecks(firstChecks),
-        });
+        save.mutate(
+            {
+                issueKey: issueKey.trim(),
+                rootCauseStep: rootCause.trim() || null,
+                firstChecks: parseFirstChecks(firstChecks),
+            },
+            {
+                onSuccess: (data) =>
+                    onDone?.({
+                        summary: SETUP_COPY.antibodyDone(data.incidentKey),
+                    }),
+            },
+        );
     };
 
     return (
-        <SetupCard title={SETUP_COPY.antibody} hint={SETUP_COPY.antibodyHint}>
+        <div className="flex flex-col gap-4">
             <form onSubmit={submit} className="flex flex-col gap-4">
                 <TextField
                     label={SETUP_COPY.issueKey}
@@ -104,6 +112,6 @@ export function AntibodyForm() {
                 {save.isError ? <ErrorNotice error={save.error} /> : null}
                 {save.data ? <AntibodyResult antibody={save.data} /> : null}
             </div>
-        </SetupCard>
+        </div>
     );
 }
