@@ -18,6 +18,16 @@ export const drillScoreSchema = z.object({
     verdict: z.enum(DRILL_VERDICTS),
 });
 
+export const drillSummarySchema = z.object({
+    drillKey: z.string(),
+    originalKey: z.string(),
+    title: z.string(),
+    startedAt: z.iso.datetime({ offset: true }),
+    status: z.enum(["running", "done"]),
+    score: drillScoreSchema.nullable(),
+});
+
 export type ResponseMetrics = z.infer<typeof responseMetricsSchema>;
 export type DrillScore = z.infer<typeof drillScoreSchema>;
 export type DrillVerdict = (typeof DRILL_VERDICTS)[number];
+export type DrillSummary = z.infer<typeof drillSummarySchema>;

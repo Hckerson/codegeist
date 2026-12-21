@@ -1,22 +1,15 @@
-import { kvs } from "@forge/kvs";
-import { z } from "zod";
 import type { ActionOutput } from "../../../shared/actions";
-import type { ResponseMetrics } from "../../../shared/drill";
 import {
-    DRILL_KEY_PREFIX,
     DRILL_LABEL,
     DRILL_NOT_FOUND,
     DRILL_SUMMARY_PREFIX,
 } from "../constants";
-import { exposureOf, parseAmounts } from "../money";
-import { incidentEvents, linkedTickets } from "../replay/build";
-import { issueText } from "../replay/jira-events";
+import { linkedTickets } from "../replay/build";
 import { adfToText } from "../sources/adf";
 import { getIssue, jiraAs, SourceError } from "../sources/jira";
 import type { JiraIssue } from "../sources/jira-schemas";
 import { issueTypeId } from "../staging/jira-meta";
 import { createIssue } from "../staging/jira-write";
-import { scriptedEvents, scriptedResolvedAt } from "../staging/seed-script";
 import {
     actorAt,
     getRun,
@@ -26,22 +19,12 @@ import {
     type StagingRun,
 } from "../staging/run";
 import { drillOffsets } from "../staging/schedule";
-import { responseMetrics, scoreDrill } from "./score";
-
-const drillRecordSchema = z.object({
-    drillKey: z.string(),
-    originalKey: z.string(),
-    runId: z.string(),
-    startedAt: z.iso.datetime({ offset: true }),
-});
-
-const recordKey = (drillKey: string): string =>
-    `${DRILL_KEY_PREFIX}${drillKey}`;
+import { metricsOf } from "./metrics";
+import { scoreDrill } from "./score";
+import { getDrillRecord, saveDrillRecord } from "./store";
 
 const projectOf = (issueKey: string): string =>
     issueKey.slice(0, issueKey.lastIndexOf("-"));
-
-const iso = (value: string): string => new Date(value).toISOString();
 
 export const drillSteps = (
     original: JiraIssue,
@@ -104,7 +87,7 @@ export const beginDrill = async (
         steps: drillSteps(original, tickets, actors),
     };
     await saveRun(run);
-    await kvs.set(recordKey(drillKey), {
+    await saveDrillRecord({
         drillKey,
         originalKey: incidentKey,
         runId: run.runId,
@@ -114,36 +97,25 @@ export const beginDrill = async (
     return { drillKey, startedAt: run.startedAt };
 };
 
-const metricsOf = async (issue: JiraIssue): Promise<ResponseMetrics> => {
-    const tickets = await linkedTickets(issue.key);
-    const events = scriptedEvents(issue, await incidentEvents(issue, tickets));
-    const startedAt = iso(issue.fields.created);
-    const endedAt =
-        scriptedResolvedAt(issue) ??
-        (issue.fields.resolutiondate
-            ? iso(issue.fields.resolutiondate)
-            : new Date().toISOString());
-    const [exposure] = exposureOf(
-        [issue, ...tickets].flatMap((item) => parseAmounts(issueText(item))),
-        startedAt,
-        endedAt,
-    );
-    return responseMetrics(events, startedAt, exposure ?? null);
-};
-
 export const drillStatus = async (
     drillKey: string,
 ): Promise<ActionOutput<"getDrill">> => {
-    const record = drillRecordSchema.safeParse(
-        await kvs.get(recordKey(drillKey)),
-    );
-    if (!record.success) {
+    const record = await getDrillRecord(drillKey);
+    if (!record) {
         throw new SourceError(404, DRILL_NOT_FOUND);
+    }
+    if (record.score && record.progress) {
+        return {
+            drillKey,
+            status: "done",
+            score: record.score,
+            ...record.progress,
+        };
     }
     const jira = jiraAs();
     const [drill, run, arrived] = await Promise.all([
         getIssue(jira, drillKey),
-        getRun(record.data.runId),
+        getRun(record.runId),
         linkedTickets(drillKey),
     ]);
     const progress = {
@@ -153,15 +125,12 @@ export const drillStatus = async (
     if (!drill.fields.resolutiondate) {
         return { drillKey, status: "running", score: null, ...progress };
     }
-    const original = await getIssue(jira, record.data.originalKey);
+    const original = await getIssue(jira, record.originalKey);
     const [originalMetrics, drillMetrics] = await Promise.all([
         metricsOf(original),
         metricsOf(drill),
     ]);
-    return {
-        drillKey,
-        status: "done",
-        score: scoreDrill(originalMetrics, drillMetrics),
-        ...progress,
-    };
+    const score = scoreDrill(originalMetrics, drillMetrics);
+    await saveDrillRecord({ ...record, score, progress });
+    return { drillKey, status: "done", score, ...progress };
 };

@@ -16,6 +16,7 @@ import {
 } from "./resolvers/incidents";
 import {
     getDrill,
+    listDrills,
     seedWorkspace,
     stageIncident,
     startDrill,
@@ -63,6 +64,10 @@ resolver.define(
 resolver.define(
     ACTION_KEYS.getDrill,
     defineResolver(ACTION_KEYS.getDrill, getDrill),
+);
+resolver.define(
+    ACTION_KEYS.listDrills,
+    defineResolver(ACTION_KEYS.listDrills, listDrills),
 );
 
 resolver.define(

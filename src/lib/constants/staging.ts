@@ -41,6 +41,10 @@ export const DRILL_LABEL = "black-box-drill";
 
 export const DRILL_KEY_PREFIX = "drill#";
 
+export const DRILL_LIST_JQL = `labels = "${DRILL_LABEL}" ORDER BY created DESC`;
+
+export const DRILL_LIST_LIMIT = 10;
+
 export const DRILL_SUMMARY_PREFIX = "Drill: ";
 
 export const DRILL_FIRST_DELAY_SECONDS = 30;

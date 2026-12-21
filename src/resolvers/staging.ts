@@ -1,5 +1,6 @@
 import type { ActionOutput, ActionPayload } from "../../shared/actions";
 import { beginDrill, drillStatus } from "../lib/drill/drill";
+import { listDrills as listDrillSummaries } from "../lib/drill/list";
 import type { ResolverContext } from "../lib/resolver";
 import { invokerOf } from "../lib/staging/run";
 import { seedPastIncidents } from "../lib/staging/seed";
@@ -27,3 +28,6 @@ export const getDrill = ({
     drillKey,
 }: ActionPayload<"getDrill">): Promise<ActionOutput<"getDrill">> =>
     drillStatus(drillKey);
+
+export const listDrills = (): Promise<ActionOutput<"listDrills">> =>
+    listDrillSummaries();

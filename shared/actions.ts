@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { antibodyMatchSchema, antibodySchema } from "./antibody";
-import { drillScoreSchema } from "./drill";
+import { drillScoreSchema, drillSummarySchema } from "./drill";
 import {
     incidentSummarySchema,
     replaySchema,
@@ -79,6 +79,10 @@ export const ACTIONS = {
             score: drillScoreSchema.nullable(),
         }),
     },
+    listDrills: {
+        input: z.object({}),
+        output: z.array(drillSummarySchema),
+    },
     saveAntibody: {
         input: z.object({
             issueKey: issueKeySchema,
@@ -130,6 +134,7 @@ export const ACTION_KEYS = {
     stageIncident: "stageIncident",
     startDrill: "startDrill",
     getDrill: "getDrill",
+    listDrills: "listDrills",
     saveAntibody: "saveAntibody",
     savePostmortem: "savePostmortem",
 } as const satisfies { [K in ActionKey]: K };
