@@ -33,9 +33,9 @@
     --colors-text-muted: rgb(95 104 102);
     --colors-text-inverse: rgb(255 255 255);
 
-    --colors-border: rgb(214 218 211);
+    --colors-border: var(--colors-border-light);
     --colors-border-light: rgb(231 233 228);
-    --colors-border-dark: rgb(220 223 217);
+    --colors-border-dark: var(--colors-border-light);
 
     --colors-wash-hover: rgb(242 243 240);
     --colors-wash-active: rgb(220 223 217);
@@ -150,7 +150,10 @@
     --margins-section-xl: var(--spacing-24);
 
     --sizes-sidebar: calc(var(--spacing-32) * 2);
-    --sizes-replay-sidebar: 20rem;
+    --sizes-page: 75rem;
+    --sizes-page-aside: 20rem;
+    --sizes-replay-sidebar: var(--sizes-page-aside);
+    --sizes-shell: var(--spacing-12);
     --sizes-sidebar-mobile: 17.5rem;
     --sizes-sidebar-rail: calc(var(--spacing-20) * 2);
     --sizes-header: var(--spacing-16);
@@ -195,15 +198,9 @@
     --shadows-lg: 0 12px 24px 0 rgb(16 32 30 / 0.12);
     --shadows-xl: 0 16px 32px 0 rgb(16 32 30 / 0.14);
     --shadows-2xl: 0 24px 48px 0 rgb(16 32 30 / 0.18);
-    --shadows-pop:
-        inset 0 1px 0 oklch(100% 0 0 / 0.9), 0 0 0 1px oklch(0% 0 0 / 0.04),
-        0 16px 40px -14px oklch(0% 0 0 / 0.22);
-    --shadows-raised:
-        0 0 0 1px oklch(0% 0 0 / 0.06), 0 1px 2px oklch(0% 0 0 / 0.06),
-        0 6px 16px -6px oklch(0% 0 0 / 0.12);
-    --shadows-soft:
-        0 1px 0 rgba(255, 255, 255, 0.9) inset,
-        0 12px 32px -14px rgba(0, 0, 0, 0.18);
+    --shadows-pop: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(0, 0, 0, 0.04), 0 16px 40px -14px rgba(0, 0, 0, 0.22);
+    --shadows-raised: 0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px oklch(0 0 0 / 0.06), 0 6px 16px -6px oklch(0 0 0 / 0.12);
+    --shadows-soft: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.18);
 
     --line-heights-stealth: 1.45;
     --letter-spacings-stealth: -0.003em;
@@ -275,11 +272,12 @@
     --durations-demo-stagger: 90ms;
 
     --radii-none: var(--spacing-0);
-    --radii-xs: 8px;
-    --radii-sm: 12px;
-    --radii-md: 16px;
-    --radii-lg: 24px;
-    --radii-xl: 32px;
+    --radii-xs: 2px;
+    --radii-sm: 4px;
+    --radii-md: 6px;
+    --radii-lg: 8px;
+    --radii-xl: 12px;
+    --radii-2xl: 16px;
     --radii-full: 9999px;
 
     --outline-widths-focus: 3px;
@@ -332,9 +330,9 @@
     --colors-text-muted: rgb(148 168 164);
     --colors-text-inverse: rgb(9 45 42);
 
-    --colors-border: rgb(44 76 72);
+    --colors-border: var(--colors-border-light);
     --colors-border-light: rgb(28 59 55);
-    --colors-border-dark: rgb(40 74 70);
+    --colors-border-dark: var(--colors-border-light);
 
     --colors-wash-hover: rgb(19 48 45);
     --colors-wash-active: rgb(40 74 70);
@@ -348,15 +346,9 @@
     --shadows-lg: 0 12px 24px 0 rgb(0 0 0 / 0.45);
     --shadows-xl: 0 16px 32px 0 rgb(0 0 0 / 0.5);
     --shadows-2xl: 0 24px 48px 0 rgb(0 0 0 / 0.6);
-    --shadows-pop:
-        inset 0 1px 0 oklch(100% 0 0 / 0.05), 0 0 0 1px oklch(0% 0 0 / 0.4),
-        0 16px 48px -16px oklch(0% 0 0 / 0.95);
-    --shadows-raised:
-        0 0 0 1px oklch(100% 0 0 / 0.08), 0 1px 2px oklch(0% 0 0 / 0.4),
-        0 6px 16px -6px oklch(0% 0 0 / 0.6);
-    --shadows-soft:
-        0 1px 0 rgba(255, 255, 255, 0.04) inset,
-        0 12px 40px -12px rgba(0, 0, 0, 0.9);
+    --shadows-pop: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 0 0 1px rgba(0, 0, 0, 0.4), 0 16px 48px -16px rgba(0, 0, 0, 0.95);
+    --shadows-raised: 0 0 0 1px oklch(1 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.4), 0 6px 16px -6px oklch(0 0 0 / 0.6);
+    --shadows-soft: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 40px -12px rgba(0, 0, 0, 0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {

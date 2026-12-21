@@ -29,8 +29,8 @@ export function ErrorStateRetryButton({
                 "group/retry relative inline-flex shrink-0 items-center justify-center font-medium select-none",
                 "duration-demo-150 active:duration-demo-75 ease-tailwind-out transition-[background-color,border-color,color,scale]",
                 inline
-                    ? "text-text hover:bg-wash-hover text-stealth-12 h-7 gap-1.5 rounded-demo-md px-2"
-                    : "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover text-stealth-12-5 rounded-demo-lg shadow-soft h-8 gap-2 border px-3",
+                    ? "text-text hover:bg-wash-hover text-stealth-12 rounded-demo-md h-7 gap-1.5 px-2"
+                    : "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover text-stealth-12-5 rounded-demo-lg h-8 gap-2 border px-3",
                 pending ? "cursor-default" : "active:scale-[0.97]",
                 inline &&
                     "before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] pointer-fine:before:hidden",

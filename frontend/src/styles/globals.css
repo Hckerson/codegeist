@@ -73,6 +73,8 @@
     --spacing: var(--spacing-1);
     --spacing-sidebar: var(--sizes-sidebar);
     --spacing-replay-sidebar: var(--sizes-replay-sidebar);
+    --spacing-page-aside: var(--sizes-page-aside);
+    --spacing-shell: var(--sizes-shell);
     --spacing-sidebar-mobile: var(--sizes-sidebar-mobile);
     --spacing-sidebar-rail: var(--sizes-sidebar-rail);
     --spacing-header: var(--sizes-header);
@@ -85,6 +87,7 @@
     --spacing-avatar: var(--sizes-avatar);
     --spacing-form-label: var(--measures-form-label);
 
+    --container-page: var(--sizes-page);
     --container-prose: var(--measures-prose);
     --container-settings: var(--measures-settings);
 
@@ -242,6 +245,7 @@
     --radius-md: var(--radii-md);
     --radius-lg: var(--radii-lg);
     --radius-xl: var(--radii-xl);
+    --radius-2xl: var(--radii-2xl);
     --radius-full: var(--radii-full);
     --radius-demo-lg: var(--radii-demo-lg);
     --radius-demo-sm: var(--radii-demo-sm);

@@ -72,7 +72,7 @@ export function CopyButton({
                     "duration-demo-150 active:duration-demo-75 ease-tailwind-out transition-[background-color,border-color,color,scale] active:scale-[0.97]",
                     "disabled:pointer-events-none disabled:opacity-50",
                     size === "sm"
-                        ? "text-stealth-12 h-7 gap-1.5 rounded-demo-md"
+                        ? "text-stealth-12 rounded-demo-md h-7 gap-1.5"
                         : "text-stealth-12-5 rounded-demo-lg h-8 gap-2",
                     iconOnly
                         ? size === "sm"
@@ -84,7 +84,7 @@ export function CopyButton({
                     iconOnly &&
                         "before:absolute before:-inset-2 before:content-[''] pointer-fine:before:hidden",
                     variant === "secondary"
-                        ? "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover shadow-soft border"
+                        ? "border-border bg-background text-text hover:border-wash-active hover:bg-wash-hover border"
                         : "text-text-secondary hover:bg-wash-hover hover:text-text",
                     state === "failed" && "text-error hover:text-error",
                     className,

@@ -6,6 +6,8 @@ const merge = extendTailwindMerge({
             spacing: [
                 "sidebar",
                 "replay-sidebar",
+                "page-aside",
+                "shell",
                 "sidebar-mobile",
                 "sidebar-rail",
                 "header",
@@ -30,6 +32,7 @@ const merge = extendTailwindMerge({
             ],
             radius: ["demo-sm", "demo-md", "demo-lg", "demo-xl", "lanes-panel"],
             leading: ["stealth"],
+            container: ["page", "prose", "settings"],
             shadow: ["soft"],
             ease: ["tailwind-out"],
         },

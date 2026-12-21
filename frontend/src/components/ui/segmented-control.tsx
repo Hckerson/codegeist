@@ -95,7 +95,7 @@ export function SegmentedControlItem({
                         : size === "sm"
                           ? "px-2"
                           : "px-2.5",
-                    "duration-demo-150 ease-in-out transition-colors",
+                    "duration-demo-150 transition-colors ease-in-out",
                     active ? "text-text" : "text-text-muted",
                     state.disabled
                         ? "cursor-not-allowed opacity-50"
@@ -114,7 +114,7 @@ export function SegmentedControlItem({
                 <motion.span
                     layoutId={pill}
                     aria-hidden
-                    className="border-border bg-background shadow-soft absolute inset-0 border"
+                    className="border-border bg-background absolute inset-0 border"
                     style={{ borderRadius: size === "sm" ? 5 : 6 }}
                     transition={reduce ? { duration: 0 } : spring.snappy}
                 />

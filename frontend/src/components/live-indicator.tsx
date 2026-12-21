@@ -38,7 +38,7 @@ export function LiveIndicator({
         <span
             ref={ref}
             className={cn(
-                "bg-muted text-foreground shadow-raised relative inline-flex h-7 items-center gap-2 rounded-full ps-2.5 pe-3 text-sm font-medium select-none",
+                "bg-muted text-foreground relative inline-flex h-7 items-center gap-2 rounded-full ps-2.5 pe-3 text-sm font-medium select-none",
                 className,
             )}
         >

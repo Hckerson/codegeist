@@ -43,6 +43,13 @@ describe("cn", () => {
         ).toBe("h-control-lg w-sidebar-mobile");
     });
 
+    it("lets a page width and aside size replace earlier ones", () => {
+        expect(cn("max-w-prose", "max-w-page")).toBe("max-w-page");
+        expect(cn("w-replay-sidebar top-shell", "w-page-aside top-0")).toBe(
+            "w-page-aside top-0",
+        );
+    });
+
     it("resolves a state-driven class when the component passes its state", () => {
         const merged = cn("px-2", (state: { open: boolean }) =>
             state.open ? "px-4" : undefined,

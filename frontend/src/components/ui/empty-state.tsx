@@ -67,10 +67,10 @@ export function EmptyState({
                             : { duration: 0.46, ease: ease.out }
                     }
                     className={cn(
-                        "bg-background shadow-soft relative grid shrink-0 place-items-center border",
+                        "bg-background relative grid shrink-0 place-items-center border",
                         sm
                             ? "rounded-demo-lg size-8 [&_svg]:size-4"
-                            : "size-10 rounded-demo-xl [&_svg]:size-5",
+                            : "rounded-demo-xl size-10 [&_svg]:size-5",
                         variant === "inbox-zero"
                             ? "border-success/25 text-success"
                             : "border-border text-text-secondary",

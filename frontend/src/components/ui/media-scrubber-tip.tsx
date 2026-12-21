@@ -27,7 +27,7 @@ export function MediaScrubberTip({
             <div
                 data-open={open || undefined}
                 className={cn(
-                    "border-border bg-background shadow-pop flex origin-bottom flex-col items-center rounded-demo-md border px-2 py-1",
+                    "border-border bg-background rounded-demo-md flex origin-bottom flex-col items-center border px-2 py-1",
                     "duration-demo-100 ease-tailwind-out translate-y-0.5 scale-[0.96] opacity-0 transition-[opacity,scale,translate]",
                     "data-[open]:duration-demo-150 data-[open]:ease-out-expo data-[open]:translate-y-0 data-[open]:scale-100 data-[open]:opacity-100",
                     "motion-reduce:translate-y-0 motion-reduce:scale-100",

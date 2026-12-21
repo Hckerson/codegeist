@@ -113,10 +113,10 @@ export function UnreadDivider({
                     <motion.span
                         aria-hidden
                         className={cn(
-                            "text-stealth-11 duration-demo-500 ease-in-out inline-flex h-5 shrink-0 items-center gap-1 rounded-full border px-2 leading-none font-medium tabular-nums transition-[color,border-color,background-color]",
+                            "text-stealth-11 duration-demo-500 inline-flex h-5 shrink-0 items-center gap-1 rounded-full border px-2 leading-none font-medium tabular-nums transition-[color,border-color,background-color] ease-in-out",
                             dim
                                 ? "border-border-light text-text-muted bg-transparent"
-                                : "border-border bg-card text-text shadow-soft",
+                                : "border-border bg-card text-text",
                         )}
                         initial={{
                             opacity: 0,
