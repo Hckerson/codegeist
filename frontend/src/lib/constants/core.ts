@@ -73,3 +73,5 @@ export const TABS_FADE_PX = 28;
 export const TABS_HEIGHT_SETTLE_MS = 320;
 
 export const RADIO_CARD_RADIUS_PX = 12;
+
+export const IDLE_PREFETCH_TIMEOUT = 2 * 1000;

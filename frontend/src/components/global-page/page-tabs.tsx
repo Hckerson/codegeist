@@ -1,15 +1,21 @@
-import { DrillView } from "@/components/drill/drill-view";
+import { Suspense } from "react";
 import { AppHeader } from "@/components/global-page/app-header";
-import { SetupView } from "@/components/global-page/setup-view";
+import {
+    DrillView,
+    IncidentsView,
+    prefetchViews,
+    ReplayView,
+    SetupView,
+} from "@/components/global-page/lazy-views";
 import { ShellContainer } from "@/components/global-page/shell-container";
-import { IncidentsView } from "@/components/incidents/incidents-view";
-import { ReplayView } from "@/components/replay/replay-view";
+import { ViewFallback } from "@/components/global-page/view-fallback";
 import { Tabs } from "@/components/ui/tabs";
 import { TabsList } from "@/components/ui/tabs-list";
 import { TabsPanel } from "@/components/ui/tabs-panel";
 import { TabsPanels } from "@/components/ui/tabs-panels";
 import { TabsTab } from "@/components/ui/tabs-tab";
 import { PAGE_TABS, TAB_COPY } from "@/lib/constants";
+import { useWhenIdle } from "@/lib/hooks/use-when-idle";
 import type { PageRoute, PageTab } from "@/lib/types/forge";
 
 const isPageTab = (value: unknown): value is PageTab =>
@@ -22,6 +28,7 @@ export function PageTabs({
     route: PageRoute;
     navigate: (next: PageRoute) => void;
 }) {
+    useWhenIdle(prefetchViews);
     return (
         <Tabs
             value={route.tab}
@@ -46,27 +53,35 @@ export function PageTabs({
                 <ShellContainer className="py-6 md:py-8">
                     <TabsPanels>
                         <TabsPanel value="replay">
-                            <ReplayView route={route} navigate={navigate} />
+                            <Suspense fallback={<ViewFallback />}>
+                                <ReplayView route={route} navigate={navigate} />
+                            </Suspense>
                         </TabsPanel>
                         <TabsPanel value="incidents">
-                            <IncidentsView
-                                onOpen={(issueKey) =>
-                                    navigate({ tab: "replay", issueKey })
-                                }
-                                onStage={() =>
-                                    navigate({
-                                        tab: "setup",
-                                        issueKey: null,
-                                        step: "stage",
-                                    })
-                                }
-                            />
+                            <Suspense fallback={<ViewFallback />}>
+                                <IncidentsView
+                                    onOpen={(issueKey) =>
+                                        navigate({ tab: "replay", issueKey })
+                                    }
+                                    onStage={() =>
+                                        navigate({
+                                            tab: "setup",
+                                            issueKey: null,
+                                            step: "stage",
+                                        })
+                                    }
+                                />
+                            </Suspense>
                         </TabsPanel>
                         <TabsPanel value="drill">
-                            <DrillView route={route} navigate={navigate} />
+                            <Suspense fallback={<ViewFallback />}>
+                                <DrillView route={route} navigate={navigate} />
+                            </Suspense>
                         </TabsPanel>
                         <TabsPanel value="setup">
-                            <SetupView step={route.step ?? null} />
+                            <Suspense fallback={<ViewFallback />}>
+                                <SetupView step={route.step ?? null} />
+                            </Suspense>
                         </TabsPanel>
                     </TabsPanels>
                 </ShellContainer>
