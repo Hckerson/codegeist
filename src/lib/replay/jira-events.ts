@@ -1,6 +1,10 @@
 import type { Actor, TimelineEvent } from "../../../shared/replay";
 import {
+    APP_EVENT_ID_PREFIX,
+    APP_LINK_FIELD,
     CONFLUENCE_EDITOR_NAME,
+    PAGE_VERSION_ID_PREFIX,
+    POSTMORTEM_VERSION_MESSAGE,
     RESOLUTION_FIELD,
     SUMMARY_MAX_LENGTH,
     TRACKED_FIELDS,
@@ -60,7 +64,11 @@ export const changelogEvents = (
             const resolved =
                 item.field === RESOLUTION_FIELD && Boolean(item.toString);
             return {
-                ...base(`cl-${entry.id}-${index}`, entry.created, issueKey),
+                ...base(
+                    `${item.field === APP_LINK_FIELD ? APP_EVENT_ID_PREFIX : ""}cl-${entry.id}-${index}`,
+                    entry.created,
+                    issueKey,
+                ),
                 lane: "jira" as const,
                 kind: resolved ? ("resolved" as const) : (tracked ?? "field"),
                 actor: actorOf(entry.author ?? undefined),
@@ -119,6 +127,9 @@ export const customerTicketEvents = (
         };
     });
 
+const isAppVersion = (version: PageVersion): boolean =>
+    version.number === 1 || version.message === POSTMORTEM_VERSION_MESSAGE;
+
 export const pageVersionEvents = (
     pageTitle: string,
     pageUrl: string | null,
@@ -128,7 +139,11 @@ export const pageVersionEvents = (
     versions
         .filter((version) => !isSeedVersion(version))
         .map((version) => ({
-            ...base(`pv-${pageId}-${version.number}`, version.createdAt, null),
+            ...base(
+                `${isAppVersion(version) ? APP_EVENT_ID_PREFIX : ""}${PAGE_VERSION_ID_PREFIX}${pageId}-${version.number}`,
+                version.createdAt,
+                null,
+            ),
             url: pageUrl,
             lane: "confluence",
             kind: "page-version",

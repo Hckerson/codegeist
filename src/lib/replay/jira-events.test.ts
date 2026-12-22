@@ -79,6 +79,11 @@ describe("jira events", () => {
                     },
                     { field: "resolution", fromString: null, toString: "Done" },
                     { field: "labels", fromString: "", toString: "payments" },
+                    {
+                        field: "RemoteWorkItemLink",
+                        fromString: null,
+                        toString: "Runbook",
+                    },
                 ],
             },
         ]);
@@ -86,6 +91,7 @@ describe("jira events", () => {
             ["cl-10-0", "status"],
             ["cl-10-1", "resolved"],
             ["cl-10-2", "field"],
+            ["app-cl-10-3", "field"],
         ]);
         expect(events[0]?.summary).toBe("status: Open → In Progress");
     });
@@ -182,7 +188,7 @@ describe("jira events", () => {
             "123",
         );
         expect(events.map((event) => event.id)).toEqual([
-            "pv-123-1",
+            "app-pv-123-1",
             "pv-123-3",
         ]);
     });

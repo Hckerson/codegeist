@@ -40,6 +40,26 @@ describe("respondersOf", () => {
         ]);
     });
 
+    it("skips actions the app made itself", () => {
+        expect(
+            respondersOf([
+                event("app-pv-9-1", "2026-12-18T14:01:00Z", ADA, {
+                    lane: "confluence",
+                    kind: "page-version",
+                }),
+                event("app-cl-4-0", "2026-12-18T14:02:00Z", ADA, {
+                    kind: "field",
+                }),
+                event("pv-9-11", "2026-12-18T14:04:00Z", ADA, {
+                    lane: "confluence",
+                    kind: "page-version",
+                }),
+            ]),
+        ).toEqual([
+            { ...ADA, actionCount: 1, firstActionAt: "2026-12-18T14:04:00Z" },
+        ]);
+    });
+
     it("ignores reporters, anonymous events and the money lane", () => {
         expect(
             respondersOf([

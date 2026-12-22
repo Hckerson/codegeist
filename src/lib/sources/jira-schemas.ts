@@ -13,6 +13,7 @@ export const userAvatarsPageSchema = z.object({
     values: z.array(
         z.object({
             accountId: z.string(),
+            displayName: z.string().optional(),
             avatarUrls: z.record(z.string(), z.string()).optional(),
         }),
     ),

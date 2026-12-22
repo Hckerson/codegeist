@@ -9,6 +9,7 @@ const calls = vi.hoisted(() => ({
     searchIssues: vi.fn(),
     getRemoteLinks: vi.fn(),
     getAvatars: vi.fn(),
+    getUserNames: vi.fn(),
     getPage: vi.fn(),
     getPageVersions: vi.fn(),
     readTeamworkGraph: vi.fn(),
@@ -22,6 +23,7 @@ vi.mock("../sources/jira", () => ({
     getComments: () => Promise.resolve([]),
     getRemoteLinks: calls.getRemoteLinks,
     getAvatars: calls.getAvatars,
+    getUserNames: calls.getUserNames,
 }));
 
 vi.mock("../sources/confluence", async (actual) => ({
@@ -76,6 +78,7 @@ beforeEach(() => {
     calls.searchIssues.mockResolvedValue([]);
     calls.getRemoteLinks.mockResolvedValue([]);
     calls.getAvatars.mockResolvedValue({});
+    calls.getUserNames.mockResolvedValue({});
     calls.getPage.mockResolvedValue({ id: "11", title: "Runbook" });
     calls.getPageVersions.mockResolvedValue([]);
     calls.readTeamworkGraph.mockResolvedValue(EMPTY_SNAPSHOT);

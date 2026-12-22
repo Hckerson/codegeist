@@ -13,6 +13,12 @@ export const CONFLUENCE_PAGE_ID = /\/pages\/(\d+)/;
 
 export const CONFLUENCE_EDITOR_NAME = "Confluence editor";
 
+export const PAGE_VERSION_ID_PREFIX = "pv-";
+
+export const APP_EVENT_ID_PREFIX = "app-";
+
+export const APP_LINK_FIELD = "RemoteWorkItemLink";
+
 export const SUMMARY_MAX_LENGTH = 140;
 
 export const ANTIBODY_KEY_PREFIX = "antibody#";

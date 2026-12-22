@@ -3,6 +3,7 @@ import type {
     SingleResponder,
     TimelineEvent,
 } from "../../../shared/replay";
+import { APP_EVENT_ID_PREFIX } from "../constants";
 
 const RESPONDER_LANES: ReadonlySet<TimelineEvent["lane"]> = new Set([
     "jira",
@@ -12,6 +13,7 @@ const RESPONDER_LANES: ReadonlySet<TimelineEvent["lane"]> = new Set([
 const isResponse = (event: TimelineEvent): boolean =>
     event.actor !== null &&
     event.kind !== "created" &&
+    !event.id.startsWith(APP_EVENT_ID_PREFIX) &&
     RESPONDER_LANES.has(event.lane);
 
 export const respondersOf = (events: readonly TimelineEvent[]): Responder[] => {

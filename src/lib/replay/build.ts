@@ -35,6 +35,7 @@ import {
     pageVersionEvents,
     resolvedFallback,
 } from "./jira-events";
+import { namedTimeline } from "./known-names";
 import { peopleEvents, withContributorNames } from "./people-events";
 
 const avatarsOf = (events: readonly TimelineEvent[]) =>
@@ -111,7 +112,7 @@ export const incidentRecord = async (
     const history = changelogEvents(issue.key, changelog);
     const pages = linkedPages(links);
     return {
-        events: mergeTimeline([
+        events: await namedTimeline([
             [openedEvent(issue)],
             history,
             resolvedFallback(issue, history),

@@ -17,6 +17,18 @@ export const PAYMENT_SIGNALS: readonly string[] = [
     "timeout",
 ];
 
+export const GENERIC_SIGNALS: ReadonlySet<string> = new Set([
+    "refund",
+    "reversal",
+    "webhook",
+    "payment failed",
+    "payment pending",
+    "not credited",
+    "settlement",
+    "idempotency",
+    "timeout",
+]);
+
 export const STOPWORDS: ReadonlySet<string> = new Set([
     "a",
     "an",
@@ -81,3 +93,17 @@ export const MATCH_WEIGHTS = {
 } as const;
 
 export const MATCH_THRESHOLD = 0.25;
+
+export const NARRATIVE_TIME_LOCALE = "en-GB";
+
+export const NARRATIVE_TIME_FORMAT: Intl.DateTimeFormatOptions = {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "UTC",
+};
+
+export const NARRATIVE_TIME_ZONE_LABEL = "UTC";

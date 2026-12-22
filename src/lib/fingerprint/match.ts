@@ -1,5 +1,5 @@
 import type { Antibody, AntibodyMatch } from "../../../shared/antibody";
-import { MATCH_THRESHOLD, MATCH_WEIGHTS } from "../constants";
+import { GENERIC_SIGNALS, MATCH_THRESHOLD, MATCH_WEIGHTS } from "../constants";
 import { keywordsOf, normalize, signalsIn } from "../text";
 
 const SCORE_PRECISION = 1000;
@@ -10,8 +10,13 @@ export type TicketInput = {
     component: string | null;
 };
 
-const share = (part: number, whole: number): number =>
-    whole === 0 ? 0 : part / whole;
+const overlap = (matched: number, a: number, b: number): number => {
+    const smaller = Math.min(a, b);
+    return smaller === 0 ? 0 : Math.min(1, matched / smaller);
+};
+
+const specific = (signals: readonly string[]): string[] =>
+    signals.filter((signal) => !GENERIC_SIGNALS.has(signal));
 
 const sameComponent = (a: string | null, b: string | null): boolean =>
     a !== null && b !== null && normalize(a) === normalize(b);
@@ -31,9 +36,17 @@ export const scoreAntibody = (
     const component = sameComponent(ticket.component, antibody.component);
     const raw =
         MATCH_WEIGHTS.signals *
-            share(matchedSignals.length, antibody.signals.length) +
+            overlap(
+                specific(matchedSignals).length,
+                specific(antibody.signals).length,
+                specific([...ticketSignals]).length,
+            ) +
         MATCH_WEIGHTS.keywords *
-            share(matchedKeywords.length, antibody.keywords.length) +
+            overlap(
+                matchedKeywords.length,
+                antibody.keywords.length,
+                ticketKeywords.size,
+            ) +
         MATCH_WEIGHTS.component * (component ? 1 : 0);
 
     return {

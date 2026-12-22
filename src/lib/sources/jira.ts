@@ -129,13 +129,10 @@ export const getRemoteLinks = async (
         JIRA_STEPS.getRemoteLinks,
     );
 
-export const getAvatars = async (
-    jira: Jira,
-    accountIds: readonly string[],
-): Promise<Record<string, string>> => {
+const getUsers = async (jira: Jira, accountIds: readonly string[]) => {
     const ids = [...new Set(accountIds)].slice(0, JIRA_PAGE_SIZE);
     if (ids.length === 0) {
-        return {};
+        return [];
     }
     const query = new URLSearchParams([
         ["maxResults", String(ids.length)],
@@ -146,10 +143,29 @@ export const getAvatars = async (
         userAvatarsPageSchema,
         JIRA_STEPS.getUsers,
     );
-    return Object.fromEntries(
-        page.values.flatMap(({ accountId, avatarUrls }) => {
-            const url = avatarUrls?.[AVATAR_SIZE];
-            return url ? [[accountId, url]] : [];
-        }),
-    );
+    return page.values;
 };
+
+export const getAvatars = async (
+    jira: Jira,
+    accountIds: readonly string[],
+): Promise<Record<string, string>> =>
+    Object.fromEntries(
+        (await getUsers(jira, accountIds)).flatMap(
+            ({ accountId, avatarUrls }) => {
+                const url = avatarUrls?.[AVATAR_SIZE];
+                return url ? [[accountId, url]] : [];
+            },
+        ),
+    );
+
+export const getUserNames = async (
+    jira: Jira,
+    accountIds: readonly string[],
+): Promise<Record<string, string>> =>
+    Object.fromEntries(
+        (await getUsers(jira, accountIds)).flatMap(
+            ({ accountId, displayName }) =>
+                displayName ? [[accountId, displayName]] : [],
+        ),
+    );

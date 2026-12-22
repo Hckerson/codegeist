@@ -3,6 +3,7 @@ import type { Antibody } from "../../shared/antibody";
 import type { Replay, TimelineEvent } from "../../shared/replay";
 import { CONFLUENCE_EDITOR_NAME } from "./constants";
 import { highlightsOf, postmortemStorage, postmortemTitle } from "./postmortem";
+import { narrate } from "./replay/narrate";
 import { peopleEvents, withContributorNames } from "./replay/people-events";
 import { escapeXml, textToStorage } from "./storage-format";
 
@@ -59,6 +60,34 @@ const antibody = {
     rootCauseStep: "Webhook retry without idempotency key",
     firstChecks: ["Check webhook retry logs"],
 } as Antibody;
+
+describe("narrate", () => {
+    it("states the opening time in UTC, not raw ISO", () => {
+        const [opened] = narrate({
+            ...replay,
+            startedAt: "2026-12-19T07:47:00.271Z",
+        });
+        expect(opened).toContain("opened at 19 Dec 2026, 07:47 UTC.");
+    });
+
+    it("names the earliest responder, not the busiest", () => {
+        const first = narrate({
+            ...replay,
+            responders: [
+                {
+                    accountId: "b2",
+                    displayName: "Tunde",
+                    actionCount: 5,
+                    firstActionAt: "2026-12-18T14:20:00.000Z",
+                },
+                ...replay.responders,
+            ],
+        }).find((line) => line.startsWith("First response"));
+        expect(first).toBe(
+            "First response by Ada after 5 min; 1 other responders.",
+        );
+    });
+});
 
 describe("postmortem", () => {
     it("titles the page with the incident key", () => {
